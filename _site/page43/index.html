@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Discrete notes &middot; Blog
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="posts">
+  
+  <div class="post">
+    <h1 class="post-title">
+      <a href="/spring-cleaning-2">
+        More spring cleaning notes
+      </a>
+    </h1>
+
+    <span class="post-date">15 Apr 2022</span>
+
+    <p>A few more notes to empty the stack.</p>
+
+<p><img src="../assets/cassis.jpg" alt="" class="center-image" width="60%" /></p>
+
+<h2 id="odds-algorithm">Odds algorithm</h2>
+
+<p>The <a href="https://en.wikipedia.org/wiki/Odds_algorithm">odds algorithm</a> is a 
+general method for 
+<a href="https://en.wikipedia.org/wiki/Optimal_stopping">optimal-stopping problems</a>, 
+such as the <a href="https://en.wikipedia.org/wiki/Secretary_problem">secretary problem</a>.</p>
+
+<p>The setting is the following:</p>
+
+<ul>
+  <li>Let $n$ be an integer, and $p_1,…,p_n$ be numbers in $(0,1]$.</li>
+  <li>A sequence of bits $s=(s_k)_k$ is created by drawing each $s_k$ 
+independently at random with $P(s_k=1)=p_k$.</li>
+  <li>The player knows the $p_k$, sees the elements of the sequence $s$ one 
+after the other, and should stop on the last 1.</li>
+</ul>
+
+<p>An example of application is for auctions, where $s_k=1$ represents the 
+fact that the k-th bid is higher than all the bids that appeared before.</p>
+
+<p>Let’s start with some notations.
+Let the <em>odd of position $k$</em> be $r_k=\frac{p_k}{1-p_k}$. 
+For every $t\in [1,n]$, let $R_t=r_n + r_{n-1}+…+r_{t}$.
+Consider the first $t$ such that $ R_t &gt; 1$, and call it $t^{\ast}$. 
+(If the sum does not reach $1$, set $t^\ast=1$.)</p>
+
+<p>The odds algorithm is: stop as soon as you see a 1 at a position of 
+index $t^\ast$ or larger.</p>
+
+<p>This algorithm happens to be optimal!</p>
+
+<h2 id="order-of-the-authors-names">Order of the authors’ names</h2>
+
+<p>Recently, there has been efforts in the TCS community to reduce the bias 
+originating from the way we cite the authors of papers. Basically, the 
+current system has a positive bias towards people whose names appear early in 
+the alphabet. Q&amp;A:</p>
+
+<p><strong>Is it really a thing?</strong>
+I haven’t seen any statistics about TCS or even maths, but I have seen some 
+stats in economics (where they also use alphabetical order), and it is 
+clear that there is a non-negligible bias (check <a href="https://researchonresearch.blog/2018/11/28/theres-lots-in-a-name/">this blog post</a> 
+for more about this). The studies look serious, in particular controlling 
+the other possible factors (e.g. discrimination based on ethnicity, etc.).</p>
+
+<p><strong>Where does it come from?</strong>
+The most plausible explanation is that the bias comes from the habit of citing 
+papers by the name of the first author (either informally in discussions, 
+or formally with “et al.”). Knowing a name better than another introduces 
+a bias (e.g. when thinking about speakers for invited talks, or just 
+reviewing papers). At first, it seems like a weak effect, but given the 
+amount of money spent by companies on advertising, for exactly this purpose, 
+we probably underestimate it.</p>
+
+<p><strong>What are possible fixes?</strong> 
+Recent call for papers of TCS conferences 
+(e.g. <a href="http://acm-stoc.org/stoc2022/cfp.html">STOC 2022</a>) have taken into 
+account this phenomenon in several ways. One way is to ask authors to avoid 
+the “et al.” formulation. Another is to allow for randomized name ordering. 
+In order to avoid confusion between randomized and ranked orderings, the 
+notation ⓡ has been allowed (Author-random1 ⓡ Author-random2 ⓡ etc.). 
+This should appear in both the paper and the future citations of the paper. 
+It is arguably uglier than commas, but it seems worth it.</p>
+
+<h2 id="links">Links</h2>
+
+<ul>
+  <li>
+    <p>David Eppstein has a list of 
+<a href="https://www.ics.uci.edu/~eppstein/junkyard/euler/">21 proofs of Euler formula</a>.
+Hopefully, I’ll find some time to write about my favorite proofs on this blog.</p>
+  </li>
+  <li>
+    <p>An <a href="https://www.youtube.com/watch?v=ahW96yYmWx0">excellent video</a> by Ryan 
+O’Donnell about the <a href="https://en.wikipedia.org/wiki/Switching_lemma">switching lemma</a>
+(both fun and very enlightening).</p>
+  </li>
+  <li>
+    <p>The <a href="http://bulletin.eatcs.org/index.php/beatcs">bulletin of EATCS</a> has 
+some new columns: “Know the people behind the papers”, that consists in 
+an interview of a well-known researcher (Keren Censor-Hillel in the current 
+issue, and Kurt Melhorn for the previous one), and “The Theory Blogs Column”
+(managed by Luca Trevisan) about TCS blogs (the first one is <em>Computational 
+complexity</em> by Lance Fortnow).</p>
+  </li>
+  <li>
+    <p>If you work with graphs in <a href="https://www.sagemath.org/">SageMath</a>, then 
+you should take a look at 
+<a href="https://github.com/jfraymond/phitigra/blob/master/README.md">Phitigra</a>, a 
+graph editor created by <a href="https://perso.limos.fr/~jfraymon/">Jean-Florent Raymond</a>.</p>
+  </li>
+  <li>
+    <p>At some point, I have been looking for a linux-compatible presentation viewer 
+that would show some additional information on the presenter laptop (next 
+slide, remaining time, etc.). It seems that <a href="https://pdfpc.github.io/">pdfpc</a> 
+is an option, but I haven’t tried it yet.</p>
+  </li>
+</ul>
+
+
+  </div>
+  
+</div>
+
+<div class="pagination">
+  
+    <a class="pagination-item older" href="/page44/">Older</a>
+  
+  
+    
+      <a class="pagination-item newer" href="/page42/">Newer</a>
+    
+  
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

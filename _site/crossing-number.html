@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Quick read&#58; Low crossing numbers &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">Quick read&#58; Low crossing numbers</h1>
+  <span class="post-date">20 Jan 2023</span>
+  <p>In December, I participated in an algorithms/OR 
+<a href="http://gdrro.lip6.fr/?q=node/294">mini-workshop</a>, where I attended the talk 
+of <a href="https://csikosm.github.io/">Mónika Csikós</a> about her work on structures 
+with low 
+crossing number 
+(more precisely: <a href="https://drops.dagstuhl.de/opus/volltexte/2021/13827/pdf/LIPIcs-SoCG-2021-28.pdf">this paper</a>
+and <a href="https://arxiv.org/pdf/2209.01147.pdf">that paper</a> 
+with <a href="https://lipn.univ-paris13.fr/~mustafa/index.html">Nabil Mustafa</a>). 
+Here is a glimpse of it.</p>
+
+<h2 id="set-systems-and-crossing-number">Set systems and crossing number</h2>
+
+<p>A <em>set system</em> $(X,S)$ is just a ground set $X$ with a family of subsets $S$. 
+Alternatively, you can think of an hypergraph: a set of vertices 
+with a set of hyperedges. 
+I will use both points of view.</p>
+
+<p>The picture below illustrates a set system with $S=${$S_1, S_2, S_3, S_4$}.</p>
+
+<p><img src="../assets/set-system.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Now, consider a pair of vertices $x,y \in X$. Such a pair <em>crosses an hyperedge</em> 
+if it has one endpoint in the hyperedge, and one endpoint out of it. 
+For example in the picture above $(x_1,x_2)$ crosses $S_4$ (but no other 
+hyperedge).</p>
+
+<p>We are interested in computing a graph $G$ on top of the hypergraph, whose 
+vertex set is equal to
+the vertex set $X$ of the hypergraph, and whose edge set $E\subseteq X^2$ is 
+such that:</p>
+
+<ul>
+  <li>it satisfies some structural constraints, for example being a spanning 
+path or a spanning tree or a perfect matching ;</li>
+  <li>it has <em>low crossing number</em> which means that for every hyperedge $S_i$, the 
+number of edges of $G$ crossing $S_i$ is small.</li>
+</ul>
+
+<p>For example, below are two spanning paths for the same set system. The first 
+one has crossing number 2 (every hyperedge is crossed at most twice), while 
+the second has crossing number 6, because the hyperedge in the middle is 
+crossed six times.</p>
+
+<p><img src="../assets/crossing-nb-1.png" alt="" class="center-image" width="65%" />
+<img src="../assets/crossing-nb-2.png" alt="" class="center-image" width="65%" /></p>
+
+<h2 id="an-application">An application</h2>
+
+<p>Such structures with low crossing number have a lot of applications in 
+geometry, theory of ML, and discrepancy theory. 
+Here is a simple example.</p>
+
+<p>Suppose you have a huge set system, and you want a very compact data structure 
+to answer queries of the form 
+“list the points in hyperedge X”. If you have a spanning path with 
+low crossing number, this is easy. 
+Indeed, you just have to store the points in the order of the path, and then
+for every hyperedge store a few intervals.
+This is because for any hyperedge the path crosses the border only a 
+small number of times, and it is enough to remember what are the points of 
+entry and exit. See the picture below.</p>
+
+<p><img src="../assets/crossing-nb-3.png" alt="" class="center-image" width="90%" /></p>
+
+<h2 id="a-condition-for-existence">A condition for existence</h2>
+
+<p>To get some intuition about the crossing number, consider a
+hypergraph that contains all the possible hyperedges on a set of $n$ vertices. 
+This hypergraph does not have a spanning path of crossing number lower than 
+$n-1$. 
+Indeed, for any path, the hyperedge that takes every 
+other vertex of the path is crossed $n-1$ times. See the picture below.</p>
+
+<p><img src="../assets/crossing-sans-VC.png" alt="" class="center-image" width="80%" /></p>
+
+<p>It is actually a challenge to get crossing number $o(n)$, and it is already 
+useful to have this, hence when we say “low crossing number”, we mean “crossing number 
+$o(n)$”. Note that the example above shows that we cannot always hope for a 
+spanning path with a low crossing number. 
+Nevertheless, by bounding some structural parameters of the hypergraph 
+one can ensure that a spanning path with low crossing number exists. 
+Specifically:</p>
+
+<p><strong>Theorem:</strong> If the dual VC dimension of $(X,S)$  is at most $d$, then there 
+exists a spanning path with crossing number $O(n^{1-1/d})$.</p>
+
+<p>I don’t want to define the dual VC dimension here, since it is not needed 
+for the rest of the post, and it is a bit of a mouthful. But let’s just 
+say that bounding it rules out the behavior above, while many natural 
+hypergraphs do have a bounded dual VC dimension (including the ones arising 
+from geometry, which is one of the main applications of what we discuss here).</p>
+
+<h2 id="the-previous-algorithm">The previous algorithm</h2>
+
+<p>In 1989, Chazelle and Welzl gave a polynomial algorithm for computing a 
+spanning tree with low crossing number (see <a href="https://link.springer.com/content/pdf/10.1007/BF02187743.pdf">this paper</a>) under the assumption of the theorem above. 
+The main contribution of Csikós-Mustafa paper is to improve the complexity 
+by modifying the algorithm in several clever ways.
+For the explanation we will keep the example of a spanning paths, but again 
+it could be a spanning tree or a perfect matching.</p>
+
+<p>The original algorithm 
+follows the intuition of the 
+<a href="https://en.wikipedia.org/wiki/Multiplicative_weight_update_method">multiplicative weight update method</a>. 
+The algorithm defines and updates a <em>weight for every hyperedge</em> and a
+<em>cost for every edge</em> (here edge simply means an element of $X^2$, or in 
+other words, we have an underlying clique).
+The <em>cost of an edge</em> will simply be the sum of the weights of the hyperedges 
+it crosses. 
+Let’s see the pseudo-code and then comment on it.</p>
+
+<ol>
+  <li>Initially, every hyperedge has weight 1.</li>
+  <li>For $i=1$ to $n-1$:
+    <ul>
+      <li>Select an edge $e$ with minimum cost, and add it to the path.</li>
+      <li>Double the weight of any hyperedge that is crossed by $e$.</li>
+      <li>Remove all vertices that have two incident edges selected (i.e. those that 
+do not need more edges, since we look for a path).</li>
+    </ul>
+  </li>
+</ol>
+
+<p>Intuitively, here is what’s going on. Since, we want to minimize the 
+maximum crossing number of an hyperedge, one wants to keep an eye on the 
+hyperedges that are already crossed by a lot of selected edges, and try to 
+avoid adding even more edges crossing them. 
+In the algorithm, an hyperedge in this situation will have a high weight, 
+hence in general the algorithm will not 
+pick an edge that is crossing it. The magic of the 
+multiplicative weight update method (and of the dual VC dimension) is that 
+doubling the weights allows to get theoretical guarantees on the outcome.</p>
+
+<p>Now the complexity of this algorithm is basically the cost of 
+finding the edge of minimum cost for each iteration of the loop, which 
+leads to $O(mn^3)$ (where $n$ is the size of $X$ and $m$ is the size of $S$).</p>
+
+<h2 id="key-new-idea-sampling-edges">Key new idea: sampling edges</h2>
+
+<p>The new algorithm achieves complexity of $\tilde{O}(mn^{1/d}+n^{2+1/d})$. 
+The dependency in $d$ might seem counter-intuitive: the larger the parameter, 
+the fastest they solve the problem. But remember that the goal is to compute
+a spanning path with crossing number $O(n^{1-1/d})$, hence the target becomes 
+easier to reach when $d$ increases.</p>
+
+<p>For the new algorithm, the key idea is to avoid 
+the costly procedure of finding the edge with the smallest cost. 
+Instead, we will do some sampling. That is, we define <em>weights for edges</em>, 
+and sample according to these weights, which means that the probability 
+of picking an edge will be proportional to the weight.
+Just to clarify the vocabulary: now both edges and hyperedges have weights, 
+and there are no cost anymore.</p>
+
+<p>So how do we update the weights of the edges in order to give more weights 
+to the ones that do not cross already-heavy hyperedges? One way would be, 
+for every edge, to go over the hyperedges it crosses and infer some weight, 
+but we would revived the $O(mn^2)$ we want to avoid. 
+Instead the edge weight update will itself depend on a sampling.</p>
+
+<p>Here is the pseudo-code of the modified algorithm.</p>
+
+<ol>
+  <li>Initially, every hyperedge and every edge has weight 1.</li>
+  <li>For $i=1$ to $n-1$:
+    <ul>
+      <li>Sample an edge $e$ according to edge weights, and add it to the path.</li>
+      <li>Sample a hyperedge $h$ according to hyperedge weights.</li>
+      <li>Double the weight of any hyperedge that is crossed by $e$.</li>
+      <li>Halve the weights of any edge that is crossing $h$.</li>
+      <li>Remove all vertices that have two incident edges already in the path.</li>
+    </ul>
+  </li>
+</ol>
+
+<p>Thanks to sampling, the complexity of each loop is reduced. What is less
+clear is whether this is good enough to lead to a good path. And the answer
+is no a priori.</p>
+
+<h2 id="more-new-ideas">More new ideas</h2>
+
+<p>Something that makes the algorithm above deviate from the desired behavior 
+is the innocent-looking last step of every loop (that is, removing 
+the vertices that are useless) that messes up the structure of the weights. 
+And the error is amplified, iteration after iteration. What the authors do
+is to reinitialize the weights periodically (a logarithmic number of times), 
+to avoid too much deviation.</p>
+
+<p>Finally, to gain even more on the complexity, they also do not fully perform
+the weight doubling and weight halving, and again sample (uniformly this 
+time) for this step.</p>
+
+<p>A very nice algorithm! And also an implementable one: the authors have an 
+<a href="https://github.com/csikosm/LowCrossingMatchings">open-access code</a> that
+can handle large instances.</p>
+
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

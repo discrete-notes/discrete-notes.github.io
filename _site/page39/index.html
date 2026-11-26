@@ -87,159 +87,169 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/november-2018-notes">
-        November notes
+      <a href="/mandatory-attendance">
+        About mandatory attendance
       </a>
     </h1>
 
-    <span class="post-date">30 Nov 2018</span>
+    <span class="post-date">19 Oct 2022</span>
 
-    <p>A few notes for November 2018.</p>
+    <p>There has been a lot of discussion in the CS research community about the 
+“conference culture”: the fact that the 
+main publications in our field are conference publications, and its 
+consequences.</p>
 
-<hr />
+<p>In this post I would like to discuss just one bad aspect: traveling to 
+conferences is bad for the climate. 
+I propose to consider one modification to the system, which is to remove 
+the rule that one has to attend the conference to have the paper in the 
+proceedings. 
+I will summarize quickly the motivation and proposal, and then try to discuss the 
+issues of this proposition.</p>
 
-<h2 id="a-new-paper-on-descriptive-complexity-of-distributed-computing">A new paper on descriptive complexity of distributed computing</h2>
-<p><a href="https://en.wikipedia.org/wiki/Descriptive_complexity_theory">Descriptive complexity</a> 
-basically aims at characterizing complexity classes through logic. A classic 
-results is <a href="https://en.wikipedia.org/wiki/Descriptive_complexity_theory">Fagin’s Theorem</a>
-that characterizes NP. 
-Descriptive complexity for distributed computing is a relatively new topic,<sup id="fnref:1"><a href="#fn:1" class="footnote">1</a></sup>
-and a <a href="https://arxiv.org/abs/1811.08197">new paper</a> just came out on arxiv.
-I’m not a specialist, but from what I understood, the classic assumption of the
-LOCAL model that there are unique identifiers, is pretty difficult to transfer 
-into logic, and this paper seems to make a step in this direction.</p>
+<h2 id="the-carbon-recognition-correlation">The carbon-recognition correlation</h2>
 
-<h2 id="a-map-of-the-theory-of-distributed-computing-community">A map of the theory of distributed computing community</h2>
-<p><a href="https://users.ics.aalto.fi/suomela/">Jukka Suomela</a> published
-<a href="https://plus.google.com/+JukkaSuomela/posts/JgWYFk4XzWW">a nice map</a> of the 
-PODC/DISC communities. (PODC and DISC are the two main conferences in theory 
-of distributed computing.)<br />
-It is a graph where the nodes are the authors, and the edges between them 
-have different thickness, 
-depending on how much they have collaborated, or have had papers in the same 
-sessions. There are strong thematic clusters, which is no surprise.</p>
+<p>Prestigious publications are crucial to us: it is the way to get a 
+permanent job, to get funding, and to be recognized by the peers. 
+In CS, the prestigious venues are the international conferences, and 
+attending international conferences very often involves flying.
+In other words, our system creates a correlation between recognition of our
+work and carbon emissions.</p>
 
-<h2 id="symmetries-in-lps-and-sos">Symmetries in LPs and SOS</h2>
-<p>I attended the PhD defense of 
-<a href="https://www.lip6.fr/actualite/personnes-fiche.php?ident=D1634">Cécile Rottner</a>
-who was a student in the OR team of <a href="https://www.lip6.fr/?LANG=en">LIP6</a>. 
-Her thesis was about a problem that
-any electric utility company faces: how to manage the different the power plants
-to meet the demand while using the less energy possible, given that there are 
-many constraints on these plants (a nuclear reactor cannot be switched on and 
-off in a minute, some other stuff has to cool down, etc.). As often in OR (as far as
-I know) this is done by having big LPs and playing with them, adding new 
-inequalities, trying to use the structure to speed the computation, having 
-branch and cut routines etc.</p>
+<p>It is safe to say that this is a wrong incentive, given the current climate 
+crisis.</p>
 
-<p>One of the big challenges that one has to tackle when solving these big LPs 
-in an industrial context is to break the symmetries.
-Suppose you have two identical 
-nuclear reactors in your system. Then if you use one or the other in your solution, 
-you will have the same cost. This implies that you can have many many optimal 
-solutions. This is bad for a branch and cut 
-strategy, where the ideal case is to have only one optimal solution, and to be 
-cutting all the other branches quickly. Cécile showed ways to solve this problem.</p>
+<p><img src="../assets/wagon.png" alt="" class="center-image" width="65%" /></p>
 
-<p>This reminded me of another PhD defense with symmetries: the one of 
-<a href="https://sites.google.com/view/vverdugo/">Victor Verdugo</a>. Victor had a part of 
-his PhD work on how to break symmetry for 
-<a href="https://en.wikipedia.org/wiki/Sum-of-squares_optimization">sum-of-squares</a>. The
-timing for this blog post is pretty good: the paper of Victor on this topic 
-just appeared on arxiv, 
-<a href="https://arxiv.org/abs/1811.08539">here</a>.</p>
+<p>Before going further, let me comment on the answer that would be “yes, 
+it is bad for the planet, but our job is important, others should make the 
+effort, not us”. 
+One could argue about how solid this opinion is, but instead I’d like to 
+make two points. First, not everybody in the community 
+thinks the same way, and we should try to create space for these other people. 
+Second, it is very improbable that in 20 years the conference system will 
+still work as it does, so it is good to start changing some things now.</p>
 
-<h2 id="double-blind-for-disc">Double-blind for DISC</h2>
-<p>The conference <a href="http://www.disc-conference.org/wp/">DISC</a> will go 
-double-blind next year (that is the names of both the reviewers and the authors will
-be anonymized).<sup id="fnref:2"><a href="#fn:2" class="footnote">2</a></sup> At first I was sceptical about this idea, 
-because of the usual reasons: extra-care in the process (e.g. when talking to 
-people) with probably no big impact, etc. But recently I reviewed a paper by 
-authors from a university I had never heard of, and I felt that before even 
-starting I had a negative bias. I think double-blind is exactly about 
-protecting authors from this bias.</p>
+<h2 id="what-to-change">What to change?</h2>
 
-<p>I heard many times that the 
-problem is that well-known people get their papers accepted although 
-they are not good enough, and I think this cannot really change (because 
-of arxiv, favourite topics, writing style), but it’s the other side of the 
-spectrum that can be made more fair. So let’s see how it goes.</p>
+<p>There has been intense discussion about what to change in the system: moving to 
+a journal system (like in maths), stopping some conferences, etc. 
+These are important discussions, but the proposed changes are big steps, 
+and as a community it is difficult to take such steps. A friendly 
+atmosphere is somehow needed to keep doing reasonably good and fair 
+science, and bold moves create animosity.</p>
 
-<h2 id="a-few-points-on-networks-and-games">A few points on networks and games</h2>
-<p>I attended a talk at LIP6 by 
-<a href="http://webee.technion.ac.il/Sites/People/ArielOrda/">Ariel Orda</a> on game theory 
-and networks. The talk described two very interesting works, but 
-I just picked a few non-specific things that caught my interest.</p>
+<p>A small step I propose to consider is removing this one sentence that 
+every CFP has: “Any submission accepted into the technical program but not 
+presented on-site will be withdrawn from the final proceedings” 
+(this one is from DISC 2022 CFP). In other words, I propose to abolish 
+mandatory attendance, and to allow people who do not want to attend 
+physically to have recorded talks or online talks.</p>
 
-<h3 id="network-formation-games">Network formation games</h3>
-<p>The first topic is about understanding the structure of real-world networks, by 
-finding ways to build algorithmically networks that have similar properties. 
-A well-known generation algorithm is the 
-<a href="https://en.wikipedia.org/wiki/Barab%C3%A1si%E2%80%93Albert_model">Barabási–Albert model</a> 
-where nodes basically arrive one by one and choose who to be linked to, 
-based on the degree of the nodes that already arrived. There is a second 
-type of network formation model that I didn’t know,<sup id="fnref:3"><a href="#fn:3" class="footnote">3</a></sup><sup>,</sup><sup id="fnref:4"><a href="#fn:4" class="footnote">4</a></sup> which is to start 
-with a fixed set of nodes, and to make them play a game to decide 
-which edges are in the graph. 
-For example, the nodes want to maximize their pay-offs in a game where every 
-link cost something, but having short paths to every node is rewarded. 
-These are called network formation games.</p>
+<p>In this post, I don’t want to discuss what would be the exact replacement, 
+which kind of hybrid conference would be the best, etc. Also, since this is 
+a small step, that could be reverted or be followed by other
+changes, I don’t want to discuss what would be the dynamic in the long run. 
+Let’s say that we discuss what would happen if we do this for five years.</p>
 
-<h3 id="monetary-transfer">Monetary transfer</h3>
-<p>The second idea is about introducing money in games.
-Suppose you have a Nash equilibrium 
-that is very bad (for some definition of bad) because each player, when 
-maximizing its gain, is hurting the other players a lot. Then you can introduce
-monetary transfer, that consists for two players A and B to agree that if the 
-A does this thing that decreases its pay-off but increases the pay-off 
-of B, then B will give part of its 
-pay-off to reimburse A, and both will be happier. Natural idea to 
-consider, but that I had never heard of.</p>
+<h2 id="critics-and-answers">Critics and answers</h2>
 
-<h3 id="using-motifs-to-validate-a-model">Using motifs to validate a model</h3>
-<p>I knew that people studying social 
-networks are obsessed with finding motifs (small graphs that appear more 
-often than others), but I was not sure why. It could be just to have 
-more knowledge about the relationships, but in Orda’s talk, it was 
-also a way to validate a model. Basically: in real-world graphs this and that 
-motifs are very common, we don’t know why, and previous generative 
-models did not have this property, but their model could capture this. 
-As far as I know, parameters such as the diameter, or the clustering 
-coefficient are more classic ways to validate such models.</p>
+<p>Below I have listed some critics of this proposition, and tried to answer 
+them.</p>
 
-<h3 id="about-the-price-of-anarchy-selfishness-and-collaboration">About the price of anarchy, selfishness and collaboration</h3>
-<p>The <a href="https://en.wikipedia.org/wiki/Price_of_anarchy">price of anarchy</a>, 
-is the ratio between the social cost when each players tries to optimize 
-its own pay-off, and when all the players play the strategy that minimize 
-the social cost. It is often said that this price is the price to pay 
-when players are selfish. But it is not completely true, it is also the 
-price of not collaborating. You can image scenarios in which players have
-the option of collaborating but each player will agree only if it ensures 
- a better pay-off. That is the players are still selfish but 
-they can talk to each other and make agreements. 
-This can change the outcome a lot. Then one 
-will consider what is called a Nash bargaining solution.</p>
+<h3 id="the-travel-publication-correlation-is-good-for-some-people">The travel-publication correlation is good for some people</h3>
 
-<hr />
+<p>I have used the expression “carbon-recognition correlation” to highlight 
+the bad aspects of the current system, but for some people the correlation 
+between having good publications and traveling to conferences is actually a 
+good one. 
+The typical reasoning would be: “For my work I need to meet my colleagues
+regularly. My institution/grant would pay for traveling only if it 
+yields to more prestige. I can trade high-level publications for travel 
+funding thanks to mandatory attendance.”</p>
 
-<h4 id="footnotes">Footnotes</h4>
+<p>This is a real phenomenon, but I would like to discuss two aspects. First, 
+it does not affect every researcher. Some have enough money anyway, and can
+for example go to workshops that do not yield to publications. 
+Some would not get any funding anyway, because they don’t have grants, and 
+their institutions would not fund the trip to a conference. 
+Only the people in between would be hurt by the change. 
+Second, it is very bad if these people are indeed hurt. But, note that with 
+the current system there are already people who want to attend and cannot. 
+My opinion is that we have to tackle this problem in a more satisfactory 
+way than by a kind of extortion. Maybe some travel grants, maybe more local 
+events, etc.</p>
 
-<div class="footnotes">
-  <ol>
-    <li id="fn:1">
-      <p>If you are interested, see <a href="https://arxiv.org/abs/1805.06238">Fabian Reiter’s very nice PhD thesis</a>, and the <a href="https://semidoc.github.io/reiter-dga">gentle introduction</a> to the topic I wrote on semidoc.&nbsp;<a href="#fnref:1" class="reversefootnote">&#8617;</a></p>
-    </li>
-    <li id="fn:2">
-      <p>See <a href="https://twitter.com/JukkaSuomela/status/1065259077738082304">this tweet</a>&nbsp;<a href="#fnref:2" class="reversefootnote">&#8617;</a></p>
-    </li>
-    <li id="fn:3">
-      <p>There seems that there is no third well-known way to generate networks, at least in the <a href="https://en.wikipedia.org/wiki/Network_formation">wikipedia article about network formation</a>.&nbsp;<a href="#fnref:3" class="reversefootnote">&#8617;</a></p>
-    </li>
-    <li id="fn:4">
-      <p>Actually I somehow knew because of <a href="https://dl.acm.org/citation.cfm?doid=3178876.3186122">this paper</a> by my PhD advisor and colleges, but I had forgotten.&nbsp;<a href="#fnref:4" class="reversefootnote">&#8617;</a></p>
-    </li>
-  </ol>
-</div>
+<h3 id="mandatory-attendance-is-good-for-organizers">Mandatory attendance is good for organizers</h3>
+
+<p>As a local organizer I see that mandatory attendance is very reassuring: 
+you know that approximately X papers will be accepted, thus there will be at 
+least X people, and this is useful when balancing the budget.</p>
+
+<p>I would answer that: (1) anyway, there is always some fraction of 
+the participants who do not present a paper (so X is just a lower bound), 
+(2) after the first year without mandatory attendance, one would already 
+have some statistics, (3) workshops (even large ones in maths) have done 
+this for years, and (4) asking early for registration or some kind of 
+soft commitment could help.</p>
+
+<p>Of course, it is very difficult to be a local organizer, and it is pity to
+make the job even more difficult, but I think it is worth it.</p>
+
+<h3 id="hybrid-conferences-have-issues">Hybrid conferences have issues</h3>
+
+<p>I think everybody now knows that hybrid conferences are sometimes not great. 
+In the following I’ll take the perspective of someone who 
+would attend onsite, since people who attend online would have made this 
+choice, knowing the difficulties.</p>
+
+<p>Problem 1: Recorded/online talks are not as good as real talks. This is quite
+true, partly because of technical problems, partly because seeing people 
+for real is a better experience. But I would argue that anyway, conference 
+talks in general are not very good, and that I prefer a good recorded talk 
+to a bad live talk. That is, there is a much larger difference between the 
+talks themselves than between “technologies”, so it is more important to 
+optimize the first, not the second. Also note that recorded talks could go 
+through a round of reviews+revision, which could improve the quality of lot.</p>
+
+<p>Problem 2: It is not convenient to communicate with people that are not 
+on-site. Again, I partly agree. For the questions at the end 
+of talks, I think that anyway, they are not always useful (either too specific, 
+or too general, or just odd). For the little chat at the coffee break, 
+at the restaurants, breakfast, yes indeed, we are loosing quite a lot with 
+hybrid. Beyond just the fun of it, these discussions build trust, which is 
+essential when one needs someone for advice, for reviews, for collaboration, 
+and more generally to build a community. 
+I hope this trust can be created a bit differently, via 
+internet, or with more local people, or during fewer events that could 
+maybe be longer, etc. Again, other communities do not use so many 
+international conferences, and they seem to work pretty well.</p>
+
+<h2 id="more-comments">More comments</h2>
+
+<p>I got some feedback on the first version of this post, and here are two 
+things I forgot to mention:</p>
+
+<ul>
+  <li>
+    <p>One way to relax mandatory attendance without completely removing it 
+is to require that people present their papers on-site at some point.
+For example it could be in the 3 years after publication, and if there are 
+several conferences of similar strength in the field (eg DISC/PODC), one 
+could maybe choose which one to present at. Then one could choose the 
+conference place that is closer to her/his place. 
+We could call this delayed mandatory attendance.</p>
+  </li>
+  <li>
+    <p>There is one aspect that is not related to climate change, but has to be
+mentioned to balance the drawbacks of hybrid I mentioned: for some people
+it is very difficult to get visas to go to conferences, thus having 
+something online is much better for them.</p>
+  </li>
+</ul>
+
+<p>(Thanks to Joel and Darya, for pointing this out.)</p>
+
 
   </div>
   
@@ -263,7 +273,7 @@ will consider what is called a Nash bargaining solution.</p>
 
       <div class="footer">
         <p>
-          &copy; 2020. All rights reserved.
+          &copy; 2026. All rights reserved.
         </p>
       </div>
     </div>

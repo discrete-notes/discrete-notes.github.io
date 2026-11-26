@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      How to glue a double torus? &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">How to glue a double torus?</h1>
+  <span class="post-date">03 Jun 2020</span>
+  <p>Some colleagues and I have been playing with graphs on surfaces lately, and to 
+understand a bit what is done in this domain I drew a lot a figures. Here is 
+a series of pictures that explain how the surfaces called the double torus can 
+be built by gluing edges of a polygon.</p>
+
+<hr />
+
+<p>First of all, everything in this post is up to homomorphism, so the 
+construction cannot really be done with paper. We are playing with topological 
+objects, so “a donut is the same as a cup of tea”, because they both have exactly
+one hole, etc. The double torus is the surface with two holes. We show how to 
+build the torus by gluing faces of a polygon.</p>
+
+<p>The following picture is what is called a polygonal scheme of the double torus. 
+It is an octagon whose edges have colors and orientations. There are exactly two 
+edges for each color.</p>
+
+<p><img src="../assets/2-torus-1.png" alt="" class="center-image" width="50%" /></p>
+
+<p>The construction consists in the following operation: take two edges of the same 
+color and glue them such that the orientation is consistent (heads together, tails 
+together). Here we start with the red edges.</p>
+
+<p><img src="../assets/2-torus-2.png" alt="" class="center-image" width="50%" /></p>
+
+<p>The same with the yellow edges.</p>
+
+<p><img src="../assets/2-torus-3.png" alt="" class="center-image" width="50%" /></p>
+
+<p>Now note that as we will identify all the pairs of edges, the eight corners of the 
+polygon will be identified. That is all the corners will be merged. Here it gives 
+a better picture if we identify two of these (former) corners to link the yellow 
+and red paths.</p>
+
+<p><img src="../assets/2-torus-4.png" alt="" class="center-image" width="50%" /></p>
+
+<p>Here is the key operation. We have two oriented green loops. To merge them, we 
+create a handle, that is a kind of bridge above the original (not yet finished)
+surface. This creates our first hole. Note that the red path becomes a loop.</p>
+
+<p><img src="../assets/2-torus-5.png" alt="" class="center-image" width="50%" /></p>
+
+<p>Now we do the same with the blue loops.</p>
+
+<p><img src="../assets/2-torus-6.png" alt="" class="center-image" width="50%" /></p>
+
+<p>We now have a two handles, and basically we have built a double torus. To 
+make it look nicer, we can stretch it a bit.</p>
+
+<p><img src="../assets/2-torus-7.png" alt="" class="center-image" width="70%" /></p>
+
+<p>A key thing here is that we can do these operations in the reverse direction. To 
+do so we just have to take scissors and cut along the four loops of the drawing. 
+This will automatically give us the original octagon.</p>
+
+<p>A general theorem (the theorem of classification of the surfaces) tells us that
+for any surface one can find loops, such that cutting along these 
+loops we get a polygonal scheme. Moreover there is a canonical polygonal scheme
+for each surface. The more complicated the polygonal scheme, the higher the 
+genus of the surface. This applies not only to orientable surfaces (that is 
+donuts with multiple holes) but also to non-orientable surfaces, such as 
+<a href="https://en.wikipedia.org/wiki/Klein_bottle">Klein bottle</a>.</p>
+
+<p>If you want to learn more, a reference for this domain with an algorithmic 
+perspective can be found 
+<a href="http://monge.univ-mlv.fr/~colinde/cours/all-algo-embedded-graphs.pdf">here</a>.</p>
+
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

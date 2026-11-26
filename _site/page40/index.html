@@ -87,98 +87,150 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/popular-matchings">
-        Popular matchings
+      <a href="/testability-ES22">
+        Quick read&#58; Testability and local certification
       </a>
     </h1>
 
-    <span class="post-date">13 Nov 2018</span>
+    <span class="post-date">05 Oct 2022</span>
 
-    <p><em>Popular matchings</em> are a nice variant of the classic
-<a href="https://en.wikipedia.org/wiki/Stable_marriage_problem">stable matchings</a>. 
-In this post introduce these matchings, and give some bits of information about 
-them.</p>
+    <p>Hi! To start this new academic year, I’m experimenting a different format. 
+I skimmed through a paper I was curious about, and this post is a very 
+short summary of the context and results. 
+The paper is: <em>Testability and local certification of monotone properties 
+in minor-closed classes</em> (<a href="https://arxiv.org/abs/2202.00543">arxiv page</a>, 
+<a href="https://drops.dagstuhl.de/opus/volltexte/2022/16399/">ICALP version</a>), 
+by <a href="https://oc.g-scop.grenoble-inp.fr/esperet/">Louis Esperet</a> and 
+<a href="https://www.math.mcgill.ca/snorin/">Sergey Norin</a>.</p>
 
-<h2 id="stable-matchings">Stable matchings</h2>
-<p>Remember what a stable matching is. There is bipartite graph, where 
-every node holds an ordering of its neighbours, known as the <em>preference list</em>. 
-A matching $M$ in this graph is stable, if no edge $(u,v)$ that is <em>not</em> in $M$ 
-is such that both $u$ and $v$, would prefer to be matched together instead of 
-the way they are matched (or unmatched) in $M$. Note that such matchings are 
-maximal.</p>
+<h2 id="property-testing">Property testing</h2>
 
-<p>A stable matching always exists and can be computed in linear-time using the 
-famous Gale-Shapley algorithm. Something frustrating with stable matchings is 
-that they may be small with respect to the maximum matching (if one forgets 
-about the preference lists). For example, in the following picture, the stable 
-matching matches the top node on the left, with the bottom node on the right, 
-and prevent the two other nodes from being matched, although all could be 
-matched.</p>
+<p>The paper is about 
+<a href="https://en.wikipedia.org/wiki/Property_testing">property testing</a> 
+and local certification of graph properties. 
+I’ll start with a few definitions for the testing part.</p>
 
-<p><img src="assets/popular.png" alt="" class="center-image" height="300px" /></p>
+<p>In the following, for concreteness, one can think of planarity as the 
+property we look at. 
+A graph $G$ is $\epsilon$-far from a property $P$ if one needs to modify 
+at least $\epsilon |E(G)|$ adjacencies (= replacing edges by non-edges 
+or vice-versa) to get a graph having property $P$. 
+In property testing we are interested in the question of how much we need
+to know about the graph to be able to decide whether it satisfies 
+property $P$ or is $\epsilon$-far from it. 
+Since we are not going to know 
+the entire graph, it is usually impossible to have exact answers, which is 
+why we don’t try to answer correctly for graphs that are very close to 
+having the property (which are likely to be false positive).</p>
 
-<p>This example shows that the size of a stable matching can be half of the size of 
-a maximum matching. 
-If you are in a context where you would like to (at least partially) satisfy 
-the nodes in terms of preference lists, but you would also like to satisfy as many 
-nodes as possible, then you need another form of optimality, and (max-size) 
-popular matchings is a good one.</p>
+<p>There are various ways to query the graph to gain information about it, but 
+in this paper the model is the <em>random neighbor oracle</em>. 
+In this model, a 
+query can either ask to reveal a random vertex, or a random 
+neighbor of a vertex that has already been revealed. This is similar to 
+what is called the <em>sparse model</em>.</p>
 
-<h2 id="popular-matchings">Popular matchings</h2>
-<p>With a stable matching the matched nodes are happy, because they are at a kind 
-of equilibrium, but the other nodes are unhappy because they are not matched at 
-all. 
-What happens if you make the nodes vote for their favourite matching? 
-This makes sense if you do a tournament: for every couple of matchings you make 
-an election, and the winner is the matching that is prefered by the majority of 
-the nodes. In such an election the vertices perfer to be 
-matched, and if matched consider their preference list. Also if there is an 
-ex-eaquo then both matchings win.
-A matching is popular if it wins every election.</p>
+<p>We are interested in the question: what can be tested with a constant 
+number of such queries? 
+In the other words, for which property $P$ can we design 
+an algorithm (the tester) that makes a constant number of random neighbor 
+oracle queries and decides whether the graph has property $P$ 
+or is $\epsilon$-far from it.
+Note that by “constant” we mean that the number of queries does not grow with 
+the size of the graph, but it does depend on $\epsilon$.</p>
 
-<h2 id="relation-with-stable-matchings-and-size-considerations">Relation with stable matchings and size considerations</h2>
-<p>It is known that every stable matching is popular. 
-Thus popularity is a relaxation of stability. 
-Unlike stable matchings, popular matchings can have different sizes, and in 
-particular they can be
-larger the stable matchings (that why we look at them in the first place).
-Actually, stable matchings are the worst popular matchings with respect to size: 
-stable matchings are the popular matchings of minimum size.</p>
+<p>Such an algorithm will necessarily make mistakes and only randomized 
+algorithms make sense. 
+Here the answer will always be correct when the graph satisfies $P$, thus the 
+tester is said to have <em>one-sided error</em>.</p>
 
-<p>We then look for <em>max-size popular matching</em>.
-The good news it that a max-size popular matching can be computed in polynomial 
-time, and that they have size at least 2/3 of the maximum size matching.</p>
+<h2 id="mathcalh-free-monotone-minor-closed">$\mathcal{H}$-free, monotone, minor-closed</h2>
 
-<h2 id="notes">Notes</h2>
-<p>I got aware of this topic at a seminar of 
-<a href="http://www.tcs.tifr.res.in/~kavitha/">Telikepalli Kavitha</a> at <a href="https://www.irif.fr">IRIF</a> 
-in September. After a nice introduction, she told us about her recent papers on 
-the topic (there is a lot to say, with many relevant variants and nice 
-algorithmic techniques).</p>
+<p>Before stating the results of the paper, we need a bit of graph theory 
+vocabulary. 
+A class of graphs is 
+<em><a href="https://en.wikipedia.org/wiki/Graph_minor#Minor-closed_graph_families">minor-closed</a></em> 
+if it is stable by edge and vertex 
+removals, and by 
+<a href="https://en.wikipedia.org/wiki/Edge_contraction">edge contractions</a>.
+<a href="https://en.wikipedia.org/wiki/Robertson%E2%80%93Seymour_theorem">Robertson-Seymour theorem</a>
+states that this is equivalent to say that the class is defined 
+by a finite set of forbidden minors, that is, a finite set of graphs that 
+cannot be obtained by edge and vertex removals, and by edge contractions.
+(You can check that planar graphs are minor-closed, and the corresponding 
+list of forbidden minors is {$K_5,K_{3,3}$}.)</p>
 
-<p>The concept of popular matchings was introduced by Gärdenfors in the seventies, 
-who also proved that stable matchings are popular.<sup id="fnref:1"><a href="#fn:1" class="footnote">1</a></sup> 
-The polynomial algorithm for computing a max-size popular matching is much more 
-recent, it was designed by Telikepalli and Chien-Chung Huang in 2011.<sup id="fnref:2"><a href="#fn:2" class="footnote">2</a></sup> 
-And popular matchings are still a hot topic.<sup id="fnref:3"><a href="#fn:3" class="footnote">3</a></sup></p>
+<p>A class of graphs is <em>monotone</em> if it is closed by taking subgraphs, that 
+is, closed by edge and vertex removals. 
+The equivalent of Robertson-Seymour theorem here would be “this is 
+equivalent to having a finite set of forbidden subgraphs”, but this is wrong. 
+Consider the bipartite graphs. They are closed by subgraphs, but to define 
+bipartite graphs via forbidden subgraphs one needs an <em>infinite</em> family of
+subgraphs: all the cycles of odd length. 
+Therefore there is another notion: for a finite family $\mathcal{H}$ of 
+graphs, the $\mathcal{H}$-free graphs are the ones that do not have a graph
+of $\mathcal{H}$ as a subgraph.</p>
 
-<hr />
+<p>Note that being $\mathcal{H}$-free for some $\mathcal{H}$ implies that the 
+class is monotone, but not the reverse.</p>
 
-<h4 id="footnotes">Footnotes</h4>
+<h2 id="theorem">Theorem</h2>
 
-<div class="footnotes">
-  <ol>
-    <li id="fn:1">
-      <p>P. Gärdenfors, <a href="https://doi.org/10.1002/bs.3830200304">Match making: Assignments based on bilateral preferences</a>. (I couldn’t find it on Google Scholar, but it is accessible on Wiley.)&nbsp;<a href="#fnref:1" class="reversefootnote">&#8617;</a></p>
-    </li>
-    <li id="fn:2">
-      <p>T. Kavitha, C. Huang, <a href="https://doi.org/10.1016/j.ic.2012.10.012">Popular matchings in the stable marriage problem</a>.S&nbsp;<a href="#fnref:2" class="reversefootnote">&#8617;</a></p>
-    </li>
-    <li id="fn:3">
-      <p>See <a href="https://dblp.uni-trier.de/search?q=popular+matching">DBLP “popular matching” search</a>.&nbsp;<a href="#fnref:3" class="reversefootnote">&#8617;</a></p>
-    </li>
-  </ol>
-</div>
+<p>The main theorem of the paper is the following.</p>
+
+<p><strong>Theorem:</strong> For every minor-closed class $\mathcal{G}$, and any monotone 
+property $P$, one can test with one-sided error whether a graph in $\mathcal{G}$ 
+has property $P$.</p>
+
+<p>Remember that we are in the setting with a constant number of random 
+neighbor queries, and note that we restrict the input: instead of any graph, 
+we promise that the input comes from a given minor-closed class.
+(A minor technicality here: the class of all graph is minor-closed, but 
+the theorem actually holds only for proper minor-closed classes, i.e. the ones 
+that are not the set of all graphs.)</p>
+
+<p>This results improves on a 
+<a href="https://ieeexplore.ieee.org/document/8948636">previous result by Czumaj and Sohler</a> 
+that holds only for properties that are $\mathcal{H}$-free. 
+I think this theorem is pretty amazing, because of its generality. Even 
+having results about say bipartiteness is interesting, and here the only 
+hypothesis are just sort of stability conditions (monotonicity and 
+minor-closure).</p>
+
+<h2 id="approximate-local-certification">Approximate local certification</h2>
+
+<p>The techniques used to prove the theorem above can also be used to prove results 
+about local certification. Defining local certification is a bit too long 
+for this post so I will assume that the reader knows the concept. 
+Otherwise, a reference is 
+<a href="https://arxiv.org/abs/1910.12747">this introduction to the topic</a> 
+I wrote recently.</p>
+
+<p>Actually, the result is about <em>approximate local certification</em>: if the graph 
+has the property, then there is a certificate assignment that convinces all 
+the nodes, and if the graph is $\epsilon$-far from the property, no 
+certificate assignment can convince all the nodes. Note that nothing is 
+randomized here.</p>
+
+<p>To state the result we need one more graph definition: a graph class is 
+<em>summable</em> if for any pair of graphs $G_1$, $G_2$ in the class, the 
+disjoint union of $G_1$ and $G_2$ is also in the class.</p>
+
+<p><strong>Theorem:</strong> For any minor-closed class $\mathcal{G}$, and any monotone 
+summable property $P$, it is possible to approximately certify the property
+$P$ for the graphs of $\mathcal{G}$, with constant-size certificates (and 
+constant-size view).</p>
+
+<p>This improves on a 
+<a href="https://www.sciencedirect.com/science/article/abs/pii/S0097316522000516?via%3Dihub">result by Elek</a> 
+that requires bounded degree, and it is actually generalized in the 
+paper to graphs of bounded asymptotic dimension instead of minor-closed graphs. 
+(I hope to blog about asymptotic dimension soon.) Also, if one removes the 
+summability assumption, then the same results holds but with logarithmic 
+size certificates.
+This is interesting to me because it gives some approximate answer to the 
+question of whether minor-closed classes have compact certification.</p>
+
 
   </div>
   
@@ -202,7 +254,7 @@ And popular matchings are still a hot topic.<sup id="fnref:3"><a href="#fn:3" cl
 
       <div class="footer">
         <p>
-          &copy; 2020. All rights reserved.
+          &copy; 2026. All rights reserved.
         </p>
       </div>
     </div>

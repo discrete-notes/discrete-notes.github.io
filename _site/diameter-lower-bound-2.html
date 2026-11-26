@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Diameter lower bound in local certification (2) &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">Diameter lower bound in local certification (2)</h1>
+  <span class="post-date">15 Apr 2021</span>
+  <p>This is the second post about the certification lower bound of diameter. 
+The first post is <a href="./https://discrete-notes.github.io/diameter-lower-bound-1">here</a>.
+In this post I will describe the framework for the reduction from 
+communication complexity.</p>
+
+<p>The content of this post is based on 
+<em><a href="https://www.sciencedirect.com/science/article/abs/pii/S030439751830536X?via%3Dihub">Approximate Proof-Labeling Schemes</a></em> by 
+<a href="https://ckeren.net.technion.ac.il/">Keren Censor-Hillel</a>, 
+<a href="https://sites.google.com/view/amipaz/">Ami Paz</a>, and 
+<a href="https://dblp.org/pid/176/8185.html">Mor Perry</a>.</p>
+
+<h2 id="communication-complexity-background">Communication complexity background</h2>
+
+<p>In the previous post we have been playing with the idea of transferring
+information from one side of the graph to the other. 
+This is formalized by the model of (2-party) communication
+complexity. 
+In this model, there are two players Alice and Bob, who are given inputs
+$x$ and $y$ respectively, and have to compute a function $f(x,y)$. 
+The classic setting is that $x$ and $y$ are binary strings, and $f(x,y)$ is 
+a bit. 
+To compute $f(x,y)$ Alice and Bob exchange information.</p>
+
+<p>The trivial 
+technique is that one of them, say Alice, sends her whole input to Bob, 
+and then Bob computes the function and sends the result to Alice.
+If $x$ and $y$ have size $t$, then this takes $\Theta(t)$ bits.</p>
+
+<p>Sometimes we can do much better. For example, suppose that $f(x,y)$ is the
+number of 1s in $x$ + the number of 1s in $y$ modulo 2 (that is the 
+parity of the concatenation of the inputs). Then it is possible to use only
+$O(1)$ bits of communication: Alice and Bob compute the parity of their 
+own inputs without communication, and just send this one bit to the other 
+player.</p>
+
+<p>For our proof, we will need the non-deterministic variant of this model.
+In non-deterministic communication complexity a prover gives a certificate
+$s_A$ to Alice and a certificate $s_B$ Bob and it should hold that:</p>
+<ul>
+  <li>on <em>yes</em>-instances, that is instances where $f(x,y)=1$, there exists 
+a couple $(s_A,s_B)$ such that after communicating, Alice and Bob do output 1.</li>
+  <li>on <em>no</em>-instances, that is instances where $f(x,y)=0$, there is <em>no</em> 
+couple $(s_A,s_B)$ such that after communicating, Alice and Bob output 1.</li>
+</ul>
+
+<p>The communication is measured by the number of bits in $s_A$ and $s_B$,
+plus the communication between Alice and Bob.</p>
+
+<h2 id="disjointness-problem">Disjointness problem</h2>
+<p>The problem we are going to use is Disjointness ($DISJ$), probably the 
+best known problem in the field. It is defined the following way: 
+$DISJ(x,y)=0$ if there exists a position $i$ such that $x_i=y_i=1$, and 1
+otherwise. In other words Alice and Bob should accept only if the positions
+of the 1s in their inputs are disjoint.</p>
+
+<p><img src="../assets/disjointness.png" alt="" class="center-image" width="70%" /></p>
+
+<p>A celebrated result states that the communication complexity of 
+Disjointness, even in the non-deterministic setting, is $\Theta(t)$. 
+That is, there is no better way to convince Alice and Bob that they have 
+disjoint inputs than to basically write their inputs in the certificates, 
+and let them exchange these certificates to check the consistency. 
+That’s what we are going to use.</p>
+
+<p>Just to give some more intuition, let us consider the opposite problem, 
+$NON-DISJ$, where the <em>yes</em>-instances are the ones where Alice and Bob
+do have a position $i$ such that $x_i=y_i=1$. For this problem there <em>is</em> a 
+very efficient non-deterministic protocol. For <em>yes</em>-instances $s_A=s_B$ 
+is a position $i$ where $x_i=y_i=1$, and Alice and 
+Bob can check that indeed this was a 1 in their respective inputs (and 
+exchange the certificates to check that they were given the same position 
+$i$). 
+There is no way to fool the players in <em>no</em>-instances. 
+This takes only $O(\log t)$ bits of communication complexity.</p>
+
+<h2 id="framework-of-the-reduction">Framework of the reduction</h2>
+
+<p>I will now describe the high-level idea of the reduction.
+We need to translate the Disjointness instances,
+which are the binary strings $x$ and $y$, into diameter instances, which 
+are graphs. 
+Given $x$ and $y$, we are going to consider a graph $G(x,y)$ made by 
+connecting two graphs: $H_1$ whose
+structure depends only on $x$ and $H_2$ whose structure depends only on 
+$y$. These graphs are going to be connected by a set of $p$ edges. 
+The nodes of $H_1$ and $H_2$ to which these edges are connected are called
+<em>gate nodes</em>.</p>
+
+<p><img src="../assets/graph-CC.png" alt="" class="center-image" width="70%" /></p>
+
+<p>(The gate nodes are part of $H_1$ and $H_2$, they are drawn outside in the 
+picture for convenience.)</p>
+
+<p>The key point is that we will build the graphs $G(x,y)$ such that the 
+following claim holds:</p>
+
+<p><em>Claim:</em> $DISJ(x,y)=TRUE$ if and only if $DIAM(G(x,y))\leq k$.</p>
+
+<p>We will describe the precise structure of $G(x,y)$ in the next post. 
+For now let’s see how the reduction works.</p>
+
+<p>The fact that each part depends only on one of the entries means that 
+Alice can compute $H_1(x)$ and Bob can compute $H_2(y)$, without 
+communication. Actually they also know that there will be gate nodes on the 
+other side, so they can also compute whose.</p>
+
+<p><img src="../assets/reduction-1.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Now suppose we have a certification of diameter $\leq k$ with certificates 
+of size $c$. Then in particular for the graphs $G(x,y)$, the usual 
+conditions hold.</p>
+
+<p><img src="../assets/reduction-2.png" alt="" class="center-image" width="80%" /></p>
+
+<p>Let’s now describe the communication complexity protocol. 
+On <em>yes</em>-instances, the prover will give to Alice the certificates of the 
+nodes of the graph she has computed, and to Bob the certificates of the 
+nodes of the graph he has computed.</p>
+
+<p>Alice and Bob, when they receive the certificates, will simulate the 
+local verifier on all the nodes of their graphs, except the gate nodes 
+of the other player.</p>
+
+<p><img src="../assets/reduction-3.png" alt="" class="center-image" width="70%" /></p>
+
+<p>If in this simulation one of the nodes rejects, then 
+they will exchange messages saying that they should reject. If all nodes 
+accept on both side, then they will exchange messages to make sure that 
+the prover gave them the same certificates for the gate nodes. If it is the 
+case they both accept, otherwise they reject.</p>
+
+<p>This is a correct scheme because the strings $x$ and $y$ are disjoint, if
+and only if $G(x,y)$ has diameter $\leq k$, if and only if there exists 
+local certificates such that all nodes accept.</p>
+
+<h2 id="discussion-of-the-sizes">Discussion of the sizes</h2>
+
+<p>The size of the certificate given by the prover to Alice (resp. Bob) is 
+basically the number of nodes of $H_1(x)$ (resp. size of $H_2(y)$) multiplied
+bu the size of 
+the certificates in the local certification setting, $c$.</p>
+
+<p>Let $t$ be the size of $x$ and $y$.
+As we will see in the next post, the function that maps $x$ to $H_1(x)$ 
+(resp. $y$ to $H_2(y)$) is such that $H_1(x)$ and $H_2(y)$ have 
+$\approx \sqrt{t}$ nodes.</p>
+
+<p>Putting things together, thanks to the reduction we now have a 
+non-deterministic communication protocol for Disjointess, that uses 
+$O(\sqrt{t}*c)$ bits, for strings of size $t$. 
+We know that this has to be in $\Omega(t)$.
+Thus $c$ must be of size $\Omega(\sqrt{t})$.</p>
+
+<p>The size of the graph is basically $\sqrt{t}$, thus $n\approx \sqrt{t}$, 
+thus $c$ is in $\Omega(n)$. We get our lower bound!</p>
+
+<p>In the next post we will describe the construction that maps $x$ and $y$
+to $H_1(x)$ and $H_2(y)$.</p>
+
+<p>$\rightarrow$ <a href="https://discrete-notes.github.io/diameter-lower-bound-3">Next post of the series</a></p>
+
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

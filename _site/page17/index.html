@@ -87,69 +87,118 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/bayesian-auctions">
-        Bayesian mechanism design and Yao's principle
+      <a href="/reconstruction-conjectures">
+        Graph reconstruction conjectures
       </a>
     </h1>
 
-    <span class="post-date">21 Nov 2019</span>
+    <span class="post-date">04 Oct 2024</span>
 
-    <p>I attended a talk yesterday about 
-<a href="https://en.wikipedia.org/wiki/Algorithmic_game_theory">algorithmic game theory</a> by 
-<a href="https://www.or.tum.de/en/group/alexandrostsigonias/">Alexandros Tsigonias-Dimitriadis</a>
-as part of Santiago’s <a href="http://www.dii.uchile.cl/acgo/seminar-acgo/">AGCO seminar</a>.
-Here are a few elements from this talk.</p>
+    <p>Last week I attended an online talk by 
+<a href="https://perso.eleves.ens-rennes.fr/people/paul.bastide/">Paul Bastide</a>
+about graph reconstruction. In this post I will follow closely the 
+structure of the first part of his talk, surveying open problems in the area. 
+If you interested, the video is available online <a href="https://scalelite-info.univ-lyon1.fr/playback/presentation/2.3/deb1788b716ce04af06dc1761a32ab0e724bb232-1727436820184">here</a> (with suboptimal sound), and also 
+contains the second part where Paul speaks about his nice work on related problems.</p>
 
-<h2 id="basic-bayesian-auction">Basic Bayesian auction</h2>
+<h2 id="general-approach">General approach</h2>
 
-<p>The very basic setting we are looking at is the following: a client (the bidder)
-comes to a seller (the auctioneer) with the goal of buying a particular item. 
-The auctioneer has to set a price for the item. 
-The bidder knows the maximum price at which she will buy the object (the value 
-of the item for her).
-If the auctioneer’s price is higher than the bidder’s value, the bidder does not 
-buy the item, and if the price is lower then the bidder buys it, but the 
-auctioneer “loses” the difference.</p>
+<p>Graph reconstruction is about reconstructing a graph (or at least deciding 
+if it has a given property) given a collection of partial views of it. 
+In other words, one makes queries to a hidden graph $G$ 
+(for various types of queries) and tries to output the hidden graph, or 
+determine whether $G$ satisfies some property. Sometimes the question is 
+whether this is possible at all, and sometimes the goal is to determine the 
+minimum number of queries needed.</p>
 
-<p>In the <a href="https://en.wikipedia.org/wiki/Bayesian-optimal_mechanism">Bayesian setting</a>, 
-the bidder’s value is taken following a probability 
-distribution, and the auctioneer knows this distribution. 
-Then, the expected revenue of the auctioneer is the price she announces, 
-multiplied by the probability that this price is lower than the value taken by 
-the bidder. In other words, if $F$ is the cumulative probability distribution 
-of the value of the bidder, 
-then the expected revenue for a price $p$ is $p \cdot (1-F(p))$.
-Then the auctioneer chooses a price $p$ that maximizes this quantity.</p>
+<p>This has a similar flavor as graph 
+<a href="https://en.wikipedia.org/wiki/Property_testing">property testing</a> 
+(making queries to a hidden graph), but there is no epsilon: you want to 
+reconstruct the graph (resp. decide the property) exactly and 
+deterministically.</p>
 
-<h2 id="generalizations">Generalizations</h2>
+<p>In the following, I discuss quickly the three conjectures that Paul 
+highlighted in his talk. They use three different types of queries: edge 
+queries, deck queries and line queries.</p>
 
-<p>One can generalize this to work with several bidders. This is called 
-<a href="https://en.wikipedia.org/wiki/Bayesian-optimal_mechanism#The_Myerson_mechanism">Myerson mechanism</a>.</p>
+<h2 id="evasivness-conjecture">Evasivness conjecture</h2>
 
-<p>The paper of Alexandros and his co-authors 
-(<a href="https://arxiv.org/abs/1907.04220">Robust Revenue Maximization Under Minimal Statistical Information</a>)
-goes into another direction and explores the setting where the 
-auctioneer does not know the full distribution of the bidder, but 
-only the mean and an upper bound on the standard deviation. (That’s why it 
-is called <em>robust</em> revenue maximization.) Later they extend it to one 
-bidder buying (or not) several items.</p>
+<p>The most natural type of queries one can think of is: Is (u,v) an edge of the 
+graph? This is an <em>edge query</em>. To be able to ask the question, one needs to 
+know the names of nodes, and here we can assume that they are between 1 and $n$, 
+for a known $n$. We will try to minimize the number of queries, for the
+worst name assignment.</p>
 
-<p>They show matching upper and lower bounds, and their lower bound
-is based on an argument similar to Yao’s minimax principle.</p>
+<p>Now, one would like to prove statements of the form “deciding if the 
+graph is planar can be done in X edge queries”. 
+And at first, this seems hopeless and uninteresting. Indeed, deciding whether 
+the graph is empty takes $n(n-1)/2$ queries, the trivial upper bound.
+But it is not true of every property. For example, deciding whether a graph 
+is a <em>scorpion graph</em> can be done with $O(n)$ queries. The picture below 
+describes such graphs. The proof is non-trivial but shortish, see e.g. 
+<a href="https://math.uchicago.edu/~may/REU2015/REUPapers/Zhao.pdf">here</a>.</p>
 
-<h2 id="minimax-principle">Minimax principle</h2>
+<p><img src="../assets/scorpion.png" alt="" class="center-image" width="90%" /></p>
 
-<p><a href="https://en.wikipedia.org/wiki/Yao%27s_principle">Yao’s minimax principle</a> 
-is a general theorem for randomized algorithms. 
-Basically it is saying that the best randomized algorithm on its worst instance 
-will get the same performance as the best deterministic algorithm on the worst 
-distribution of instances. (This needs a precise statement, to say which thing is 
-optimized first etc.).</p>
+<p>Being a scorpion graph is not a <em>monotone</em> property: it does not stay true 
+when one removes edges. (It seems that “monotone” refers either to removing 
+or to adding edges, depending on the author, but here it doesn’t matter.)
+The <a href="https://en.wikipedia.org/wiki/Aanderaa%E2%80%93Karp%E2%80%93Rosenberg_conjecture">Evasivness conjecture</a>
+states that for all monotone graph property, the edge query complexity is 
+the trivial $n(n-1)/2$. It is also known under the name of 
+Aanderaa–Karp–Rosenberg conjecture.</p>
 
-<p>In the context of Alexandros, the instances are distributions (of which we know
-only the mean and an upper bound on the standard deviation) thus a 
-distribution of instances is a distribution of distributions. 
-This can be made precise, by considering a mixture of distributions.</p>
+<p>There has been a series of papers proving that $c \cdot n^2$ queries are needed, 
+for larger and larger $c$, the current best being $c=1/3$. The conjecture 
+has been proved when 
+$n$ is a power of a prime, by studying “group actions on topological spaces” .</p>
+
+<h2 id="reconstruction-conjecture">Reconstruction conjecture</h2>
+
+<p>Consider now a new setting. One is given access to the <em>deck</em> of the hidden 
+graph $G$, which is the multiset of all the graphs that can be obtained by removing 
+exactly one vertex from $G$ (the <em>cards</em>). 
+On the picture below, the hidden graph is on the left and its deck 
+on the right. Note that for this setting it is important that the vertices 
+do not have no names.</p>
+
+<p><img src="../assets/deck.png" alt="" class="center-image" width="90%" /></p>
+
+<p>It’s not clear how to reconstruct the original graph from the deck, because 
+of all the symmetries. (Try to imagine what you would have done with the 
+deck above.)</p>
+
+<p>The <a href="https://en.wikipedia.org/wiki/Reconstruction_conjecture">reconstruction conjecture</a>
+states that it is always possible to reconstruct a graph from its deck 
+(assuming $n&gt;2$, an edge and two isolated vertices having the same deck).</p>
+
+<p>The conjecture has been proved for various graph classes, such as trees and 
+outerplanar graphs.</p>
+
+<h2 id="graham-tree-reconstruction-conjecture">Graham tree reconstruction conjecture</h2>
+
+<p>A less known conjecture is Graham tree reconstruction conjecture. (The only 
+reference I could find online is <a href="https://arxiv.org/pdf/1109.0522v1">here</a>, 
+but it seems to be well known in the reconstruction community.)</p>
+
+<p>It is based on the notion of line graph. Given a graph $G=(V,E)$, its line graph 
+is the graph $L(G)$, with vertex set $E$ (one vertex for each edge of $G$), 
+such that $(u,v)\in L(G)$ iff $u$ and $v$ correspond to edges that share 
+an endpoint in $G$. See the picture below.</p>
+
+<p><img src="../assets/line-graph-operation.png" alt="" class="center-image" width="80%" /></p>
+
+<p>If we iterate this operation, we get larger and larger graphs, in general, 
+and the sequence $|V(G)|, |L(V(G))|, |L(L(V(G)))| …$ increases rapidly.</p>
+
+<p>The question is: Is it the case that this sequence characterizes the original
+graph $G$? In general, this is not true, because two $k$-regular graphs
+of size $n$, have the same sequence (see the picture below for one step).
+But Graham conjectured that this is true for trees.</p>
+
+<p><img src="../assets/line-regular-graphs.png" alt="" class="center-image" width="90%" /></p>
+
+<p>All these three conjectures are still wide open.</p>
 
 
   </div>
@@ -174,7 +223,7 @@ This can be made precise, by considering a mixture of distributions.</p>
 
       <div class="footer">
         <p>
-          &copy; 2020. All rights reserved.
+          &copy; 2026. All rights reserved.
         </p>
       </div>
     </div>

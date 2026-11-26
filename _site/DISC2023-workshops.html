@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Six workshops at DISC &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">Six workshops at DISC</h1>
+  <span class="post-date">03 Nov 2023</span>
+  <p>This year DISC was 
+<a href="https://www.disc-conference.org/wp/disc2023/">held in L’Aquila</a>, in Italy,
+and there were six workshops. It’s above average, and I have heard that 
+they were all packed (I attended two of them). I guess this is a clear 
+indication of the vitality of the community and the involvement of 
+<a href="https://academia.yannicmaus.de/publications.php">Yannic Maus</a> as 
+workshop chair.</p>
+
+<p>In this post, I’ll quickly list and describe these workshops.</p>
+
+<h2 id="wand-workshop-on-analysis-of-network-dynamics"><a href="https://sites.google.com/view/wand2023/home">WAND</a>: Workshop on Analysis of Network Dynamics.</h2>
+
+<p>This workshop is a new one, organized by three postdocs: 
+<a href="https://sites.google.com/view/emiliocruciani/">Emilio Cruciani</a> (University of Salzburg), 
+<a href="https://fdamore95.github.io/">Francesco D’Amore</a> (Aalto University) and 
+<a href="https://sites.google.com/view/isabellaziccardi/">Isabella Ziccardi</a> (Bocconi University).</p>
+
+<p>It’s nice to see this type of topic having a workshop: network dynamic 
+shows up in many different places in distributed computing (social networks, 
+robots, biological systems etc.), but it seems that the communities are not
+as connected as they could be.</p>
+
+<h2 id="frida-the-10th-workshop-on-formal-reasoning-in-distributed-algorithms"><a href="https://frida-2023.github.io/">FRIDA</a>: The 10th Workshop on Formal Reasoning in Distributed Algorithms</h2>
+
+<p>FRIDA is the place where people interested 
+in bridging the gap between formal methods (verification, certified algorithms)
+and distributed algorithms meet. 
+I had the feeling that it was not held every
+year, but this is because it is not always co-located with DISC: along the 
+years, it has also been held with FORTE, FLoC, QONFEST. 
+(It seems that the current regime is to have it with DISC every other year.)</p>
+
+<p>This year, the main organizers were 
+<a href="https://www.cs.cit.tum.de/tcs/personen/marijana-lazic/#c26286">Marijana Lazić</a>
+(TU Munich)
+and 
+<a href="https://members.loria.fr/Stephan.Merz/">Stephan Merz</a> (INRIA Nancy).</p>
+
+<h2 id="adga-workshop-on-advances-in-distributed-graph-algorithms"><a href="https://adga-workshop.org/2023/">ADGA</a>: Workshop on Advances in Distributed Graph Algorithms</h2>
+
+<p>I’m partial on this workshop: it focuses on topics I like, and I was
+chairing it this year. So instead of telling you how great the talks were 
+(you can check the webpage for the abstracts), I’ll tell you about how the 
+workshop works, which is interesting I believe.</p>
+
+<p>ADGA is a workshop held every year with DISC since 2012, with 
+<a href="https://amoskorman.com/">Amos Korman</a> (CNRS) and 
+<a href="https://jukkasuomela.fi/">Jukka Suomela</a> (Aalto University)
+as the steering committee. Every year they appoint a chair, who decides on 
+the list of speakers, and takes care of the technicalities. The shape of the
+workshop is basically always the same: 6 talks of approximatively one hour 
+each. 
+I think this format is very nice: on the one hand, people are used to it 
+and are looking for it every year, but on the other hand, since the chair 
+changes the program always has a slightly different flavor, and the 
+workload is not always on the same shoulders. When I was a student, ADGA 
+was my highlight of DISC, since the talks are more detailed, thus
+more accessible, and with more background.</p>
+
+<h2 id="amg-algorithms-for-massive-graphs"><a href="https://users.aalto.fi/~uittoj3/AMG2023/">AMG</a>: Algorithms for Massive Graphs</h2>
+
+<p>This is the second edition of this workshop on a topic that is growing in 
+the PODC/DISC scene: models that are in between parallel, 
+centralized and distributed models, such as the MPC model. 
+These have very strong links with more classic LOCAL/CONGEST models, but with 
+new perspectives and exciting twists.</p>
+
+<p>This year it was chaired by <a href="https://users.aalto.fi/~uittoj3/#jara">Jara Uitto</a>
+(Aalto University) (who also founded the workshop). I really enjoyed the talks.</p>
+
+<h2 id="hacda-highlights-of-asynchronous-concurrent-and--distributed-algorithms"><a href="https://sites.google.com/view/hacda-workshop/home">HACDA</a>: Highlights of Asynchronous Concurrent and  Distributed Algorithms</h2>
+
+<p>HACDA is a new workshop, and as you might guess from the name, it has some
+relation with ADGA. The idea is to use the successful format of ADGA, but 
+for a different topic: asynchrony and concurrency. I usually don’t work 
+on this kind of topic, but the lineup of the workshop looked amazing, and 
+was probably a good entry point to the area. 
+<a href="https://sites.google.com/view/naama-ben-david/home">Naama Ben-David</a> (Technion)
+organized the workshop, but could not come to the conference, hence 
+<a href="https://www.cs.toronto.edu/~gelash/">Rati Gelashvili</a> (Novi) chaired it.</p>
+
+<h2 id="podl-workshop-on-principles-of-distributed-learning"><a href="https://dcl.epfl.ch/site/disc2023">PODL</a>: Workshop on Principles of Distributed Learning</h2>
+
+<p>This is the second edition of the workshop, that had its first edition at 
+PODC 2022. Actually it was both a tutorial and a workshop: in the morning, 
+the basics were presented, while the most recent works were discussed in the 
+afternoon. So, there was something for everyone!</p>
+
+<p>I couldn’t attend it, but given the prevalence of AI these days, it’s 
+exciting to see it co-located with DISC. It was organized by 
+<a href="https://nirupam115.github.io/">Nirupam Gupta</a>, 
+<a href="https://rpinot.github.io/">Rafael Pinot</a> 
+and 
+<a href="http://lpdwww.epfl.ch/rachid/index.html">Rachid Guerraoui</a> (all three from EPFL).</p>
+
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

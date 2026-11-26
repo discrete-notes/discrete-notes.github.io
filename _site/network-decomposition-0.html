@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Network decomposition&#58; Introduction &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">Network decomposition&#58; Introduction</h1>
+  <span class="post-date">08 Apr 2020</span>
+  <p>This post is an introduction (and a table of contents) for a series of posts on
+distributed network decomposition.</p>
+
+<p><img src="../assets/caravane-0.jpg" alt="" class="center-image" width="90%" /></p>
+
+<p>One of the most important papers of these recent years in distributed graph 
+algorithms will appear at STOC this summer:</p>
+
+<p>“Polylogarithmic-Time Deterministic Network Decomposition and Distributed 
+Derandomization” by <a href="https://n.ethz.ch/~rozhonv/">Václav Rozhoň</a> and 
+<a href="https://people.inf.ethz.ch/gmohsen/">Mohsen Ghaffari</a> from ETH Zurich.</p>
+
+<p>It is basically the description of a distributed algorithm that performs what is 
+called a <em>network decomposition</em>, faster than before. This decomposition can 
+then be used to do many other things fast, and the paper solves several important 
+open problems of the field.</p>
+
+<p>I quickly looked at the paper when it appeared on arxiv, but I want to 
+understand it better, and writing a series of posts about it is good way to do 
+this.</p>
+
+<p>Here is the my current plan for this series:</p>
+
+<ol>
+  <li><em><a href="https://discrete-notes.github.io/network-decomposition-1-local-algorithms">Local algorithms</a></em>, 
+an introduction to local algorithms, with the example of 
+the maximal independent set problem.</li>
+  <li><em><a href="https://discrete-notes.github.io/network-decomposition-2-impact">Impact for distributed algorithms</a></em>, 
+that is, why is a network decomposition so useful.</li>
+  <li><em><a href="https://discrete-notes.github.io/network-decomposition-3-centralized">Centralized construction</a></em>, 
+how to build a network decomposition with good parameters in a centralized manner.</li>
+  <li><em><a href="https://discrete-notes.github.io/network-decomposition-4-weak-strong">Weak and strong decomposition</a></em>, 
+some useful precisions about the decomposition</li>
+  <li><em><a href="https://discrete-notes.github.io/network-decomposition-5-algorithm">The algorithm</a></em> of Ghaffari and Rozhon.</li>
+</ol>
+
+<p>[Many thanks to Fabien Dufoulon and Yannic Maus for their helpful comments.]</p>
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

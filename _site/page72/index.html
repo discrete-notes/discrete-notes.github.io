@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Discrete notes &middot; Blog
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="posts">
+  
+  <div class="post">
+    <h1 class="post-title">
+      <a href="/teaser-planarity">
+        Teaser for distributed certification of planarity
+      </a>
+    </h1>
+
+    <span class="post-date">27 Aug 2020</span>
+
+    <p>A recent paper of mine, 
+<em>Compact Distributed Certification of Planar Graphs</em> 
+(<a href="https://arxiv.org/abs/2005.05863">here on arxiv</a>) was presented at 
+PODC 2020 (joint work with Pierre Fraigniaud, Ivan Rapaport, 
+Éric Rémila, Pedro Montealegre and Ioan Todinca). 
+<a href="https://www.youtube.com/watch?v=J428OKdCYDE">Here</a> is the link to 
+the video by Pedro.</p>
+
+<p>I was to give a teaser of it at HALG in a few days, but as I 
+cannot be (virtually) present, here is a blog version (and Ioan 
+kindly agreed to give the real talk).</p>
+
+<h2 id="the-problem">The problem</h2>
+
+<p>Consider the following problem.
+The nodes of a graph want to know whether the graph they live in is 
+planar. But every node has a very limited knowledge of the graph.
+Basically, every node can only see its neighborhood.</p>
+
+<p><img src="../assets/planar-teaser-local.png" alt="" class="center-image" width="70%" /></p>
+<p align="center"><small><i>
+The node towards which the arrow is pointing can see only the yellow 
+part of the graph.
+</i></small></p>
+
+<p>More precisely, every node is equipped with a unique identifier, and 
+knows its identifier, its degree, and the identifiers of its neighbors.</p>
+
+<p>The mechanism to decide if the graph is planar or not is the following:</p>
+
+<ul>
+  <li>if the network is not planar, at least one node should raise an alarm</li>
+  <li>if the network is planar, no node should raise an alarm.</li>
+</ul>
+
+<h2 id="with-a-little-help-from-a-friend">With a little help from a “friend”</h2>
+
+<p>The problem cannot be solved without help. Indeed, it could be that 
+locally everything seems fine, for every node, but that there are “long 
+paths” forming a $K_{5}$ for example.</p>
+
+<p>The help comes as a labeling: every node is assigned a label. 
+Theses labels can be seen by the nodes: a node can see its own label 
+and the labels of its neighbors.</p>
+
+<p><img src="../assets/planar-teaser-labels.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Now we want the nodes to have procedure such that the following 
+condition is verified:</p>
+
+<ul>
+  <li>if the network is not planar, then for all possible labeling, 
+at least one node should raise an alarm,</li>
+  <li>if the network is planar, then there exists a labeling such that 
+no node raises an alarm.</li>
+</ul>
+
+<p>Note that this condition is similar to the one of the complexity class 
+NP.</p>
+
+<h2 id="question-and-answer">Question and answer</h2>
+
+<p>It is known that for any property (not just planarity) such a procedure 
+(labeling + rule to raise an alarm or not) exists, but the labels are 
+large. Now the question is:</p>
+
+<p><strong>Question:</strong> What is the optimal label size?</p>
+
+<p>And our answer is:</p>
+
+<p><strong>Theorem:</strong> The optimal label size is $\Theta(\log n)$.</p>
+
+<h2 id="technique">Technique</h2>
+
+<p>Two words on the technique.</p>
+
+<p>Things that do not work:</p>
+
+<ul>
+  <li>Kuratowski theorem: it is not easy to certify locally that something 
+(a minor) does not exist.</li>
+  <li>Coordinates: if the endpoints of two edges are far away in the graph, 
+they cannot check whether the two edges intersect or not.</li>
+  <li>face numbering: this is more tricky, but there are examples where any 
+local verification could be fooled if given only face and edge numbers.</li>
+</ul>
+
+<p>What we do (in a nutshell):</p>
+
+<ul>
+  <li>We first locally encode a transformation of the graph, where we 
+basically blow up a spanning tree, to have an hamiltonian cycle.</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/planar-teaser-tree-1.png" alt="" class="center-image" width="70%" /></td>
+      <td><img src="assets/planar-teaser-tree-2.png" alt="" class="center-image" width="70%" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>Then we use this Hamiltonian cycle to order the nodes along a line 
+(similarly to outerplanar graphs), and then giving to every node its 
+rank on the line is basically enough for the node to check the planarity
+of this transformed graph.</li>
+</ul>
+
+<p><img src="../assets/planar-teaser-outerplanar.png" alt="" class="center-image" width="70%" /></p>
+
+
+  </div>
+  
+</div>
+
+<div class="pagination">
+  
+    <a class="pagination-item older" href="/page73/">Older</a>
+  
+  
+    
+      <a class="pagination-item newer" href="/page71/">Newer</a>
+    
+  
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

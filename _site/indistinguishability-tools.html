@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Tools for indistinguishability proofs &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">Tools for indistinguishability proofs</h1>
+  <span class="post-date">02 Feb 2022</span>
+  <p>One of my areas of research is the study of algorithms that are 
+distributed (in space but also in time), and that are local, in the sense
+that the decisions are based on a partial view of the system/input. 
+In this area (at least for distributed graph algorithms), a standard
+technique is <em>indistinguishability</em>. 
+The proofs using this technique often end up using some combinatorics 
+results, and working on such a proof recently I had to expand my 
+combinatorics toolbox.
+The purpose of this post is to give an intuition of the
+indistinguishability technique, and to list a few results that are 
+useful to me.</p>
+
+<h2 id="lets-start-with-a-jigsaw-puzzle">Let’s start with a jigsaw puzzle</h2>
+
+<p>Suppose we want to design a jigsaw puzzle that only leads to 
+configurations that are “waves”, like this one:</p>
+
+<p><img src="../assets/puzzle-serpentin-1.png" alt="" class="center-image" width="80%" /></p>
+
+<p>Suppose that you have designed the pieces in such a way that not 
+only the configuration above works, but also this one:</p>
+
+<p><img src="../assets/puzzle-serpentin-2.png" alt="" class="center-image" width="80%" /></p>
+
+<p>Now, there is a problem: by using only connections that already appeared 
+in the two waves above (thus that are “correct”), we can create following
+configuration, that is not a wave, but a circle.</p>
+
+<p><img src="../assets/puzzle-cycle.png" alt="" class="center-image" width="30%" /></p>
+
+<p>Here, it is not possible to create pieces that would work
+with both wave instances, but not with the circle.</p>
+
+<p>A way to see this is that, if we want to allow waves with these color 
+patterns, but no circles, then we need more global rules than just “this 
+pieces fits with this one”. 
+For example, we could specify that there cannot be three pieces
+in a row that have the “same curvature” (eg after two hill-shaped pieces, 
+we want a valley-shaped piece).</p>
+
+<p>This is an example of a 
+global properties that cannot be reduced to a collection of 
+very local properties. 
+In other words, with only a “local view”, one cannot distinguish between correct 
+configurations and incorrect configurations.</p>
+
+<h2 id="indistinguishability-for-algorithms">Indistinguishability for algorithms</h2>
+
+<p>The idea of indistinguishability proofs is basically the one above. 
+If the algorithm is too local (= does not see enough of the system), then 
+it cannot lead to correct decisions on all instances. 
+Or more specifically, we can design a set of instances, such that if the 
+algorithm is correct on these instances, then it will be incorrect on 
+another instance. 
+This is easier to get with decision problems: because of locality, 
+accepting a set of <em>yes</em>-instances will automatically lead to also 
+accepting a <em>no</em>-instance.</p>
+
+<p>The jigsaw example above can be translated into a more serious 
+distributed graph algorithm lower bound. Suppose that you consider 
+a directed network where the nodes have identifiers, and the nodes want to check 
+that the network is a directed path. We want this verification to be 
+very local, thus we restrict ourselves to algorithms where every node 
+looks at its successor (if it has one), and either stays silent, or 
+raises an alarm saying “this is not a path!”. Can such an algorithm 
+exist? No. 
+Indeed, on the instances $(0,1,2,3,4,5,6,7,8,9,10,11)$ and 
+$(0,2,5,8,3,6,9,4,7,10,1,11)$ every node has to stay silent, 
+which implies that on the cycle $(1,2,5,6,9,10,1)$ every node will stay 
+silent, although at least one should raise the alarm.</p>
+
+<p>This is a simplistic example, but the same idea can work for much more 
+subtle properties.</p>
+
+<h2 id="defining-a-meta-graph">Defining a meta-graph</h2>
+
+<p>A classic way to derive proofs by indistinguishability is to consider 
+a meta-graph where the nodes are all the local views (and possibly the 
+decisions of the algorithm on this view), and to put an edge between 
+two nodes that correspond to views that are adjacent in some correct 
+configuration.</p>
+
+<p>For example, in the jigsaw puzzle, one could have one node for every 
+piece, and add an oriented edge between two pieces that can follow one 
+another in a correct wave. 
+Now, we could derive the contradiction from this graph: if we put the 
+edges that correspond to our two example waves in this graph, then it
+is not acyclic anymore, and by creating the instance that corresponds to 
+a cycle, we create an incorrect configuration where everything is fine 
+locally.</p>
+
+<h2 id="handy-extremal-combinatorics-tools">Handy extremal combinatorics tools</h2>
+
+<p>In real life, one might have to work quite
+hard to prove that the meta-graph contains a sub-structure that corresponds
+to an incorrect configuration.</p>
+
+<p>A useful result is the following:</p>
+
+<p><strong>Theorem (<a href="https://www.sciencedirect.com/science/article/pii/0095895674900525?via%3Dihub">Bondy, Simonovits</a>)</strong>
+Any graph on $n$ vertices with at least $100kn^{1+1/k}$ edges contains
+a cycle of length $2\ell$, for every integer $\ell \in [k,kn^{1/k}]$.</p>
+
+<p>For example, in 
+<a href="https://www.theoryofcomputing.org/articles/v012a019/">this paper</a> by 
+Göös and Suomela, one first proves that considering enough <em>yes</em>-instances
+leads to a large number of edges in the meta-graphs, and then use the 
+result above to conclude.</p>
+
+<p>In other contexts, one may be interested in substructures that are not
+cycles. Fortunately, there is a huge literature on this type of problems, 
+sometimes called Turán-type theorems (see
+<a href="https://en.wikipedia.org/wiki/Tur%C3%A1n_number">Turán numbers</a>).</p>
+
+<p>For example, if you look for a complete bipartite graph in a graph that is itself
+bipartite, then the right pointer is 
+<a href="https://en.wikipedia.org/wiki/Zarankiewicz_problem">Zarankiewicz problem</a>, 
+and one upper bound is given by the Kővári–Sós–Turán theorem.</p>
+
+<h2 id="one-more-tool-about-set-intersections">One more tool about set intersections</h2>
+
+<p>In the proof I wanted to do, every edge had a set of colors, and in order 
+to use the Kővári–Sós–Turán bound, I needed to prove that there was a pair of 
+colors such that the edges having both colors formed a large enough 
+set.</p>
+
+<p>In the end, what I needed was a result saying that for a ground set of a
+given size, if there are many sets, and that every set is large enough, 
+then there must be two sets with a large enough intersection.</p>
+
+<p>I struggled more than expected, but finally found the following lemma.</p>
+
+<p><strong>Theorem (Corrádi):</strong> Let $A_1, …, A_N$ be $r$-element sets and $X$
+be their union, if $|A_i \cap A_j| \leq k$, for every $i \neq j$, then:</p>
+
+<p>\(\mid X \mid \geq \frac{r^2N}{r+(N-1)k}\).</p>
+
+<p>For the anecdote, I first found the lemma mentionned in these 
+<a href="https://homes.cs.washington.edu/~anuprao/pubs/CSE599sExtremal/lecture3.pdf">lecture notes</a>,
+where it is connected to 
+<a href="https://en.wikipedia.org/wiki/Pseudorandom_generator">pseudorandom generators</a>, 
+with a proof but no citation. Then I discovered that there was a wikipedia
+article about this, <a href="https://de.wikipedia.org/wiki/Lemma_von_Corr%C3%A1di">but only German</a>. 
+I could use the references and find the book 
+<a href="https://www.mathematik.uni-muenchen.de/~kpanagio/draft.pdf">Extremal Combinatorics</a>
+by Stasys Jukna, from which I took the formulation above.</p>
+
+<p><em>Thanks to Fabien Dufoulon for catching many typos in a first version of 
+this post..</em></p>
+
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

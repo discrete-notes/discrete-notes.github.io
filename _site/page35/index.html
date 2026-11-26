@@ -87,158 +87,208 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/simulation-1">
-        Simulation argument I. General technique
+      <a href="/crossing-number">
+        Quick read&#58; Low crossing numbers
       </a>
     </h1>
 
-    <span class="post-date">11 Feb 2019</span>
+    <span class="post-date">20 Jan 2023</span>
 
-    <p>As
-<a href="https://discrete-notes.github.io/january-2019-notes">said earlier</a> 
-on this blog, a 
-<a href="https://arxiv.org/abs/1901.02441">recent preprint</a> 
-proves a set of long-expected lower bounds for distributed graph algorithms. 
-This post is the first of a (short) series of (short) posts about the basics of 
-this paper.</p>
+    <p>In December, I participated in an algorithms/OR 
+<a href="http://gdrro.lip6.fr/?q=node/294">mini-workshop</a>, where I attended the talk 
+of <a href="https://csikosm.github.io/">Mónika Csikós</a> about her work on structures 
+with low 
+crossing number 
+(more precisely: <a href="https://drops.dagstuhl.de/opus/volltexte/2021/13827/pdf/LIPIcs-SoCG-2021-28.pdf">this paper</a>
+and <a href="https://arxiv.org/pdf/2209.01147.pdf">that paper</a> 
+with <a href="https://lipn.univ-paris13.fr/~mustafa/index.html">Nabil Mustafa</a>). 
+Here is a glimpse of it.</p>
 
-<hr />
+<h2 id="set-systems-and-crossing-number">Set systems and crossing number</h2>
 
-<p><img src="assets/puzzle-1.png" alt="" class="center-image" width="50%" /></p>
+<p>A <em>set system</em> $(X,S)$ is just a ground set $X$ with a family of subsets $S$. 
+Alternatively, you can think of an hypergraph: a set of vertices 
+with a set of hyperedges. 
+I will use both points of view.</p>
 
-<hr />
+<p>The picture below illustrates a set system with $S=${$S_1, S_2, S_3, S_4$}.</p>
 
-<h2 id="a-series-of-posts">A series of posts</h2>
+<p><img src="../assets/set-system.png" alt="" class="center-image" width="70%" /></p>
 
-<p>In this first post we give an overview of the <em>simulation argument</em>, which is 
-the framework used for the lower bound.</p>
+<p>Now, consider a pair of vertices $x,y \in X$. Such a pair <em>crosses an hyperedge</em> 
+if it has one endpoint in the hyperedge, and one endpoint out of it. 
+For example in the picture above $(x_1,x_2)$ crosses $S_4$ (but no other 
+hyperedge).</p>
 
-<p>The next posts will be about:</p>
-
-<ul>
-  <li>specific construction for edge labelings on bicolored trees</li>
-  <li>Example 1: sinkless orientation</li>
-  <li>Example 2: maximal matching</li>
-</ul>
-
-<p>Most of the content of this series is probably better explained in the 
-preprint cited above, so you may want to look at it instead of these posts! 
-The main difference will appear in the second post where I propose a slightly 
-different vocabulary, based on polynomials. The posts assume familiarity with 
-the local model.</p>
-
-<h3 id="a-few-bits-of-context">A few bits of context</h3>
-
-<p>The simulation technique can be traced back to Linial, 
-and his $\Omega(\log^*n)$ lower bound for coloring.<sup id="fnref:1"><a href="#fn:1" class="footnote">1</a></sup>
-However, it did a come-back with 
-<a href="https://arxiv.org/pdf/1511.00900.pdf">a 2015 paper</a> that had a different point 
-of view. 
-It was then simplified and improved.<sup id="fnref:2"><a href="#fn:2" class="footnote">2</a></sup> 
-The technique was an important part of 
-<a href="http://adga.hiit.fi/2017/hirvonen.pdf">the talk of Juho Hirvonen</a> 
-at the 
-<a href="http://adga.hiit.fi/2017/">2017 ADGA workshop</a>.</p>
-
-<h2 id="overview-of-the-simulation-argument">Overview of the simulation argument</h2>
-
-<p>The core question of the simulation argument is the following. 
-Suppose that in time $T$ you can solve a problem. 
-Then what can you solve if you have only $T-1$ rounds? 
-For example, if you can solve coloring with $c$ colors in $T$ rounds, can you 
-solve coloring with $2^c$ colors (which is easier) is $T-1$ rounds?
-For lower bounds, the basic line of reasoning is the following.</p>
-
-<h3 id="base-step-0-rounds">Base step: 0 rounds</h3>
-<p>Fix a problem $P$.
-Suppose you have a way to do the following transformation.</p>
-
-<p><em>Start with:</em><br />
-an algorithm $A$ in $T$ rounds for a problem $P$. <br />
-<em>Change it into:</em> 
-an algorithm $A’$ in $T-1$ rounds for another problem $P’$.</p>
-
-<p>Then, say you want to prove that solving $P$ requires more than one
-round. 
-Then you only need to prove that you have a transformation as above, with $T=1$, 
-and that $P’$ is not trivial (that is, to prove that 
-$P’$ cannot be solved in zero round).
-Indeed if there is an algorithm in one round for $P$, then you can transform it 
-into an algorithm in 0 round for $P’$, which would contradict the 
-non-triviality of $P’$. 
-At this point, you know that $P$ requires at least two rounds. 
-This may sound silly as we have just moved the difficulty from one problem to
-another: for this technique to work, we need to be able to prove that $P’$ is 
-non-trivial. But this is usually much simpler.</p>
-
-<h3 id="induction">Induction</h3>
-<p>Lower bounds of one rounds are not super exciting, and one would like to prove
-bounds of $k+1$ rounds, for some $k$. 
-The argument goes the following way.
-For the sake of contradiction, suppose there is an algorithm in $k$ rounds for 
-your problem $P$.
-Now you prove that there exists a family of problems $P_0, P_1, P_2, …,P_k$, with 
-$P_0=P$, such that:</p>
+<p>We are interested in computing a graph $G$ on top of the hypergraph, whose 
+vertex set is equal to
+the vertex set $X$ of the hypergraph, and whose edge set $E\subseteq X^2$ is 
+such that:</p>
 
 <ul>
-  <li>none of them is trivial</li>
-  <li>given an algorithm for $P_i$ in $k-i$ rounds, you can transform it into an 
-algorithm in $k-i-1$ rounds for $P_{i+1}$.</li>
+  <li>it satisfies some structural constraints, for example being a spanning 
+path or a spanning tree or a perfect matching ;</li>
+  <li>it has <em>low crossing number</em> which means that for every hyperedge $S_i$, the 
+number of edges of $G$ crossing $S_i$ is small.</li>
 </ul>
 
-<p>The second bullet implies that $P_k$ can be solved in $0$ rounds, which impossible 
-because the first bullet states that it is non-trivial. 
-Thus $P$ needs at least $k+1$ rounds.</p>
+<p>For example, below are two spanning paths for the same set system. The first 
+one has crossing number 2 (every hyperedge is crossed at most twice), while 
+the second has crossing number 6, because the hyperedge in the middle is 
+crossed six times.</p>
 
-<h3 id="simulation-argument">Simulation argument</h3>
-<p>The question now: how do you define a transformation from one problem to another? <br />
-Suppose you know an algorithm in $T$ rounds, but you have only a view of 
-$T-1$ rounds. Then you can do the following.</p>
+<p><img src="../assets/crossing-nb-1.png" alt="" class="center-image" width="65%" />
+<img src="../assets/crossing-nb-2.png" alt="" class="center-image" width="65%" /></p>
 
-<ul>
-  <li>Imagine all the possible ways your $(T-1)$-neighborhood could be extended to a 
-$T$-neighborhood.</li>
-  <li>Compute a solution for each of these extensions, using your $T$-round algorithm.</li>
-  <li>Label your node/edges with the set of all the labels that the T-round algorithm
-would use in at least one of these extensions.</li>
-</ul>
+<h2 id="an-application">An application</h2>
 
-<p>Obviously you are not solving the original problem because you are labeling your
-node/edges with sets of labels, instead of labeling them with only one label. 
-Also this labeling may be uninteresting: every node/edge could be labeled with 
-all the possible labels. 
-But maybe it <em>is</em> interesting. 
-And then you may be able to define a non-trivial problem $P’$ 
-(probably a quite artificial problem but it’s ok) such that this set-labeling 
-is a proper labeling for $P’$.</p>
+<p>Such structures with low crossing number have a lot of applications in 
+geometry, theory of ML, and discrepancy theory. 
+Here is a simple example.</p>
 
-<h3 id="simplification-step">Simplification step</h3>
-<p>You may also want to have a simplification step. 
-This is a step that you perform after you have labeled your nodes/edges with 
-sets of labels.
-The goal is to simplify the proof, by replacing the sets of labels by something 
-simpler, typically simple labels. For example you decide that every set of labels 
-{$a,b$} is replaced by $a$. For this step to be useful you need that:</p>
+<p>Suppose you have a huge set system, and you want a very compact data structure 
+to answer queries of the form 
+“list the points in hyperedge X”. If you have a spanning path with 
+low crossing number, this is easy. 
+Indeed, you just have to store the points in the order of the path, and then
+for every hyperedge store a few intervals.
+This is because for any hyperedge the path crosses the border only a 
+small number of times, and it is enough to remember what are the points of 
+entry and exit. See the picture below.</p>
 
-<ul>
-  <li>one can compute the simplification without further communication (e.g. no 
-synchronization with neighbors)</li>
-  <li>the new labels fit into a language that has good properties, in particular, it 
-is not trivial.</li>
-</ul>
+<p><img src="../assets/crossing-nb-3.png" alt="" class="center-image" width="90%" /></p>
 
-<h3 id="footnotes">Footnotes</h3>
+<h2 id="a-condition-for-existence">A condition for existence</h2>
 
-<div class="footnotes">
-  <ol>
-    <li id="fn:1">
-      <p>The simulation argument appears more clearly in the <a href="https://users.ics.aalto.fi/suomela/doc/linial-easy.pdf">modern version of the proof</a>&nbsp;<a href="#fnref:1" class="reversefootnote">&#8617;</a></p>
-    </li>
-    <li id="fn:2">
-      <p>See <a href="https://arxiv.org/abs/1902.09958">this recent note</a> by <a href="https://disco.ethz.ch/alumni/brandts">Sebastian Brandt</a> that formalizes precisely the approach.&nbsp;<a href="#fnref:2" class="reversefootnote">&#8617;</a></p>
-    </li>
-  </ol>
-</div>
+<p>To get some intuition about the crossing number, consider a
+hypergraph that contains all the possible hyperedges on a set of $n$ vertices. 
+This hypergraph does not have a spanning path of crossing number lower than 
+$n-1$. 
+Indeed, for any path, the hyperedge that takes every 
+other vertex of the path is crossed $n-1$ times. See the picture below.</p>
+
+<p><img src="../assets/crossing-sans-VC.png" alt="" class="center-image" width="80%" /></p>
+
+<p>It is actually a challenge to get crossing number $o(n)$, and it is already 
+useful to have this, hence when we say “low crossing number”, we mean “crossing number 
+$o(n)$”. Note that the example above shows that we cannot always hope for a 
+spanning path with a low crossing number. 
+Nevertheless, by bounding some structural parameters of the hypergraph 
+one can ensure that a spanning path with low crossing number exists. 
+Specifically:</p>
+
+<p><strong>Theorem:</strong> If the dual VC dimension of $(X,S)$  is at most $d$, then there 
+exists a spanning path with crossing number $O(n^{1-1/d})$.</p>
+
+<p>I don’t want to define the dual VC dimension here, since it is not needed 
+for the rest of the post, and it is a bit of a mouthful. But let’s just 
+say that bounding it rules out the behavior above, while many natural 
+hypergraphs do have a bounded dual VC dimension (including the ones arising 
+from geometry, which is one of the main applications of what we discuss here).</p>
+
+<h2 id="the-previous-algorithm">The previous algorithm</h2>
+
+<p>In 1989, Chazelle and Welzl gave a polynomial algorithm for computing a 
+spanning tree with low crossing number (see <a href="https://link.springer.com/content/pdf/10.1007/BF02187743.pdf">this paper</a>) under the assumption of the theorem above. 
+The main contribution of Csikós-Mustafa paper is to improve the complexity 
+by modifying the algorithm in several clever ways.
+For the explanation we will keep the example of a spanning paths, but again 
+it could be a spanning tree or a perfect matching.</p>
+
+<p>The original algorithm 
+follows the intuition of the 
+<a href="https://en.wikipedia.org/wiki/Multiplicative_weight_update_method">multiplicative weight update method</a>. 
+The algorithm defines and updates a <em>weight for every hyperedge</em> and a
+<em>cost for every edge</em> (here edge simply means an element of $X^2$, or in 
+other words, we have an underlying clique).
+The <em>cost of an edge</em> will simply be the sum of the weights of the hyperedges 
+it crosses. 
+Let’s see the pseudo-code and then comment on it.</p>
+
+<ol>
+  <li>Initially, every hyperedge has weight 1.</li>
+  <li>For $i=1$ to $n-1$:
+    <ul>
+      <li>Select an edge $e$ with minimum cost, and add it to the path.</li>
+      <li>Double the weight of any hyperedge that is crossed by $e$.</li>
+      <li>Remove all vertices that have two incident edges selected (i.e. those that 
+do not need more edges, since we look for a path).</li>
+    </ul>
+  </li>
+</ol>
+
+<p>Intuitively, here is what’s going on. Since, we want to minimize the 
+maximum crossing number of an hyperedge, one wants to keep an eye on the 
+hyperedges that are already crossed by a lot of selected edges, and try to 
+avoid adding even more edges crossing them. 
+In the algorithm, an hyperedge in this situation will have a high weight, 
+hence in general the algorithm will not 
+pick an edge that is crossing it. The magic of the 
+multiplicative weight update method (and of the dual VC dimension) is that 
+doubling the weights allows to get theoretical guarantees on the outcome.</p>
+
+<p>Now the complexity of this algorithm is basically the cost of 
+finding the edge of minimum cost for each iteration of the loop, which 
+leads to $O(mn^3)$ (where $n$ is the size of $X$ and $m$ is the size of $S$).</p>
+
+<h2 id="key-new-idea-sampling-edges">Key new idea: sampling edges</h2>
+
+<p>The new algorithm achieves complexity of $\tilde{O}(mn^{1/d}+n^{2+1/d})$. 
+The dependency in $d$ might seem counter-intuitive: the larger the parameter, 
+the fastest they solve the problem. But remember that the goal is to compute
+a spanning path with crossing number $O(n^{1-1/d})$, hence the target becomes 
+easier to reach when $d$ increases.</p>
+
+<p>For the new algorithm, the key idea is to avoid 
+the costly procedure of finding the edge with the smallest cost. 
+Instead, we will do some sampling. That is, we define <em>weights for edges</em>, 
+and sample according to these weights, which means that the probability 
+of picking an edge will be proportional to the weight.
+Just to clarify the vocabulary: now both edges and hyperedges have weights, 
+and there are no cost anymore.</p>
+
+<p>So how do we update the weights of the edges in order to give more weights 
+to the ones that do not cross already-heavy hyperedges? One way would be, 
+for every edge, to go over the hyperedges it crosses and infer some weight, 
+but we would revived the $O(mn^2)$ we want to avoid. 
+Instead the edge weight update will itself depend on a sampling.</p>
+
+<p>Here is the pseudo-code of the modified algorithm.</p>
+
+<ol>
+  <li>Initially, every hyperedge and every edge has weight 1.</li>
+  <li>For $i=1$ to $n-1$:
+    <ul>
+      <li>Sample an edge $e$ according to edge weights, and add it to the path.</li>
+      <li>Sample a hyperedge $h$ according to hyperedge weights.</li>
+      <li>Double the weight of any hyperedge that is crossed by $e$.</li>
+      <li>Halve the weights of any edge that is crossing $h$.</li>
+      <li>Remove all vertices that have two incident edges already in the path.</li>
+    </ul>
+  </li>
+</ol>
+
+<p>Thanks to sampling, the complexity of each loop is reduced. What is less
+clear is whether this is good enough to lead to a good path. And the answer
+is no a priori.</p>
+
+<h2 id="more-new-ideas">More new ideas</h2>
+
+<p>Something that makes the algorithm above deviate from the desired behavior 
+is the innocent-looking last step of every loop (that is, removing 
+the vertices that are useless) that messes up the structure of the weights. 
+And the error is amplified, iteration after iteration. What the authors do
+is to reinitialize the weights periodically (a logarithmic number of times), 
+to avoid too much deviation.</p>
+
+<p>Finally, to gain even more on the complexity, they also do not fully perform
+the weight doubling and weight halving, and again sample (uniformly this 
+time) for this step.</p>
+
+<p>A very nice algorithm! And also an implementable one: the authors have an 
+<a href="https://github.com/csikosm/LowCrossingMatchings">open-access code</a> that
+can handle large instances.</p>
+
 
   </div>
   
@@ -262,7 +312,7 @@ is not trivial.</li>
 
       <div class="footer">
         <p>
-          &copy; 2020. All rights reserved.
+          &copy; 2026. All rights reserved.
         </p>
       </div>
     </div>

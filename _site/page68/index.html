@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Discrete notes &middot; Blog
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="posts">
+  
+  <div class="post">
+    <h1 class="post-title">
+      <a href="/build-certify-2">
+        Can we always build and certify at the same time? (MST with fragments)
+      </a>
+    </h1>
+
+    <span class="post-date">06 Oct 2020</span>
+
+    <p>This is the second post of a series about self-stabilization. 
+(The first post is <a href="https://discrete-notes.github.io/build-certify-1">here</a>). 
+Many 
+self-stabilizing algorithms build and certify a solution at the same 
+time, and the main question of this series is whether this is always 
+possible if one insists on space and time efficiency.</p>
+
+<p>We will discuss this question on a particular problem: minimum spanning
+tree. To do so we first need to describe the classic structure of MST 
+algorithms, and the certification that follows. That’s what this post 
+is about.</p>
+
+<p><img src="../assets/arbre-fragments.png" alt="" class="center-image" width="60%" /></p>
+
+<h2 id="building-an-mst-with-fragments">Building an MST with fragments</h2>
+
+<p>The classic way to build a minimum spanning tree (MST), is to use 
+so-called <em>fragments</em>. This technique originates from 
+<a href="https://en.wikipedia.org/wiki/Bor%C5%AFvka%27s_algorithm">Borůvka’s algorithm</a> 
+and is used in the celebrated 
+<a href="https://en.wikipedia.org/wiki/Distributed_minimum_spanning_tree#GHS_algorithm">GHS algorithm</a>.
+We will describe this approach on the following weighted graph.</p>
+
+<p><img src="../assets/MST-1.png" alt="" class="center-image" width="90%" /></p>
+
+<p>The general method is the following.
+We will select edges little by little.
+At any point of the algorithms, there are <em>fragments</em>, 
+which are sets of nodes, such that they are connected by a spanning 
+tree of selected edges. At the beginning, every node is its own fragment.
+When a new edge is selected, the two fragments of the two endpoints 
+merge, that is, the two sets of nodes merge into one set, and the two 
+spanning trees are connected into one spanning tree.
+It can be that more than two trees merge at the same time.
+ At the end of the 
+computation there is only one fragment, with one spanning tree, and 
+this spanning tree has minimum weight.</p>
+
+<p>Now let’s get into the details with our example. (For simplicity, we do 
+not rewrite all the weights on all the pictures.)</p>
+
+<p>First, every node 
+chooses the lightest among its adjacent edges. In the picture, a yellow
+ arrow $u \rightarrow v$ means that $u$ chooses $(u,v)$.</p>
+
+<p><img src="../assets/MST-2.png" alt="" class="center-image" width="90%" /></p>
+
+<p>For now, we consider only the case where the edge weights are distinct, 
+like in our example.
+Then there is no choice for the nodes, and all 
+the edges that have been chosen by at least one node are selected.
+The set of selected edges forms a forest, and each tree of this forest 
+is a fragment.</p>
+
+<p><img src="../assets/MST-3.png" alt="" class="center-image" width="90%" /></p>
+
+<p>(In the picture above, the non-selected edges between nodes of a 
+fragments are more transparent, because they will not be useful anymore.)</p>
+
+<p>So now for the second phase, every fragment chooses the <em>lightest 
+out-going edge</em> that is the lightest among all edges that have exactly 
+one extremity in the fragment.</p>
+
+<p><img src="../assets/MST-4.png" alt="" class="center-image" width="90%" /></p>
+
+<p>And again, we merge the corresponding fragments by selecting the chosen
+edges.</p>
+
+<p><img src="../assets/MST-5.png" alt="" class="center-image" width="90%" /></p>
+
+<p>The last phase is the one where the last fragments get merged.</p>
+
+<p><img src="../assets/MST-6.png" alt="" class="center-image" width="90%" /></p>
+
+<p>And we get the final tree, which is a minimum spanning tree.</p>
+
+<p><img src="../assets/MST-7.png" alt="" class="center-image" width="90%" /></p>
+
+<h2 id="properties">Properties</h2>
+
+<p>Here are a few comments about this process. We will reuse some of these
+properties in the next post.</p>
+
+<ul>
+  <li>
+    <p>Here we have assumed that the weights are distinct, but in general 
+this is not the case. If not, then we need an extra step, where the 
+nodes decide which of the lightest outgoing edges will be selected. 
+Also an extra-step is needed in case two fragments choose ceach other to
+ merge, but using different edges. Again the nodes can decide which 
+ edge wil be kept.</p>
+  </li>
+  <li>
+    <p>The process is incremental: the edges that have been added in an early 
+phase are kept during the whole computation and appear in the final
+MST.</p>
+  </li>
+  <li>
+    <p>There are at most $O(\log n)$ phases, because the number of fragments 
+is at least halved at each phase.</p>
+  </li>
+  <li>
+    <p>In the process, the merging is quite uncontrolled: it could be that a
+fragments merges with just one other fragment (like in the two last 
+phases in the example), but it can also be two (like in the first 
+phase, in the middle and on the left), or actually $\Theta(n)$.</p>
+  </li>
+  <li>
+    <p>Also the place where the fragments merge is uncontrolled: a large 
+fragment can be merging with one fragment in some places and with 
+another fragment very far away.</p>
+  </li>
+</ul>
+
+<h2 id="mst-certification">MST certification</h2>
+
+<p>It is possible to certify an MST by basically describing the key pieces 
+of the process above. This scheme uses certificates of $O(\log^2!n)$ bits
+which is very good, although not optimal for every weight range.</p>
+
+<p>We will describe these labels quickly, using the same example as above. 
+In particular we will focus on the node named $I$ in the following 
+drawing.</p>
+
+<p><img src="../assets/MST-certificates-1.png" alt="" class="center-image" width="80%" /></p>
+
+<p>For this node, the important steps are: the merge with $J$, then the 
+merge of the fragment $[I,J]$ with the fragment $[F,H]$, and then 
+the merge of $[I,J,F,H]$ with $[A,B,C,D,E,G]$.</p>
+
+<p><img src="../assets/MST-certificates-2.png" alt="" class="center-image" width="80%" /></p>
+
+<p>This translate into the following certificate for $I$:</p>
+
+<p><img src="../assets/MST-certificates-3.png" alt="" class="center-image" width="80%" /></p>
+
+<p>In addition to the number of the phase, and the characteristics of the 
+merging edge, the node is given the name its “parent” in a spanning tree
+ of the fragment pointing towards the merge edge and the distance to 
+ the merge edge. These two last pieces of information are necessary to 
+ certify the existence of a merge edge.</p>
+
+<p>These certificates are enough to check that the given tree is an MST. 
+Of course this needs a proof, but the basic idea is that the node can 
+check that the algorithm can be executed on the graph.</p>
+
+<p>This scheme uses certificates of size precisely $O(\log^2n + \log n \log W)$,
+where $W$ is the maximum weight.
+This corresponds to $O(\log n)$ phases, for which we store pieces of information 
+of size $O(\log n)$ (IDs of nodes and distance) and of size $O(\log W)$ 
+(edge weights).</p>
+
+<p><a href="https://discrete-notes.github.io/build-certify-3">Next post of the series</a>.</p>
+
+<h3 id="notes">Notes</h3>
+
+<ul>
+  <li>The paper introducing this certification is: Amos Korman, Shay Kutten, David Peleg:
+Proof labeling schemes. Distributed Comput. 22(4): 215-233 (2010)</li>
+</ul>
+
+  </div>
+  
+</div>
+
+<div class="pagination">
+  
+    <a class="pagination-item older" href="/page69/">Older</a>
+  
+  
+    
+      <a class="pagination-item newer" href="/page67/">Newer</a>
+    
+  
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

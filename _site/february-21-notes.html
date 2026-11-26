@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Notes for February 21 &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">Notes for February 21</h1>
+  <span class="post-date">25 Feb 2021</span>
+  <p>Some February notes.
+As usual I have a growing backlog of topics I want to write about, so this is 
+not very new stuff.</p>
+
+<p><img src="../assets/chambran.jpg" alt="" class="center-image" width="70%" /></p>
+<p align="center"><small><i>
+A picture from February 2021.
+</i></small></p>
+
+<h2 id="karp-sipser-algorithm-and-simple-algorithms">Karp-Sipser algorithm and simple algorithms</h2>
+
+<p>Simple algorithms, even when they do not achieve state-of-the-art performance
+or precision, are precious. As the call for paper of 
+<a href="https://www.siam.org/conferences/cm/conference/sosa21">SOSA</a> states:
+“The benefits of simplicity are manifold: simpler algorithms manifest a better 
+understanding of the problem at hand; they are more likely to be implemented and 
+trusted by practitioners; they can serve as benchmarks, as an initialization 
+step, or as the basis for a “state of the art’’ algorithm; they are more easily 
+taught and are more likely to be included in algorithms textbooks; and they 
+attract a broader set of researchers to difficult algorithmic problems.”</p>
+
+<p>I came across Karp-Sipser algorithm while working on kidney exchange with 
+<a href="https://www.dii.uchile.cl/~jcorrea/">José Correa</a> and his master student 
+Guillermo Dinamarca. It is a very simple matching algorithm with surprizingly 
+good performance. The basic version is the following:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>	Iterate: 
+	1. If there are pendent edges, take one at random, 
+	add it to the matching, remove the nodes from the graph.
+	2. Otherwise take an edge at random, 
+	add it to the matching, remove the nodes from the graph.
+</code></pre></div></div>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/karp-sipser-1.png" alt="" class="center-image" width="80%" /></td>
+      <td><img src="../assets/karp-sipser-3.png" alt="" class="center-image" width="80%" /></td>
+      <td> <img src="../assets/karp-sipser-4.png" alt="" class="center-image" width="80%" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/karp-sipser-5.png" alt="" class="center-image" width="70%" /></td>
+      <td><img src="../assets/karp-sipser-6.png" alt="" class="center-image" width="70%" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<p align="center"><small><i>
+A run of Karp-Sipser algorithm. The blue edges are taken using the first rule. 
+The red edge is taken using the second rule. The grey edges are the edges that 
+that removed.
+</i></small></p>
+
+<p>There exists a slightly more complicated version (as detailed in 
+<a href="https://cscresearchblog.wordpress.com/2018/11/16/karp-sipser-heuristic-and-reductions/#arfp">this blog post</a>), 
+but let’s focus on this one.</p>
+
+<p>Consider a (sparse) <a href="https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93R%C3%A9nyi_model">Erdos-Renyi random graph</a>, 
+with $cn/2$ edges. 
+It is proved in <a href="https://www.researchgate.net/profile/Alan-Frieze/publication/240470502_Maximum_matchings_in_sparse_random_graphs_Karp_-_Sipser_re_-_visited_Random_Structures_and_Algorithms/links/5785455308aec5c2e4e11c0b/Maximum-matchings-in-sparse-random-graphs-Karp-Sipser-re-visited-Random-Structures-and-Algorithms.pdf">this paper</a>, that refines the <a href="https://ieeexplore.ieee.org/abstract/document/4568355">original one</a> that:</p>
+
+<ul>
+  <li>If $c&lt; e $, then Karp-Sipser algorithm finds a maximum matching with high 
+probability (!).</li>
+  <li>If $c &gt; e$, then with high probability Karp-Sipser algorithm finds a 
+$O(n^{1/5+o(1)})$ approximation of the maximum matching.</li>
+</ul>
+
+<p>The sharp threshold at $e$ is surprising at first, but actually such thresholds 
+often appear in topics related to random graphs.
+Note that the even simpler algorithm that just takes edges at random does not 
+achieve such a good result.</p>
+
+<p>The algorithm also performs very well in practice, see the blog post mentioned 
+above.</p>
+
+<h2 id="making-surveys-more-accurate-via-mechanism-design">Making surveys more accurate via mechanism design</h2>
+
+<p>I am sometimes a bit suspicious about some results in say medecine or sociology, 
+that are based on surveys. There is an obvious bias: only people willing to 
+answer such surveys appear in the result.</p>
+
+<p><img src="../assets/survey.png" alt="" class="center-image" width="60%" /></p>
+
+<p>This is an issue only if there is a correlation between the willingness to 
+answer the survey and the topic of the survey. But such correlation can appear
+pretty easily. For example in a survey about the people weights, a person who is 
+happy with his/her weight might be more willing to answer. 
+This is the starting point of a 
+<a href="https://theorydish.blog/2020/05/19/incentive-compatible-sensitive-surveys/">not so recent post</a>
+on the blog <em>Theory Dish</em>.</p>
+
+<p>The blog details several approaches to design a mechanism that would allow to 
+get an unbiased sample. These mechanisms are based on paying the individuals for
+their data. Different people would give different prices to their data, and one 
+would like to pay the right price for each person. To do so the mechanisms 
+basically ask the price for each individual, and then use a probabilistic 
+process to decide whether to make an offer or not, and to decide the amount of 
+the offer.</p>
+
+<p>Once the problem is defined in a mathematical way, one can try to optimize the 
+mechanism, minimizing the variance etc.</p>
+
+<h2 id="about-distinguishing-some-papers-in-a-conference">About distinguishing some papers in a conference</h2>
+
+<p>There is a trend in conferences to distinguish some papers from the others. 
+In the conferences I go to, this takes of form of best papers awards and of 
+invitation to journals special issues. I saw in the 
+<a href="http://easyconferences.eu/lics2021/cfp/">call for paper of LICS 2021</a> that 
+another distinction was introduced:</p>
+
+<p>“Starting in 2021, around 10% of accepted LICS papers will be selected as 
+distinguished papers. These are papers that, in the view of the LICS program 
+committee, make exceptionally strong contribution to the field and should be 
+read by a broad audience due their relevance, originality, significance and 
+clarity.”</p>
+
+<p>Also, I think that large machine learning conferences use various such “levels”
+for papers, like poster presentation, oral presentation, etc.</p>
+
+<p>I don’t know what to think about this. One the one hand one would like to have 
+all conference participants on the same level, to insure a friendly egalitarian 
+atmosphere, and avoid one more layer of competition in the publication process. 
+On the other hand, having more levels allows to give a finer note to a paper, 
+avoiding the pretty random threshold of “it is accepted thus a really good paper” 
+versus “it is not accepted, thus is not at the level of the conference”.</p>
+
+<h2 id="feedback-about-teaching-online">Feedback about teaching online</h2>
+
+<p>Jukka Suomela has a <a href="https://jukkasuomela.fi/online-teaching-2020/">very useful post</a> 
+about his experience in online teaching.</p>
+
+<p>The course taught is in a format that is not very common in France: 6 weeks, 
+with an expected student workload of 20+ hours/week. 
+This allowed Jukka and his team to have a very active slack channel, which 
+probably made students feel more involved, and more connected to each other. 
+(The student feedback on the course was excellent.)</p>
+
+<p>The students had access to brief recorded lectures of very high 
+quality (you can find them online). The text of these lectures was written in 
+advance, and the sound and image quality is well above the average. 
+The short format and the quality help to stay focused, which is usually hard in 
+remote teaching.</p>
+
+<p>Jukka also used a script for his SWAT 2020 keynote talk, you can find 
+the video of the talk 
+<a href="https://www.youtube.com/watch?v=Z3-GhX4a4cU&amp;feature=youtu.be">here</a>
+and the script <a href="https://jukkasuomela.fi/landscape-of-locality/">here</a>. 
+Without going all the way to exactly reading a script, I guess that writing
+a text that goes with a set of slides makes things clearer in the speaker’s mind.
+Actually for their first lectures, the lecturers at 
+<a href="https://en.wikipedia.org/wiki/Coll%C3%A8ge_de_France">Collège de France</a> 
+(a prestigious French research institution) are advised to do exactly that: write
+the text of the lecture in advance.</p>
+
+<p>[EDIT: there used to be a drawing here to finish the post. It has been 
+moved to a separate post.]</p>
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

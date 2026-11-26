@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      A drawing step-by-step &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">A drawing step-by-step</h1>
+  <span class="post-date">02 Apr 2024</span>
+  <p>I have been asked a few times how I make the drawings for my slides and 
+for this blog. I’ll write a couple of posts about this. The first one shows
+how I build a picture step-by-step.</p>
+
+<p>Almost all drawing softwares allow to draw on several <em>layers</em>, and 
+show/hide them at will. I’ll illustrate how I use layers to get the 
+following pair of pictures I made for a post a few weeks ago.</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/planar-matching-5.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/planar-matching-1.png" alt="" class="center-image" width="90%" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The first layers I create is a white background, that I won’t edit, all the 
+other layers are transparent. On the first (transparent) layer I very quickly 
+draw a draft of the (first) picture. On this draft layer, I draw without 
+erasing, in one color, just to place the elements.</p>
+
+<p><img src="../assets/drawing-tablet-1.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Then I reduce the opacity of this first draft layer, and create a second draft, 
+where I better place the elements, and have colors. On that one, I roughly 
+erase the useless stuff.</p>
+
+<p><img src="../assets/drawing-tablet-2.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Then I hide the first draft completely, reduce the opacity of the second 
+draft, to create a draft for the second picture.</p>
+
+<p><img src="../assets/drawing-tablet-3.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Now, I draw the final version of the first picture. I do so on many layers 
+which are from top to bottom: 
+(1) vertices contours, (2) edges of the matching in grey, (3) the other edges of the graph, and 
+(4) vertices colors, (5) edges of the matching in bold blue. 
+Below are these five layers, along with the picture with all layers but (5).</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/drawing-tablet-5.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/drawing-tablet-6.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/drawing-tablet-7.png" alt="" class="center-image" width="90%" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/drawing-tablet-9.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/drawing-tablet-8.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/planar-matching-5.png" alt="" class="center-image" width="90%" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A few remarks:</p>
+
+<ul>
+  <li>
+    <p>The layers (2) and (5) are not used together: when I want to highlight 
+the edges of the matching I use (5), otherwise I use (2). 
+In general, to have an animation in a talk, I show/hide layers.</p>
+  </li>
+  <li>
+    <p>I’m not always sure which objects are going to be appear together or not. 
+I often have more layers than necessary. For example here, layer (1) and 
+(4) could have been merged. This is also useful when I want to modify a 
+picture for a later presentation, since it gives more flexibility.</p>
+  </li>
+  <li>
+    <p>The order of the layers is important. For example, I can fill the vertices 
+with colors harshly, because anyway layer (1) will be on top of 
+layer (4).</p>
+  </li>
+</ul>
+
+<p>I follow a similar process for the second picture. One handy thing in the software 
+I use (which is gimp) is that you can have folders of layers, hence I can hide in 
+one click the folder of layers for picture 1, while working on picture 2.</p>
+
+<p>Finally, I display both pictures together for cropping. This allows to have 
+the exact same frame, for animations in slides, and for allignment in blog 
+posts.</p>
+
+<p><img src="../assets/drawing-tablet-10.png" alt="" class="center-image" width="70%" /></p>
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

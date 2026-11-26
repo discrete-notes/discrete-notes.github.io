@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Discrete notes &middot; Blog
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="posts">
+  
+  <div class="post">
+    <h1 class="post-title">
+      <a href="/patterns-story-1">
+        A research story about patterns in graphs (1)
+      </a>
+    </h1>
+
+    <span class="post-date">09 Sep 2020</span>
+
+    <p>Almost one year ago, I wrote 
+<a href="https://discrete-notes.github.io/patterns-1">a blog post</a> about graph 
+classes and patterns, and said that some other posts 
+would follow. Well, there has not been no other posts, but now the 
+paper has been definitely accepted in a journal so it’s a good moment
+to write about this again. Actually, I won’t continue on the purely 
+scientific perspective of the first post, instead I’ll tell the story of
+the paper. I really enjoy such “research stories”, and unfortunately 
+they are not often told.</p>
+
+<hr />
+
+<h2 id="starting-point">Starting point</h2>
+
+<p>The story begins in Chile where I did an internship in 2013 with 
+<a href="https://www.dii.uchile.cl/~jcorrea/">José Correa</a>. When I arrived, 
+José had just attended IPCO (which had been organized in Valparaiso), 
+and came back with a problem we could study. The problem is following.</p>
+
+<p>Input: A set of axis-aligned rectangles touching some curve.</p>
+
+<p><img src="../assets/rectangles-1.png" alt="" class="center-image" width="80%" /></p>
+
+<p>Task: Find the maximum independent set of rectangles.</p>
+
+<p><img src="../assets/rectangles-2.png" alt="" class="center-image" width="80%" /></p>
+
+<p>I think I remember the paper was presenting an approximation algorithm 
+with a large approximation ratio, and anyway it was not the main focus 
+of the authors (but to be honest I don’t remember).</p>
+
+<p>After some quick research, it appeared that the general problem of maximum
+independent set of rectangles (without the curve) was a popular one, 
+thus worth studying even in special cases.
+The idea was to simplify it even more than in the IPCO paper and to try 
+to have a clean 
+approximation algorithm with a small approximation ratio. We ended up 
+studying configurations where the curve is a decreasing straight line.</p>
+
+<p><img src="../assets/rectangles-3.png" alt="" class="center-image" width="60%" /></p>
+
+<h2 id="some-results">Some results</h2>
+
+<p>After some time, we basically had two results: a polynomial-time exact 
+algorithm for this case, and a characterization of the 
+<a href="https://en.wikipedia.org/wiki/Intersection_graph">intersection graph</a>. 
+Here the intersection graph is defined by creating a node for each 
+rectangle and having an edge when the two corresponding rectangles 
+intersect</p>
+
+<p><img src="../assets/diagonal-graph.png" alt="" class="center-image" width="70%" /></p>
+
+<p>The characterization is the following: a graph is the intersection graph
+of rectangles intersecting a diagonal line (that we called <em>diagonal 
+rectangle graphs</em>) if and only if there exists an ordering of the nodes 
+such that the following pattern does <em>not</em> appear: four nodes $a&lt; b &lt; c &lt; d$, 
+such that $(a,c)$ and $(b,d)$ are edges and $(b,c)$ is not an edge.</p>
+
+<p>It is easy to see that, if you consider the ordering of the rectangles 
+along the diagonal, it is not possible to have some rectangles $A$, $B$, 
+$C$ and $D$ in this order, such that $A$ and $C$ intersect, and $B$ and 
+$D$ intersect, but $B$ and $C$ <em>do not</em> intersect.</p>
+
+<p><img src="../assets/rectangle-characterization.png" alt="" class="center-image" width="60%" /></p>
+
+<p>It is not much harder to prove the full characterization.</p>
+
+<h2 id="first-twist-and-sensors">First twist and sensors</h2>
+
+<p>Then I gave a talk at the local seminar about these results, and someone
+in the audience asked “How long have you been working on that? Because 
+we have been working on the exact same graphs.” It was 
+<a href="http://www.dim.uchile.cl/~mausoto/">Mauricio Soto</a> who was working 200 
+meters away from my office. 
+He and <a href="https://www.ing-mat.udec.cl/~cthraves/">Christopher Thraves</a> 
+had been working on the graph class (and not the optimization 
+problem) for some time, and ended up with the same characterization. 
+What is funny is that they came from a completely different path.</p>
+
+<p>Mauricio and Chirstopher were interested in sensor networks. A classic 
+model for those, is to consider that you have some sensors in the plane, 
+and that every sensor can communicate with the other sensors that are 
+at distance at most $d$ (where $d$ is some parameter).</p>
+
+<p><img src="../assets/sensors-1.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Now you can 
+associate a graph with this model: a node for each sensor, and an edge 
+every time two sensors can communicate.</p>
+
+<p><img src="../assets/sensors-2.png" alt="" class="center-image" width="70%" /></p>
+
+<p>This is equivalent to consider 
+the intersection graph where you have a disks of radius $d/2$ 
+around each sensor, and put an edge if the disks intersect.</p>
+
+<p><img src="../assets/unit-disk.png" alt="" class="center-image" width="70%" /></p>
+
+<p>And as we can re-scale everything, we can say that $d/2=1$ and the class
+ of graphs is called 
+<a href="https://en.wikipedia.org/wiki/Unit_disk_graph">unit disk graphs</a>.</p>
+
+<p>Now what Mauriocio and Christopher were after was a class of graphs 
+that could handle the cases where the sensors do not have the same range
+ in every direction (because of technology issues or obstacles) and are 
+ not identical. As this is a pretty wild scenario, they decided to start 
+ with the case where the sensors are aligned. Now every sensor has a 
+ position on the line and an interval that represent the zone it can 
+ “see”. The graph that they associate with this case is the intersection 
+ graph where two sensors “intersect” if they can see each other, that 
+ is if each sensor is in the interval of the other.</p>
+
+<p><img src="../assets/p-box.png" alt="" class="center-image" width="70%" /></p>
+
+<p>And now this class of graphs they call <em>p-box graphs</em>, ends up being 
+the exact same class as our diagonal rectangle graphs!
+Basically if you take the branch of the interval that is on the right to
+ the sensor point and make it vertical, you can create a rectangle.</p>
+
+<p><img src="../assets/p-box-rectangles.png" alt="" class="center-image" width="70%" /></p>
+
+<p>In the end, their work was more on the graph theory aspects and ours 
+more on the optimization side, so we decide not to merge the results, 
+and to continue on our respective paths (acknowledging the other group 
+in the future papers).</p>
+
+<p><a href="https://discrete-notes.github.io/patterns-story-2">Next post of the series.</a></p>
+
+<h3 id="notes">Notes</h3>
+
+<ul>
+  <li><a href="https://www.dmtcs.org/dmtcs-ojs/index.php/dmtcs/article/viewFile/2508/4670.pdf">The paper by Mauricio and Christopher</a>.</li>
+  <li>Thanks to <a href="https://sites.google.com/view/dufoulon/accueil">Fabien Dufoulon</a> for spotting some typos.</li>
+</ul>
+
+
+  </div>
+  
+</div>
+
+<div class="pagination">
+  
+    <a class="pagination-item older" href="/page72/">Older</a>
+  
+  
+    
+      <a class="pagination-item newer" href="/page70/">Newer</a>
+    
+  
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

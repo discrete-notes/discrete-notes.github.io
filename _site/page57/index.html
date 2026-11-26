@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Discrete notes &middot; Blog
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="posts">
+  
+  <div class="post">
+    <h1 class="post-title">
+      <a href="/diameter-lower-bound-3">
+        Diameter lower bound in local certification (3)
+      </a>
+    </h1>
+
+    <span class="post-date">16 Apr 2021</span>
+
+    <p>This is the third post about the certification lower bound of diameter. 
+The first post is <a href="https://discrete-notes.github.io/diameter-lower-bound-1">here</a>.
+In this post I will describe the precise reduction construction that works 
+in the framework that we have seen in the 
+<a href="https://discrete-notes.github.io/diameter-lower-bound-2">second post</a>.</p>
+
+<p>The content of this post is again based on <em><a href="https://www.sciencedirect.com/science/article/abs/pii/S030439751830536X?via%3Dihub">Approximate Proof-Labeling Schemes</a></em> by 
+<a href="https://ckeren.net.technion.ac.il/">Keren Censor-Hillel</a>, 
+<a href="https://sites.google.com/view/amipaz/">Ami Paz</a>, and 
+<a href="https://dblp.org/pid/176/8185.html">Mor Perry</a>.</p>
+
+<h2 id="what-we-are-looking-for">What we are looking for</h2>
+
+<p>We want to define two transformations $x \mapsto H_1(x)$ and 
+$y \mapsto H_2(y)$ that we will put together to form a graph $G(x,y)$ of the 
+following form.</p>
+
+<p><img src="../assets/graph-CC.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Let $t$ be the size of $x$ and $y$.
+We want two properties:</p>
+
+<p>1 - $DISJ(x,y)=TRUE$ if and only if $DIAM(G(x,y))\leq k$.</p>
+
+<p>2 - The $H_i$ should have $O(\sqrt{t})$ nodes.</p>
+
+<p>The first one ensures that the reduction makes sense, and the second 
+ensures that we get the correct lower bound at the end.</p>
+
+<h2 id="encoding-the-bit-strings-in-the-edges">Encoding the bit strings in the edges.</h2>
+
+<p>The natural idea to encode of bit string of length $t$ into a graph of 
+$\sqrt{t}$ nodes is to encode each bit into the existence or not of an 
+edge.
+We are going to do something similar but not exactly that. The reason is 
+that we want to control the diameter, so we want instances that are more 
+structured.</p>
+
+<p>Let’s focus on Alice’s input $x$.
+First we put the string into a matrix, such that any bit can now be refered
+to as $x_{ij}$ (resp. $y_{i,j}$).</p>
+
+<p><img src="../assets/string-matrix.png" alt="" class="center-image" width="60%" /></p>
+
+<p>(Let’s assume that $t$ is a square number.)</p>
+
+<p>Now, we define a graph with two sets of nodes, the $a_i$’s and the $b_j$’s.</p>
+
+<p>All the $a_i$’s form a clique and all the $b_j$’s form
+another clique. 
+There is an edge between $a_i$ and $b_j$ if and only if $x_{ij}=0$. 
+Note that it is the opposite as one would expect (eg in an adjacency 
+matrix).</p>
+
+<p><img src="../assets/matrix-graph.png" alt="" class="center-image" width="70%" /></p>
+
+<h2 id="putting-things-together">Putting things together</h2>
+
+<p>We have shown how to build the gadget of Alice from $x$, and we actually 
+follow the same process for Bob, just naming the nodes differently: 
+the nodes $(c_i)_i$ 
+ are the analogues of $(a_i)_i$, and the nodes $(d_j)_j$  are the analogues 
+ of the nodes $(b_j)_j$. 
+We add a node $\ell$ that is adjacent to all the 
+nodes $(a_i)_i$ and $(b_j)_j$ and a node $r$ that is adjacent to all nodes 
+of $(c_i)_i$ and $(d_j)_j$.</p>
+
+<p>Then, we add paths of length $k-1$ between the pairs ${a_i,c_i}$, between 
+the pairs ${b_j,d_j}$ and between $\ell$ and $r$.</p>
+
+<p><img src="../assets/gadget.png" alt="" class="center-image" width="80%" /></p>
+
+<p>(On the picture, $k=4$ and the paths have length $k-1=3$.)</p>
+
+<p>That’s it that’s the graph. It has $O(\sqrt{t})$ nodes as announced.</p>
+
+<h2 id="checking-the-diameter">Checking the diameter</h2>
+
+<p>Now we have to check the first property, $DISJ(x,y)=TRUE$ if and only 
+if $DIAM(G(x,y))\leq k$.</p>
+
+<p>The important part of the argument is about distances between $a_i$’s
+and $d_j$’s (or similarly the distance between the $b_j$’s and $c_i$’s), so 
+let’s focus on these nodes.</p>
+
+<p>Let’s first assume that $DISJ(x,y)=FALSE$. Then there exists some $i$ and 
+$j$ such that $x_{ij}=y_{ij}=1$. In our construction, this means that 
+neither the nodes $a_i$ and $b_j$ are linked by an edge, nor $c_i$ and $d_j$.
+Now let’s look at the distance between $a_i$ and $d_j$.
+The shortest path between $a_i$ and $d_j$ must take one of the paths that 
+go from left to right of length $k-1$. Then if this path has length $k$, it 
+means that it uses just one edge in addition to the left-right path. 
+One can check that this is not possible: the only edges would work are the 
+edges $(a_i,b_j)$ or (c_i,d_j) and these are <em>not</em> part of the graph.
+Therefore the shortest path between $a_i$ and $d_j$ has length at least 
+$k+1$ and the diameter is at least $k+1$.</p>
+
+<p>For the second implications, let’s assume that $DISJ(x,y)=TRUE$. 
+Then for every couple $(i, j)$, it should be that either $x_{ij}=0$
+or $y_{i,j}=0$. 
+Thus at least one of the edges $(a_i,b_j)$ or $(c_i,d_j)$ belongs to the 
+graph. 
+Then for any couple $(a_i,d_j)$, there is a path of length $k$: use the 
+edge $(a_i,b_j)$ or $(c_i,d_j)$ and continue with the relevant (k-1)-paths. 
+Thus here the diameter is $k$ as promised. (In this case, one also has to 
+prove that the there is no other couple 
+of nodes with distance  larger than $k$, but this is not very interesting.)</p>
+
+<p>That’s it.</p>
+
+
+  </div>
+  
+</div>
+
+<div class="pagination">
+  
+    <a class="pagination-item older" href="/page58/">Older</a>
+  
+  
+    
+      <a class="pagination-item newer" href="/page56/">Newer</a>
+    
+  
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

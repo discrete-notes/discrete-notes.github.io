@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Discrete notes &middot; Blog
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="posts">
+  
+  <div class="post">
+    <h1 class="post-title">
+      <a href="/contraction-sequences">
+        Contraction sequences
+      </a>
+    </h1>
+
+    <span class="post-date">19 Nov 2021</span>
+
+    <p>Contraction sequences is a new point of view on some graph algorithms 
+concepts such as 
+<a href="https://en.wikipedia.org/wiki/Courcelle%27s_theorem">Courcelle’s theorem</a>. 
+It arises from the study of a new 
+parameter called <em>twinwidth</em>. 
+The paper developing the concept will appear at SODA next year, and is on 
+the arxiv <a href="https://arxiv.org/abs/2111.00282">here</a>.
+<a href="https://perso.ens-lyon.fr/edouard.bonnet/">Edouard Bonnet</a> 
+gave a talk on the topic at our 
+<a href="https://perso.liris.cnrs.fr/lfeuilloley/graph-meeting.html">local graph meeting</a> two weeks 
+ago, and this week a longer one at the 
+<a href="https://jga2021.sciencesconf.org/">French Graph and Algorithms days</a>.
+Here are some notes on the topic, following the structure of the introduction 
+of Edouard’s talk. We can find the slides of the long talk 
+<a href="https://perso.ens-lyon.fr/edouard.bonnet/talk/jga21.pdf">here</a>.</p>
+
+<h2 id="warm-up-with-cographs">Warm-up with cographs</h2>
+
+<p>Let us start with a warm-up. We will consider a specific graph class, and a 
+simple independent set algorithm for this class.
+The <a href="https://en.wikipedia.org/wiki/Cograph">cographs</a> 
+are the graphs that can be built iteratively in the following 
+way:</p>
+
+<ul>
+  <li>A single vertex is a cograph.</li>
+  <li>The union of two cographs is a cograph.</li>
+  <li>The join of two cographs is a cograph (where a join is taking the union of 
+two graphs, plus all the edges between a vertex in the first graph and a 
+vertex in the second graph.)</li>
+</ul>
+
+<p><img src="../assets/cograph-construction.png" alt="" class="center-image" width="90%" /></p>
+
+<p>Cographs have the following property (which is actually a characterization). 
+In a cograph, every induced subgraph has at least two 
+vertices with the same neighborhood. 
+These are called <em>twins</em>. 
+More precisely, <em>true twins</em> are twins that are adjacent one to the other, 
+and <em>false twins</em> are twins that are not adjacent.</p>
+
+<p><img src="../assets/twins-true-false.png" alt="" class="center-image" width="90%" /></p>
+
+<p>Let’s design an efficient algorithm for 
+<a href="https://en.wikipedia.org/wiki/Independent_set_(graph_theory)">maximum independent set</a> 
+using this property. 
+We will maintain a partition of the vertices, 
+and at first every vertex is in its own part of the partition. 
+In other words, there is a bag for each vertex. 
+We will maintain a maximum independent set in each bag. At the beginning, 
+every vertex is the maximum independent set of it own bag.</p>
+
+<p>Now, let’s take two twins of the graph. 
+We will merge their bags. 
+If the twins are false twins, then the solution is the union of the two 
+vertices. 
+If the twins are true twins, then they are linked by an edge, thus we cannot 
+take both in the solution. We chose arbitrarily one of the two vertice to
+stay in the solution. 
+For the rest of the algorithm, we will consider that we have merged these 
+vertices into one. We will call this operation a <em>contraction</em>.
+As the twins have the same neighborhood, it is easy to define the adjacency 
+of the new vertex: it is again the same neighborhood.</p>
+
+<p>Note that after the merge, we have an induced subgraph of the original 
+graph, hence the twin property still holds. We iterate the contraction operation, 
+but now in a more general context, where the twins are bags with more than 
+one vertex. 
+Let us note that each time we make a contraction we preserve the 
+following properties:</p>
+
+<ul>
+  <li>If two bags $A$ and $B$ are linked by an edge in the 
+contracted graph, then every couple $(a,b) \in A\times B$ corresponds to an 
+edge in the original (uncontracted) graph.</li>
+  <li>If two bags $A$ and $B$ are not linked by an edge in the contracted graph, 
+then no couple $(a,b) \in A\times B$ corresponds to an edge in the original 
+graph.</li>
+</ul>
+
+<p>If we have false twins, we simply take the union of the solutions
+from the two bags to create the solution for the merged bag. 
+If we have true twins, we cannot take vertices in both bags, because of the 
+complete bipartite graph between the two bags. 
+We take the solution of the bag that has the largest solution, and erase 
+the solution from the other bag.</p>
+
+<p>Let’s take an example. At first, every vertex is in its part of the 
+partition.</p>
+
+<p><img src="../assets/cographe-algo-1.png" alt="" class="center-image" width="50%" /></p>
+
+<p>Then we contract 1 and 2, which are false twins. And then 4 and 5, which are
+true twins. In the first case, we keep both vertices in the solution. 
+In the second case, we have to chose, and we keep 4 (arbitrarily).</p>
+
+<p><img src="../assets/cographe-algo-2.png" alt="" class="center-image" width="50%" /></p>
+
+<p>Next, we merge 4+5 with 6, which are false twin bags, and keep both solutions.</p>
+
+<p><img src="../assets/cographe-algo-3.png" alt="" class="center-image" width="50%" /></p>
+
+<p>Then 3 and 4+5+6, which are true twins, and here we chose to keep the 
+solution of 4+5+6, because it is larger.</p>
+
+<p><img src="../assets/cographe-algo-4.png" alt="" class="center-image" width="50%" /></p>
+
+<p>Finally, we merge  4+5+6 with 1+2, and keep the solution of the left side.
+The outcome is a maximum independent set.</p>
+
+<p><img src="../assets/cographe-algo-5.png" alt="" class="center-image" width="50%" /></p>
+
+<h2 id="contractions-for-general-graphs">Contractions for general graphs</h2>
+
+<p>Cographs have this very nice structure that two bags are either linked by 
+nothing or by a complete bipartite graph. 
+In general graphs, it is not possible to define a contraction sequence 
+with such strong constraints. 
+The general notion of contraction sequence uses three types of edges between 
+bags: edges, that correspond to complete bipartite graphs, non-edges, which
+correspond to “no edge”, and red edges which correspond to cases where there 
+are some edges, but not all of them.
+At a given step of the sequence, the red graph is the graph of the red edges.
+Below is an example of a contracted graphs, with some red edges, and what
+the partition looks like on the original graph.</p>
+
+<p><img src="../assets/contraction-2.png" alt="" class="center-image" width="70%" /></p>
+
+<p>A cograph is then a graph that admits a (general) contraction sequence with
+no red edge. More generally by putting constraints on the successive red 
+graphs given by the sequence, we can redefine several interesting notions.</p>
+
+<p>For example, consider the maximum degree of the red graph in the sequence. 
+The minimum such value (over all sequences) is equal to the twinwidth of 
+the graph. 
+Other examples are the size of red components, which is related to
+rankwidth, and the number of red edges, which is related to the 
+linear rankwidth.</p>
+
+<h2 id="algorithmic-consequences">Algorithmic consequences</h2>
+
+<p>Contraction sequences is a good framework to design algorithms: one “just” 
+has to prove that taking one step of the sequence does not take too much 
+time. 
+Very very roughly if the size/size-of-connnected-component/degree of the 
+red graph is small, then it means that for many contractions, things are 
+easy, like for cographs. 
+When there are red edges, then we might need to do complicated things. 
+It is fairly natural to expect FPT-flavored results parameterized by a
+measure of the red edges.</p>
+
+<p>Contraction sequences can be used to get a new proof of Courcelle’s theorem.
+Remember that Courcelle’s theorem basically says that any problem that
+can be described by a logical formula of some type (a 
+<a href="https://en.wikipedia.org/wiki/Logic_of_graphs">graph MSO formula</a>), 
+of length $l$, can be 
+solved in time $O(f(l,t).n)$, in a graph of treewidth $t$ and size $n$, 
+where $f$ is an arbitrary function. 
+The idea of the proof is that one can maintain at each step which formulas 
+are true in each bag, just like we kept a correct independent set in 
+the case of cographs.</p>
+
+
+  </div>
+  
+</div>
+
+<div class="pagination">
+  
+    <a class="pagination-item older" href="/page48/">Older</a>
+  
+  
+    
+      <a class="pagination-item newer" href="/page46/">Newer</a>
+    
+  
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Graph reconstruction conjectures &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">Graph reconstruction conjectures</h1>
+  <span class="post-date">04 Oct 2024</span>
+  <p>Last week I attended an online talk by 
+<a href="https://perso.eleves.ens-rennes.fr/people/paul.bastide/">Paul Bastide</a>
+about graph reconstruction. In this post I will follow closely the 
+structure of the first part of his talk, surveying open problems in the area. 
+If you interested, the video is available online <a href="https://scalelite-info.univ-lyon1.fr/playback/presentation/2.3/deb1788b716ce04af06dc1761a32ab0e724bb232-1727436820184">here</a> (with suboptimal sound), and also 
+contains the second part where Paul speaks about his nice work on related problems.</p>
+
+<h2 id="general-approach">General approach</h2>
+
+<p>Graph reconstruction is about reconstructing a graph (or at least deciding 
+if it has a given property) given a collection of partial views of it. 
+In other words, one makes queries to a hidden graph $G$ 
+(for various types of queries) and tries to output the hidden graph, or 
+determine whether $G$ satisfies some property. Sometimes the question is 
+whether this is possible at all, and sometimes the goal is to determine the 
+minimum number of queries needed.</p>
+
+<p>This has a similar flavor as graph 
+<a href="https://en.wikipedia.org/wiki/Property_testing">property testing</a> 
+(making queries to a hidden graph), but there is no epsilon: you want to 
+reconstruct the graph (resp. decide the property) exactly and 
+deterministically.</p>
+
+<p>In the following, I discuss quickly the three conjectures that Paul 
+highlighted in his talk. They use three different types of queries: edge 
+queries, deck queries and line queries.</p>
+
+<h2 id="evasivness-conjecture">Evasivness conjecture</h2>
+
+<p>The most natural type of queries one can think of is: Is (u,v) an edge of the 
+graph? This is an <em>edge query</em>. To be able to ask the question, one needs to 
+know the names of nodes, and here we can assume that they are between 1 and $n$, 
+for a known $n$. We will try to minimize the number of queries, for the
+worst name assignment.</p>
+
+<p>Now, one would like to prove statements of the form “deciding if the 
+graph is planar can be done in X edge queries”. 
+And at first, this seems hopeless and uninteresting. Indeed, deciding whether 
+the graph is empty takes $n(n-1)/2$ queries, the trivial upper bound.
+But it is not true of every property. For example, deciding whether a graph 
+is a <em>scorpion graph</em> can be done with $O(n)$ queries. The picture below 
+describes such graphs. The proof is non-trivial but shortish, see e.g. 
+<a href="https://math.uchicago.edu/~may/REU2015/REUPapers/Zhao.pdf">here</a>.</p>
+
+<p><img src="../assets/scorpion.png" alt="" class="center-image" width="90%" /></p>
+
+<p>Being a scorpion graph is not a <em>monotone</em> property: it does not stay true 
+when one removes edges. (It seems that “monotone” refers either to removing 
+or to adding edges, depending on the author, but here it doesn’t matter.)
+The <a href="https://en.wikipedia.org/wiki/Aanderaa%E2%80%93Karp%E2%80%93Rosenberg_conjecture">Evasivness conjecture</a>
+states that for all monotone graph property, the edge query complexity is 
+the trivial $n(n-1)/2$. It is also known under the name of 
+Aanderaa–Karp–Rosenberg conjecture.</p>
+
+<p>There has been a series of papers proving that $c \cdot n^2$ queries are needed, 
+for larger and larger $c$, the current best being $c=1/3$. The conjecture 
+has been proved when 
+$n$ is a power of a prime, by studying “group actions on topological spaces” .</p>
+
+<h2 id="reconstruction-conjecture">Reconstruction conjecture</h2>
+
+<p>Consider now a new setting. One is given access to the <em>deck</em> of the hidden 
+graph $G$, which is the multiset of all the graphs that can be obtained by removing 
+exactly one vertex from $G$ (the <em>cards</em>). 
+On the picture below, the hidden graph is on the left and its deck 
+on the right. Note that for this setting it is important that the vertices 
+do not have no names.</p>
+
+<p><img src="../assets/deck.png" alt="" class="center-image" width="90%" /></p>
+
+<p>It’s not clear how to reconstruct the original graph from the deck, because 
+of all the symmetries. (Try to imagine what you would have done with the 
+deck above.)</p>
+
+<p>The <a href="https://en.wikipedia.org/wiki/Reconstruction_conjecture">reconstruction conjecture</a>
+states that it is always possible to reconstruct a graph from its deck 
+(assuming $n&gt;2$, an edge and two isolated vertices having the same deck).</p>
+
+<p>The conjecture has been proved for various graph classes, such as trees and 
+outerplanar graphs.</p>
+
+<h2 id="graham-tree-reconstruction-conjecture">Graham tree reconstruction conjecture</h2>
+
+<p>A less known conjecture is Graham tree reconstruction conjecture. (The only 
+reference I could find online is <a href="https://arxiv.org/pdf/1109.0522v1">here</a>, 
+but it seems to be well known in the reconstruction community.)</p>
+
+<p>It is based on the notion of line graph. Given a graph $G=(V,E)$, its line graph 
+is the graph $L(G)$, with vertex set $E$ (one vertex for each edge of $G$), 
+such that $(u,v)\in L(G)$ iff $u$ and $v$ correspond to edges that share 
+an endpoint in $G$. See the picture below.</p>
+
+<p><img src="../assets/line-graph-operation.png" alt="" class="center-image" width="80%" /></p>
+
+<p>If we iterate this operation, we get larger and larger graphs, in general, 
+and the sequence $|V(G)|, |L(V(G))|, |L(L(V(G)))| …$ increases rapidly.</p>
+
+<p>The question is: Is it the case that this sequence characterizes the original
+graph $G$? In general, this is not true, because two $k$-regular graphs
+of size $n$, have the same sequence (see the picture below for one step).
+But Graham conjectured that this is true for trees.</p>
+
+<p><img src="../assets/line-regular-graphs.png" alt="" class="center-image" width="90%" /></p>
+
+<p>All these three conjectures are still wide open.</p>
+
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Certifying a perfect matching in a planar graph &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">Certifying a perfect matching in a planar graph</h1>
+  <span class="post-date">06 Mar 2024</span>
+  <p>(In this post I will assume familiarity with the concept of local 
+certification. If you are curious about this, my introduction to the area
+is <a href="https://arxiv.org/abs/1910.12747">here</a>.)</p>
+
+<p>Next week, Sébastien Zeitoun will present the paper 
+<a href="https://arxiv.org/abs/2312.13702">Local certification of local properties: tight bounds, trade-offs and new parameters</a>
+at STACS, a joint work with Nicolas Bousquet and myself. 
+The motivation for this paper, and our first main result is a proof that 
+in order to locally certify that a graph is k-colorable, one basically 
+needs to give the coloring in the certificates. But here I’d like to sketch 
+a cute side result we have about matchings on planar graphs.</p>
+
+<h2 id="perfect-matching-certification">Perfect matching certification</h2>
+
+<p>We want to certify that the graph at hand has a perfect matching. A natural 
+way to do that is to give to every node the identifier of the neighbor 
+it is matched to. Every node can easily check that this is consistent. 
+But this takes $\Theta(\log n)$ bits. Can we do better? We have some related
+lower bounds in the paper, indicating that probably not. But when the graph
+is planar, we can do it with only two bits!</p>
+
+<h2 id="contraction-and-four-color-theorem">Contraction and four color theorem</h2>
+
+<p>Consider the following planar graph (with a perfect matching highlighted 
+for the sake of the explanation).</p>
+
+<p><img src="../assets/planar-matching-3.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Now we contract the edges of the matching, keeping the adjcency if there was 
+at least one egde linking the two pairs of nodes at hand. 
+Because planarity is stable by contraction, the resulting graph is also 
+planar.</p>
+
+<p><img src="../assets/planar-matching-2.png" alt="" class="center-image" width="70%" /></p>
+
+<p>By the <a href="https://en.wikipedia.org/wiki/Four_color_theorem">four color theorem</a>, 
+there exists a proper coloring of this new graph with at most four colors.</p>
+
+<p><img src="../assets/planar-matching-1.png" alt="" class="center-image" width="70%" /></p>
+
+<p>We use this coloring for our certification in the original graph: every node
+is given the color of its contracted node.</p>
+
+<p><img src="../assets/planar-matching-5.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Because this 
+was a proper coloring in the new graph, there is exactly one node with the same 
+color in the neighborhood: the one it is matched to in the perfect matching. 
+It is easy to check that this is a correct certification, and it uses
+only four different certificates, hence two bits.</p>
+
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

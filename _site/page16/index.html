@@ -87,93 +87,83 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/price-anarchy-flows">
-        Price of anarchy for dynamic flows
+      <a href="/attendance-PODC-2025">
+        About (non-)mandatory attendance at PODC 2025
       </a>
     </h1>
 
-    <span class="post-date">05 Dec 2019</span>
+    <span class="post-date">08 Jan 2025</span>
 
-    <p>This post is about flows from a game theory perspective. 
-It originates from a recent talk of 
-<a href="https://sites.google.com/view/timoosterwijk/home">Tim Oosterwijk</a> at 
-the University of Chile about 
-<a href="https://drive.google.com/file/d/1u-NUQLppaTDdNUUh-BvsXYJ2QH9RM1K9/view">this paper</a>.</p>
+    <p>UPDATE: As a consequence of this post, PODC CfP was modified to mention a 
+form of mandatory attendance. I’m leaving the original version of the post 
+here, and might have another post about the current formulation of the CfP.</p>
 
-<h2 id="a-model-for-dynamic-flows">A model for dynamic flows</h2>
+<p>UPDATE 2: There is now a long workshop organized before PODC.</p>
 
-<p>We use a model useful to study settings like urban traffic.
-The flow is dynamic (that is we do not focus on 
-some stationary state) and there 
-can be congestion. It is called the <em>fluid queueing 
-model</em>.</p>
+<p><a href="https://www.podc.org/podc2025/">PODC 2025</a>, the flagship conference of 
+(the theory of) distributed computing will take place in Huatulco, a 
+seaside resort in southern Mexico.</p>
 
-<p>The network is a graph, and there is one source node where the flow 
-enters and one target node where the flow exits. Each edge of the 
-network has a delay and a capacity per time unit. 
-If more flows enters the edge than the capacity, a (FIFO) queue will 
-form inside this edge.</p>
+<p>This location choice has faced criticism due to its high carbon footprint. 
+For instance, the carbon-equivalent emissions associated with travel will 
+be more than double those for a conference in Paris.
+(See <a href="https://perso.liris.cnrs.fr/lfeuilloley/autre/SIGACT-column.pdf">the report</a> 
+we wrote with Tijn de Vos. At the time we only knew we only knew that the 
+conference would be in Mexico, so we assumed Mexico City.)
+Additionally, it is unclear whether the conference will significantly 
+benefit the local research community, given that only a small number of 
+researchers in Mexico specialize in this area. No discussions, as far as I 
+know, have taken place about organizing events to massively engage local students, 
+such as satellite workshops. Furthermore, the location was not initially 
+suggested by local researchers but by individuals from other countries who 
+have fond memories of previous conferences in Mexico.</p>
 
-<p>Maybe a good example is a network where on every edge there is a 
-toll. If there is no queue, going through a toll $t$ takes some $s_t$ seconds,
-and at most some $c_t$ cars can go through the toll at each second. 
-If too many cars arrive, then a queue is forming, that will disappear 
-later if not so many cars arrive.</p>
+<p>Anyway, this choice is made. Now, a way to mitigate the carbon impact 
+is to relax mandatory in-person attendance (which I 
+<a href="https://discrete-notes.github.io/mandatory-attendance">blogged about</a> 
+earlier). I proposed to the steering committee that the call for papers 
+explicitly allow the program committee chair to permit remote presentations 
+on a case-by-case basis. While this suggestion represents only a small 
+step—since the chair could deny all requests—it would have been a move in 
+the right direction. The recently published call for papers actually does not 
+mention mandatory attendance at all. While most people
+likely expect papers to be presented on-site, there is no formal basis for 
+removing a paper from the proceedings if the author opts to present online.</p>
 
-<h2 id="objective">Objective</h2>
+<p>I therefore encourage those hesitant to travel to Mexico to request online 
+presentations.</p>
 
-<p>We consider a setting where a constant flow $u_0$ 
-enters the network at each unit of time.</p>
+<p>One might ask why one would submit to a conference if not to participate in
+that conference. I agree it makes little sense a priori, but our academic 
+system makes it so that having a PODC paper can change your career. Some 
+countries, for recruiting academics, simply compute a weighted average of 
+the publications, and PODC usually has a high weight, even compared to 
+DISC or Distributed Computing (respectively, the second flagship conference 
+of the area, and the main journal). Since it is impossible to change this in a 
+few month, we have to adapt to it.</p>
 
-<p>Now at each intersection of degree $d$ a particule of flow can go in 
-either of the $d-1$ directions. Given the choice of each particule at 
-each intersection, the flow is completely defined, and you can measure 
-how fast it is. For example routing every particule through the same edge
-of small capacity would in general form a huge queue in this edge and 
-make the flow very slow.</p>
+<p>A second issue is that online presentation can be less engaging than 
+on-site talks because of technical issues, less dynamic talks, and 
+lack of interaction at coffee breaks. My bet is that if one does things 
+right, an online talk can overall be better than an average on-site talk. 
+I would urge anyone planning to present online to make big efforts to 
+make the experience of the participants as good as possible. In particular, 
+having a great talk, prepared well in advance, rehearsed with diverse 
+audiences, and incorporating feedback. Also having recorded 
+versions of different formats (teaser, 20 minutes, extended version) would be 
+great. Finally, being very responsive with questions: being connected to the 
+PODC-DISC zulip channel, promptly answering questions via email, offering 
+video calls to discuss specific aspects. Of course this is more work than 
+sketching half-baked slides a few hours before your talk, but think about all 
+the time you will not spend in planes and airports! (From Lyon, where I am, 
+the round trip is almost 40 hours, see
+<a href="https://www.skyscanner.fr/transport/flights/lys/hux/250614/?adultsv2=1&amp;cabinclass=economy&amp;childrenv2=&amp;inboundaltsenabled=false&amp;outboundaltsenabled=false&amp;preferdirects=false&amp;rtn=0">skyscanner</a>)</p>
 
-<p>We can consider at least two notions of efficiency: (1) for a given 
-time, how much flow exits the network, and (2) for a given amount of flow 
-to start with, when does the last particule exits the network. 
-We we will consider the second one, called the <em>makespan</em>.</p>
-
-<h2 id="price-of-anarchy">Price of anarchy</h2>
-
-<p>We study the makespan of different strategies for routing the flow.
-As often in 
-<a href="https://en.wikipedia.org/wiki/Algorithmic_game_theory">algorithmic game theory</a>,
-one is interested in the <a href="https://en.wikipedia.org/wiki/Price_of_anarchy">price of anarchy</a>.
-On a given instance this price is the ratio of the makespan of the best 
-routing strategy divided by the makespan of the strategy where every 
-particule optimizes its own travel time. 
-In other words, the ratio between the strategy where an oracle decides 
-optimally a route for every car, and the strategy where every driver 
-optimizes its own travel time. Note that the setting where we let the 
-particules (or drivers) decide is a kind of game, and we look at the 
-equilibrium of this game. This might be called the <em>selfish</em> solution.</p>
-
-<p>The price of anarchy of the problem is the largest 
-(the supremum to be precise) price of anarchy among every instance of 
-the problem.</p>
-
-<h2 id="result">Result</h2>
-
-<p>Tim and his co-authors show (among other results) an upper bound of 
-$e/(e-1)$ on the price of anarchy for this problem, under some conditions.</p>
-
-<h2 id="a-key-open-problem-the-monotonicity-conjecture">A key open problem: the monotonicity conjecture</h2>
-
-<p>There is a very neat and puzzling conjecture that, if true, would imply 
-that the upper bound above always hold.</p>
-
-<p>The so-called <em>monotonicity conjecture</em> states that: if one reduces the 
-flow that enters in the network by unit of time (but keeping the total 
-amount to push in the network),  then the makespan of the selfish solution 
-increases.</p>
-
-<p>This seems very natural, but it is still open, and sometimes unexpected
-things happen in the such games (like in 
-<a href="https://en.wikipedia.org/wiki/Braess%27s_paradox">Braess’s paradox</a>)</p>
+<p>As for my plans, I decided not to submit to PODC 
+this year (being in the PC, and having nothing that would 
+be ready without rushing). However, I am happy to assist anyone making the 
+decision to present online both on the diplomatic side and for preparing 
+a great presentation.</p>
 
 
   </div>
@@ -198,7 +188,7 @@ things happen in the such games (like in
 
       <div class="footer">
         <p>
-          &copy; 2020. All rights reserved.
+          &copy; 2026. All rights reserved.
         </p>
       </div>
     </div>

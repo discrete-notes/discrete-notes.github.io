@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Quick read&#58; Counting paths &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">Quick read&#58; Counting paths</h1>
+  <span class="post-date">06 Dec 2022</span>
+  <p>A classic exercise when studying shortest paths algorithms is to prove that
+there can be an exponential number of shortest paths between two vertices. 
+Such proofs are usually based on graphs that look like this:</p>
+
+<p><img src="../assets/chemin-exponentiel.png" alt="" class="center-image" width="80%" /></p>
+
+<p>The core idea is that when there is cycle, you can go around it on one side or
+the other, and if you stack many such cycles, then you have a large number 
+of choices to make, which creates lots of paths.
+To streamline the question we can remove the notion of shortest paths, and
+just look at the number of <a href="https://en.wikipedia.org/wiki/Induced_path">induced paths</a>
+in a graph. Stacking cycles is still a good option for those.
+An interesting question now is: can you create many induced paths without 
+using a series of cycles?</p>
+
+<p>There has been very recent progress on this question, with the preprint 
+<a href="https://arxiv.org/abs/2212.01089">Induced paths in sparse cycle-touching graphs</a>,
+by <a href="https://web.math.princeton.edu/~tunghn/">Tung H. Nguyen</a>, 
+<a href="https://people.maths.ox.ac.uk/scott/">Alex Scott</a>, and 
+<a href="https://web.math.princeton.edu/~pds/">Paul Seymour</a>. (I got interested in 
+the question after having worked on this a bit, see the end of the post.)</p>
+
+<h2 id="sparse-cycle-touching-graphs">Sparse cycle-touching graphs</h2>
+
+<p>A way to formalize the notion of “stacking cycles is cheating” is to 
+consider graphs that are <em>s-cycle-touching</em>, that is, 
+there does <em>not</em> exist $s$ cycles that are vertex-disjoint and have no edge 
+joining them. For example, in the following picture we can find three such 
+cycles (that are highlighted), but not four, thus the graph is 4-cycle-touching.</p>
+
+<p><img src="../assets/cycle-touching.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Very little is known about these graphs: we don’t even know how to recognize 
+2-cycle-touching graphs efficiently. 
+One way to tame this class is to enforce some kind of sparsity, by forbidding large 
+<a href="https://en.wikipedia.org/wiki/Complete_bipartite_graph">biclique</a> subgraphs 
+(that is, considering $K_{tt}$-free graphs). 
+With this assumption, it was proved recently that sparse
+$s$-cycle-touching graphs (also called $O_k$-free graphs) have logarithmic-in-$n$ 
+<a href="https://en.wikipedia.org/wiki/Treewidth">treewidth</a> (See 
+<a href="https://arxiv.org/abs/2206.00594">Sparse graphs with bounded induced cycle packing number have logarithmic treewidth</a> by 
+<a href="https://www.labri.fr/perso/mbonamy/">Bonamy</a>,
+<a href="https://perso.ens-lyon.fr/edouard.bonnet/">Bonnet</a>,
+<a href="https://perso.ens-lyon.fr/hugues.depres/">Déprés</a>,
+<a href="https://oc.g-scop.grenoble-inp.fr/esperet/">Esperet</a>,
+<a href="https://perso.ens-lyon.fr/colin.geniet/">Geniet</a>,
+<a href="https://www.labri.fr/perso/chilaire/">Hillaire</a>,
+<a href="https://perso.ens-lyon.fr/stephan.thomasse/">Thomassé</a>,
+and <a href="https://www.sfu.ca/~agwesole/index.html">Wesolek</a>, SODA 2023).</p>
+
+<h2 id="the-theorem-and-a-tiny-bit-of-the-proof">The theorem and a tiny bit of the proof</h2>
+
+<p>The main theorem of the Nguyen-Scott-Seymour paper is the following.</p>
+
+<p><strong>Theorem:</strong> For all integers $s,t &gt; 0$ there exists $c&gt;0$ such that,
+if $G$ is $s$-cycle-touching and does not contain $K_{tt}$ as a subgraph, 
+then $G$ has only at most $|G|^c$ induced paths.</p>
+
+<p>In other words, in sparse graphs, the only way to have exponentially many 
+induced paths is to have many independent cycles.</p>
+
+<p>The proof seems quite technical (although fairly short in its current form). 
+I have looked at the sketch of the idea of the proof, and here is a glimpse
+of a summary of it.</p>
+
+<p>First, the paper crucially uses the SODA 2023 paper cited above, which 
+establishes that not only do the graphs we are interested in have 
+logarithmic treewidth, but they have logarithmic 
+<a href="https://en.wikipedia.org/wiki/Feedback_vertex_set">feedback vertex set</a>. 
+A feedback vertex set (or cycle-hitting set) is a set of vertices whose 
+removal cuts all cycles, that is, after removing this set we are left with 
+a forest. In the following drawing, $Z$ is a feedback vertex set, and $F$ 
+is the remaining forest.</p>
+
+<p><img src="../assets/decompo-paths.png" alt="" class="center-image" width="70%" /></p>
+
+<p>(The drawing is arguable stupid, since there is only one cycle, but let’s
+keep it simple.)</p>
+
+<p>Let $N$ be the set of vertices of $F$ that are adjacent to a vertex in $Z$. 
+The core of the proof consists in studying a special case in which $Z$ is an 
+independent set, each vertex of $N$ has exactly one neighbor in $Z$, 
+and all the paths we are interested in go through all the vertices of $Z$, 
+and have both endpoints in $Z$. 
+In this case, the key lemma is that $N$ has basically the same size as $Z$.
+One of the ingredients for this lemma is <a href="https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93P%C3%B3sa_theorem">Erdős–Pósa theorem</a>.</p>
+
+<p>This is good, because it means that the number of edges between $Z$ and $N$
+is of order $O(|Z|)=O(\log n)$. 
+Then we can enumerate all the sets of edges of $(Z,N)$, and for each such
+set there is at most one path using it (under the conditions listed above).
+This means that we have $2^{O(\log n)}=O(n^c)$ paths: a polynomial number.</p>
+
+<h2 id="some-context">Some context</h2>
+
+<p>The motivation given at the beginning of this post is not the 
+motivation for the paper. The original motivation is this fact that we don’t 
+know how to recognize 2-cycle-touching graphs efficiently. 
+If one can prove (without the sparsity assumption) that the number of paths 
+is polynomial in such graphs
+(which is Ngoc-Khang Le’s unpublished conjecture), then it solves the 
+recognition problem, since one can enumerate the cycles and check whether 
+they are touching.</p>
+
+<p><a href="https://sites.google.com/view/yuditsky/home">Lena Yuditsky</a>,
+<a href="https://perso.liris.cnrs.fr/nbousquet/">Nicolas Bousquet</a>, 
+<a href="https://perso.liris.cnrs.fr/tpierron/">Théo Pierron</a> and I worked on this
+problem for a few days some months ago, thanks to 
+<a href="https://perso.ens-lyon.fr/nicolas.trotignon/">Nicolas Trotignon</a> who told 
+us about Le’s conjecture. We had some partial results but nothing good 
+enough to be written down. We are happy to see that there is some progress!</p>
+
+<hr />
+
+<p>As usual, please email me if you see any writing or scientific mistake.</p>
+
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

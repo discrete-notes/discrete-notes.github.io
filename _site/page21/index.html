@@ -87,141 +87,104 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/patterns-1">
-        Graph classes and forbidden patterns&#58; Introduction
+      <a href="/drawing-step-by-step">
+        A drawing step-by-step
       </a>
     </h1>
 
-    <span class="post-date">17 Oct 2019</span>
+    <span class="post-date">02 Apr 2024</span>
 
-    <p>Michel Habib and I have quite recentely finished the paper 
-<a href="https://arxiv.org/abs/1812.05913">Graph classes and forbidden patterns on three vertices</a>. 
-This blog post is the first of a small series that will present the paper.
-It follows the structure of a talk I gave yesterday at the University 
-of Chile.</p>
+    <p>I have been asked a few times how I make the drawings for my slides and 
+for this blog. I’ll write a couple of posts about this. The first one shows
+how I build a picture step-by-step.</p>
 
-<h2 id="why-studying-graph-classes">Why studying graph classes?</h2>
+<p>Almost all drawing softwares allow to draw on several <em>layers</em>, and 
+show/hide them at will. I’ll illustrate how I use layers to get the 
+following pair of pictures I made for a post a few weeks ago.</p>
 
-<p>This paper is about graph classes, and it seems that it is a topic 
-that is not popular with everybody, so let’s start with a couple of 
-reasons to study graph classes.</p>
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/planar-matching-5.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/planar-matching-1.png" alt="" class="center-image" width="90%" /></td>
+    </tr>
+  </tbody>
+</table>
 
-<h4 id="graphs-are-fundamental-objects">Graphs are fundamental objects</h4>
-<p>Just like sets and languages, graphs are basic objects, thus gathering 
-knowledge about them is useful. For example, the pumping lemma
-for regular languages appears in distributed computing, because 
-languages are basic objects, and thus they pop up everywhere.</p>
+<p>The first layers I create is a white background, that I won’t edit, all the 
+other layers are transparent. On the first (transparent) layer I very quickly 
+draw a draft of the (first) picture. On this draft layer, I draw without 
+erasing, in one color, just to place the elements.</p>
 
-<h4 id="to-use-algorithms-in-the-real-world">To use algorithms in the “real world”</h4>
-<p>If one wants to use algorithms for real-world problems, it is likely 
-that looking at results for general graphs is not the most useful 
-approach. There is a good proportion of the real-world instances that
-belong to very special classes, and if (1) you can recognize such 
-special classes fast, and (2) you have a fast algorithm for your problem 
-on this class, then you are happy. In other words,
-your transportation problem may be hard on expanders, but road networks 
-are not expanders, so let’s look at what road networks look like.</p>
+<p><img src="../assets/drawing-tablet-1.png" alt="" class="center-image" width="70%" /></p>
 
-<h2 id="why-not-studying-graph-classes">Why <em>not</em> studying graph classes?</h2>
+<p>Then I reduce the opacity of this first draft layer, and create a second draft, 
+where I better place the elements, and have colors. On that one, I roughly 
+erase the useless stuff.</p>
 
-<p>To be fair, there is a problem with graph classes: 
-there are way too many of them! The website 
-<a href="http://graphclasses.org">graphclasses.org</a> lists 1600 classes, and it’s 
-difficult to navigate in this jungle, to know what is an interesting
-class, to know whether the class you’re working on is known etc.
-(although the website is very useful for that).</p>
+<p><img src="../assets/drawing-tablet-2.png" alt="" class="center-image" width="70%" /></p>
 
-<h2 id="this-paper">This paper</h2>
-<p>This paper brings a new point of view on some very classic graph classes, 
-putting them all in the same framework, with algorithmic consequences.
-(Thus it goes in the right direction!).</p>
+<p>Then I hide the first draft completely, reduce the opacity of the second 
+draft, to create a draft for the second picture.</p>
 
-<p>Actually “new” should be used with a lot of quotation marks: this point of view 
-has been known for a long time for several classes. I cannot cite all 
-the papers here, so I’ll cite none of them, but keep in mind that most of 
-what I’ll write about is not new. Take a look at the paper if you want 
-to see the 70 citations.</p>
+<p><img src="../assets/drawing-tablet-3.png" alt="" class="center-image" width="70%" /></p>
 
-<p>Now, let’s get started with two examples.</p>
+<p>Now, I draw the final version of the first picture. I do so on many layers 
+which are from top to bottom: 
+(1) vertices contours, (2) edges of the matching in grey, (3) the other edges of the graph, and 
+(4) vertices colors, (5) edges of the matching in bold blue. 
+Below are these five layers, along with the picture with all layers but (5).</p>
 
-<h2 id="example-1--forests">Example 1 : forests</h2>
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/drawing-tablet-5.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/drawing-tablet-6.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/drawing-tablet-7.png" alt="" class="center-image" width="90%" /></td>
+    </tr>
+  </tbody>
+</table>
 
-<p>Here is a complicated characterization of the forests (e.g. the acyclic 
-graphs).</p>
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/drawing-tablet-9.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/drawing-tablet-8.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/planar-matching-5.png" alt="" class="center-image" width="90%" /></td>
+    </tr>
+  </tbody>
+</table>
 
-<p><em>Theorem:</em> A graph $G=(V,E)$ is a forest, if and only if, there exists an ordering 
-of the nodes, such that: there does <em>not</em> exist three nodes $a&lt;b&lt;c$, with 
- $(a,b)\in E$ and $(a,c)\in E$.</p>
+<p>A few remarks:</p>
 
-<p>That is, we forbid this pattern:</p>
+<ul>
+  <li>
+    <p>The layers (2) and (5) are not used together: when I want to highlight 
+the edges of the matching I use (5), otherwise I use (2). 
+In general, to have an animation in a talk, I show/hide layers.</p>
+  </li>
+  <li>
+    <p>I’m not always sure which objects are going to be appear together or not. 
+I often have more layers than necessary. For example here, layer (1) and 
+(4) could have been merged. This is also useful when I want to modify a 
+picture for a later presentation, since it gives more flexibility.</p>
+  </li>
+  <li>
+    <p>The order of the layers is important. For example, I can fill the vertices 
+with colors harshly, because anyway layer (1) will be on top of 
+layer (4).</p>
+  </li>
+</ul>
 
-<p><img src="assets/tree.jpg" alt="" class="center-image" width="40%" /></p>
+<p>I follow a similar process for the second picture. One handy thing in the software 
+I use (which is gimp) is that you can have folders of layers, hence I can hide in 
+one click the folder of layers for picture 1, while working on picture 2.</p>
 
-<p><em>Proof sketch</em>
-$(\Rightarrow)$ : Consider a tree of the forest. Put the leaves 
-first in the ordering and remove them from the tree; then repeat 
-with the remaining nodes of the tree, until the tree is empty. 
-Then move on to the next tree, do the same etc. 
-It is easy to check that the pattern will not appear.</p>
+<p>Finally, I display both pictures together for cropping. This allows to have 
+the exact same frame, for animations in slides, and for allignment in blog 
+posts.</p>
 
-<p>$(\Leftarrow)$ : If the graph is not a forest, then there is a cycle. 
-Now consider any ordering of the graph. The node of the cycle that is 
-the left-most in the ordering must have both its cycle neighbors on 
-its right, thus the pattern appears.</p>
-
-<h2 id="example-2--interval-graphs">Example 2 : interval graphs</h2>
-
-<p>A more interesting example is interval graphs. Given a set of intervals
-$S$, one can define the intersection graph of it, $I(S)$, by creating one 
-node for each interval and putting an edge between two nodes if the two 
-corresponding intervals intersect.</p>
-
-<p><img src="assets/interval-1.jpg" alt="" class="center-image" width="70%" /></p>
-
-<p><em>Definition:</em> A graph $G$ is an interval graph if $G=I(S)$ for some set 
-of intervals $S$.</p>
-
-<p>From the picture above, we know that a path on four vertices is an 
-interval graph. A graph that is not an interval graph is the cycle on 
-four vertices. Consider the following picture.</p>
-
-<p><img src="assets/interval-2.jpg" alt="" class="center-image" width="70%" /></p>
-
-<p>As the red node and the 
-blue node are not adjacent, they must correspond to two disjoint 
-intervals, and without loss of generality, the red interval comes first. 
-The black interval should intersect both the red and the blue intervals. 
-Thus it uses the space between these two.
-The same holds for the green interval, but the black and the green 
-intervals should not intersect, thus the construction is impossible.</p>
-
-<p>Here is a characterization of interval graphs.</p>
-
-<p><em>Theorem:</em> A graph $G=(V,E)$ is an interval graph, if and only if, 
-there exists an ordering of the nodes, such that: there does not exist 
-three nodes $a&lt;b&lt;c$, with $(a,b)\notin E$ and $(a,c)\in E$.</p>
-
-<p>In other words, the following pattern is forbidden:</p>
-
-<p><img src="assets/interval-pattern.jpg" alt="" class="center-image" width="40%" /></p>
-
-<p><em>Proof sketch:</em> 
-The key idea for the proof is to consider the ordering of the left 
-endpoints of the intervals. First, given a set of intervals 
-it is easy to see that the ordering given by these left endpoints avoids 
-the pattern. Second, to build a set of intervals, given the ordering, 
-one just as to put the left endpoint of the intervals in the right order
-and then to make put the right endpoint at the spot where the right most 
-neighbor starts. (The pattern insures that this construction is correct.)</p>
-
-<h2 id="similar-characterizations">Similar characterizations</h2>
-
-<p>Thus these two classes can be characterized in a 
-similar way: the existence of a vertex ordering that 
-avoids some small pattern. Our paper is about understanding what are the
-classes that can be defined this way. In the next post, we will define 
-this more formally.</p>
-
+<p><img src="../assets/drawing-tablet-10.png" alt="" class="center-image" width="70%" /></p>
 
   </div>
   
@@ -245,7 +208,7 @@ this more formally.</p>
 
       <div class="footer">
         <p>
-          &copy; 2020. All rights reserved.
+          &copy; 2026. All rights reserved.
         </p>
       </div>
     </div>

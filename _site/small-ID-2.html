@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      The small-ID technique (2) &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">The small-ID technique (2)</h1>
+  <span class="post-date">10 Jun 2021</span>
+  <p>This is the second post of a series about the small-ID techniques (also 
+known as speed-up technique, simulation technique or gap technique, and not 
+to be confused with the round-elimination technique). 
+The first post is <a href="https://discrete-notes.github.io/small-ID-1">here</a>.</p>
+
+<p>In this post, we will study the case of cycles in details. We do not 
+optimize the construction because the goal is to build intuition for the 
+general case, not to get the best results for cycles.</p>
+
+<h2 id="coloring-algorithm-and-setting">Coloring algorithm and setting</h2>
+
+<p>We will use the following coloring theorem of Linial, for graphs of
+maximum degree $\Delta$.</p>
+
+<p><strong>Theorem:</strong> There exists a distributed algorithm $L$ that computes a 
+$(\beta \Delta^2)$-coloring in time at most $\log^{\ast}n$, with $\beta$ a constant.</p>
+
+<p>We consider a cycle of $n$ nodes. The LCL we look at has verification 
+radius $r$. We assume that we have an algorithm $A$ in time $g(n)$, 
+where $g$ is not constant, and not too large either (we will precise this later).</p>
+
+<h2 id="computing-small-ids">Computing small-IDs</h2>
+
+<p>Let’s say that we want to compute small-IDs such that no two vertices 
+$u$ and $v$ at distance at most $d$ have the same small-ID, for some $d$.</p>
+
+<p>To compute small-IDs that are distinct up to distance $d$, we will use the 
+coloring algorithm of the theorem above. Every node will gather its 
+neighborhood at distance $d$, and will locally build a virtual graph where
+all these nodes are its neighbors. That is, the nodes simulate the 
+$d$-product $G^d$ of the original graph $G$.
+Note that in $G^d$ the degree of every node is $2d$.
+In the picture below, $d=3$.</p>
+
+<p><img src="../assets/produit-1.png" alt="" class="center-image" width="90%" /></p>
+
+<p>In the virtual graph $G^d$, running $L$ takes $\log^{\ast}n$ time and 
+gives us a $\beta (2d)^2$-coloring. 
+Now, in $G$, this coloring is a proper coloring at distance $d$, and each 
+step of the computation in the virtual graph takes $d$ rounds, thus we 
+get this coloring in $d \log^{\ast}n$ time.</p>
+
+<p><img src="../assets/produit-2.png" alt="" class="center-image" width="90%" /></p>
+
+<h2 id="relation-between-the-parameters">Relation between the parameters</h2>
+
+<p>Here is the problem we want to avoid: we tell the algorithm that it works 
+in a graph of size $k$, but when the algorithm looks at distance 
+g(k), it sees two identical small-ID, because we have not taken $d$ large enough.
+The problem is that if we increase $d$, then we increase the identifier range,
+then we increase the size $k$ we announce. Thus we need to be careful about the
+$k$ and $d$ we use.</p>
+
+<p>We claim that for a $k$-coloring at distance $d$, it is sufficient to 
+ensure that $2(r+g(k))\leq d$. 
+Suppose that the inequality holds, and consider a node $u$. All the 
+nodes in its $r$-neighborhood, that is the nodes it needs to check for the 
+LCL verification, have their $g(k)$-neighborhood inside the same ball 
+of diameter $d$, thus inside a ball where no small-ID is used twice. 
+For every node, its $r$-neighborhood is correct, thus the solution is 
+globally correct.</p>
+
+<p><img src="../assets/grd.png" alt="" class="center-image" width="60%" /></p>
+
+<p>Now, as we use $\beta (2d)^2$ colors, the smallest $k$ we can claim is
+$\beta (2d)^2$.
+Thus we want $2(r+g(\beta 4d^2))\leq d$. 
+Let’s make our life easy and make this happen by assuming:
+$g(n)\leq \frac{\sqrt{n}}{4\sqrt{\beta}}-r$. (This is for large enough $n$.)</p>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>So what do we get with this trick? If you have an algorithm whose complexity 
+is between $d \log^{\ast}n$ and $\frac{\sqrt{n}}{2\sqrt{\beta}}-r$, then you can 
+speed it up to $O(d \log^{\ast}n)$:
+compute the coloring at distance $d$ in time 
+$d \log^{\ast}n$ and then run the orginal algorithm that works for size 
+$\beta (2d)^2$ in time $g(\beta (2d)^2)\leq d$.
+In other words, there is no LCL problem on the 
+cycle whose optimal complexity is between these two functions. (Actually the 
+square root is an artefact here: the right answer is that there is nothing
+between $\Theta(\log^{\ast}n)$ and $\Theta(n)$.)</p>
+
+<p>In the next post, we’ll see the full result for graph of bounded degree.</p>
+
+<p>$\rightarrow$ <a href="https://discrete-notes.github.io/small-ID-3">Next post of the series</a></p>
+
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

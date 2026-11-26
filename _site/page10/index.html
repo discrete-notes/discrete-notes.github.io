@@ -87,166 +87,70 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/network-decomposition-1-local-algorithms">
-        Network decomposition 1&#58; Local algorithms
+      <a href="/young-researcher-forum-1">
+        About the young researchers forum
       </a>
     </h1>
 
-    <span class="post-date">09 Apr 2020</span>
+    <span class="post-date">24 Jul 2025</span>
 
-    <p>This the first real post of a series on distributed network decomposition. 
-The introductory post of this series is 
-<a href="https://discrete-notes.github.io/network-decomposition-0">here</a>. 
-This post is a quick introduction to local algorithms, with the example of the
-maximal independent set problem. If you have heard about the local model before, 
-you probably know everything in this post.</p>
+    <p>In June, <a href="https://sites.google.com/view/wkmjr/home">William K. Moses Jr. (Billy)</a>
+and I organized the online Young Researchers Forum of the PODC/DISC community.
+We thought it might be helpful to write a couple of blog posts to document 
+and share our experience. In this post, I discuss the motivations and 
+inspirations for this event.</p>
 
-<p><img src="assets/caravane-1.jpg" alt="" class="center-image" width="90%" /></p>
+<h2 id="motivations">Motivations</h2>
 
-<h2 id="a-problem58-computing-a-maximal-independent-set">A problem: computing a maximal independent set</h2>
-<p>A typical problem of network distributed computing is computing a 
-<a href="https://en.wikipedia.org/wiki/Maximal_independent_set">maximal independent set</a>
-(MIS). An MIS is a set $S$ of nodes of the graph such that not two nodes of $S$
-are adjacent, and for every node not in $S$, there is neighbor in $S$.</p>
-
-<p>The two pictures below <em>do not</em> represent an MIS: the first one 
-because of two adjacent selected nodes, and the second because of an “isolated node”.</p>
-
-<table>
-  <tbody>
-    <tr>
-      <td><img src="assets/MIS-arete.png" alt="" class="center-image" width="100%" /></td>
-      <td><img src="assets/MIS-noeud.png" alt="" class="center-image" width="100%" /></td>
-    </tr>
-  </tbody>
-</table>
-
-<p>The two following pictures represent MISs. Note that one in <em>maximum</em> (it has 3 
-nodes, and no MIS on 4 nodes exists), but the other is just maximal, and it’s 
-also fine.</p>
-
-<table>
-  <tbody>
-    <tr>
-      <td><img src="assets/MIS-maxi.png" alt="" class="center-image" width="100%" /></td>
-      <td> <img src="assets/MIS-pas-maxi.png" alt="" class="center-image" width="100%" /></td>
-    </tr>
-  </tbody>
-</table>
-
-<h2 id="easy-to-solve-in-a-centralized-manner">Easy to solve in a centralized manner</h2>
-
-<p>It’s very easy to solve this problem in a centralized manner. 
-An algorithm is the following:</p>
+<p>There are already many events for whose studying the theory of distributed 
+computing, such as the conferences PODC, DISC, OPODIS, SSS, SIROCCO, etc. 
+Conferences play an important role for networking, but for young researchers
+it might not be the best format: it might be intimidating to give talks and 
+speak to more senior researchers, and it’s easy to feel isolated or unsure 
+of one’s place in the field. 
+Also, many people cannot participate in conferences, for various reasons:</p>
 
 <ul>
-  <li>Label all nodes as <em>active</em></li>
-  <li>As long as it is possible:</li>
+  <li>
+    <p>Getting a visa can be hard or impossible, especially for researchers
+who are not from Europe and North America.</p>
+  </li>
+  <li>
+    <p>There might not be enough money in the group for the trip, or maybe 
+there is enough money for only one participant to one conference. Especially
+if one does not have a paper to present.</p>
+  </li>
+  <li>
+    <p>Conferences have a high carbon cost, and some researchers may opt out for 
+ecological reasons.</p>
+  </li>
 </ul>
 
-<ol>
-  <li>Take an arbitrary active node</li>
-  <li>Put it in the MIS</li>
-  <li>Label this node and all its neighbors as <em>inactive</em></li>
-</ol>
+<p>For these reasons we thought that it was important to have an online event for 
+young researchers.</p>
 
-<table>
-  <tbody>
-    <tr>
-      <td><img src="assets/MIS-seq-1.png" alt="" class="center-image" width="100%" /></td>
-      <td><img src="assets/MIS-seq-2.png" alt="" class="center-image" width="100%" /></td>
-      <td><img src="assets/MIS-seq-3.png" alt="" class="center-image" width="100%" /></td>
-    </tr>
-  </tbody>
-</table>
+<h2 id="inspiration">Inspiration</h2>
 
-<p>A first problem for us, with this algorithm, is that it is not distributed: you
-need an external entity to chose the “arbitrary active node”. This is some kind 
-of scheduler, who decides which node is “doing something” at any step.</p>
-
-<h2 id="using-identifiers-to-simulate-a-centralized-scheduler">Using identifiers to simulate a centralized scheduler</h2>
-
-<p>In our model, we will assume that every node has a unique identity. This 
-identifier is a number in $[1,n^2]$, where $n$ is the size of the netork 
-(in general we take a large enough 
-polynomial for the upper bound, but for concreteness let’s say $n^2$). 
-For a node $v$, let $ID(v)$ be its identifier.</p>
-
-<p><img src="assets/MIS-ID.png" alt="" class="center-image" width="65%" /></p>
-
-<p>Using these identifier we will simulate the centralized scheduler.</p>
-
-<p>All nodes start at the same time, and follow time steps (time-step= 1, 2, 3 etc. ).
-They start with a status that is <em>active</em>.
-The following algorithm is run at all nodes.</p>
+<p>We had several inspiration for this event:</p>
 
 <ul>
-  <li>If time-step = $ID(v)$ and status = <em>active</em>:</li>
+  <li>
+    <p>The French graph theory community has an annual in-person 
+called JGA, where the young researchers present their work to the community. 
+It has become a key venue for networking in a friendly, supportive atmosphere. 
+(It’s said — only half-jokingly — that this is where you find your future 
+colleagues.)</p>
+  </li>
+  <li>
+    <p>Some conferences host sessions geared toward newcomers, such as the (onsite) <a href="https://socg25.github.io/yrf.html">young 
+researcher forum</a> of the computational 
+geometry community (a satellite event of SoCG).</p>
+  </li>
+  <li>
+    <p>Finally, the COVID-19 pandemic taught us a lot about organizing effective 
+online events</p>
+  </li>
 </ul>
-
-<ol>
-  <li>Change status to <em>selected</em></li>
-  <li>Send message “selected” to all neighbors</li>
-</ol>
-
-<ul>
-  <li>If the time-step $\neq ID(v)$ and status = <em>active</em>:</li>
-</ul>
-
-<ol>
-  <li>Wait for a message “selected” from neighbors</li>
-  <li>If one arrives, change status to <em>not selected</em></li>
-</ol>
-
-<p>One can check that on our example, with the identifier given above, the run of 
-the algorithm simulates the run of the centralized algorithm. Another identifier 
-assignment would correspond to another centralized scheduler, and would give 
-another MIS.</p>
-
-<p>Note that the algorithm is correct because the identifiers are all distinct. 
-Indeed, if two neighbors had the same identifier, they would be selected at the 
-same time, and the outcome would not be an MIS.</p>
-
-<p>Now to evaluate the performance of a local algorithm, we measure the number of 
-time steps before the solution is completed. Here it is $n^2$ in general, as 
-one would have to wait for the node with the largest identifier. 
-This is a very poor complexity. Indeed we finish this post with a proof that any
-problem can be solved in $O(n)$ time steps.</p>
-
-<h2 id="general-algorithm-in-on-steps">General algorithm in $O(n)$ steps</h2>
-
-<p>Consider the following algorithm (that is described partially by the pictures 
-below).</p>
-
-<ul>
-  <li>Send identifier to all neighbors</li>
-  <li>Receive the identifier of all neighbors, and build the list of the adjacent 
-edges, e.g. $(ID(v),ID(w))$ for a node $v$ receiving a message from a neighbor 
-$w$.</li>
-  <li>Send these edges to all neighbors.</li>
-  <li>For $n$ time steps: send the set of all the edges received so far.</li>
-  <li>Then build a local copy of the graph, solve the problem on this copy, and 
-output the part of the solution that correspond to the node.</li>
-</ul>
-
-<p>The following set of pictures shows how the information about the existence of
-the egde (2,5) is built and then broadcasted to the whole graph.</p>
-
-<table>
-  <tbody>
-    <tr>
-      <td><img src="assets/flooding-1.png" alt="" class="center-image" width="100%" /> </td>
-      <td> <img src="assets/flooding-2.png" alt="" class="center-image" width="100%" /></td>
-      <td><img src="assets/flooding-3.png" alt="" class="center-image" width="100%" /></td>
-    </tr>
-  </tbody>
-</table>
-
-<p>This algorithm is correct because after $n$ steps of flooding, all nodes know 
-about all the edges, thus the local copy of the graph that each node has is 
-correct, and then the output of the algorithm is also correct.</p>
-
-<p><em>Next post of the series: <a href="https://discrete-notes.github.io/network-decomposition-2-impact">Impact on distributed algorithms</a></em></p>
 
 
   </div>
@@ -271,7 +175,7 @@ correct, and then the output of the algorithm is also correct.</p>
 
       <div class="footer">
         <p>
-          &copy; 2020. All rights reserved.
+          &copy; 2026. All rights reserved.
         </p>
       </div>
     </div>

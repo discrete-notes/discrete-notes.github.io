@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      Can we always build and certify at the same time? (Introduction) &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">Can we always build and certify at the same time? (Introduction)</h1>
+  <span class="post-date">01 Oct 2020</span>
+  <p>It is common for a network self-stabilizing algorithm to have the 
+following shape: it starts from an arbitrary configuration, ends 
+up with a correct solution, and during this computation some key pieces
+of information are kept in memory. This information is useful to ensure
+that once the algorithm has stabilized, if there is a new fault, then 
+the nodes can catch it. In general, without this “trace” of the 
+computation, the nodes are not able to detect such faults.</p>
+
+<p>Having some certification of the solution at the end of the computation
+is known to be necessary (for the classic stabilization). 
+Something that is unclear is whether this 
+certification 
+can always be computed <em>at the same time</em> as the solution itself, 
+in particular if we have strong time and memory restrictions. 
+This is what this couple of posts is about. In particular the second 
+post will contain arguments 
+indicating that for minimum spanning tree, if the one aims for the 
+optimal memory and fast stabilization, then one might have to first build the 
+solution, and <em>then</em> certify it.</p>
+
+<p><img src="../assets/build-certify.png" alt="" class="center-image" width="90%" /></p>
+
+<h2 id="self-stabilization-in-the-state-model-in-a-nutshell">Self-stabilization in the state model (in a nutshell)</h2>
+
+<p>I won’t go in too much details here, but hopefully it will make sense 
+even for readers who are not very familiar with self-stabilization on 
+networks.</p>
+
+<p>The classic model for such stabilization is the <em>state model</em>, 
+where each node has a “public” state, in addition to its ID. The 
+computation is based on a series of rules of the form: if the node see 
+some combinations of states around itself (at distance 1), then it 
+update its state to some new state. 
+For example, suppose each state encodes a pointer to a neighbor and a 
+color ; then a rule could be: if all neighbors’ pointers are pointing 
+toward me, and I have color red, then I make my own pointer point 
+towards myself, and change my color to blue.</p>
+
+<p><img src="../assets/local-rule.png" alt="" class="center-image" width="90%" /></p>
+
+<p>Asynchrony is modeled by an adversarial scheduler who decides at every 
+round which nodes can update their states (with the only constraint 
+that at each round at least one node should so such an update).</p>
+
+<p>The idea of self-stabilization is that your algorithm (that is, your set
+ of rules) should be robust enough so that starting from an arbitrary 
+collection of states, you end up with a correct configuration. Note that 
+this should hold for any choice of schedule by the scheduler. For example the
+ scheduler can choose that some node will not apply any rule, until it 
+ is the only node that can apply a rule (in this case the scheduler is 
+forced to “activate” this node otherwise the computation is stopped).</p>
+
+<p>The state model is very basic and simple. This has a drawback: to 
+be precise, algorithms have to be described by long lists of rules, which
+ is often unpleasant to write and read. 
+A good thing is that the number of bits of 
+used by the states represents both the “message size” (as the nodes 
+communicate y reading their neighbors states) and the memory of a node 
+(the information it should store for later use).</p>
+
+<p>At the end there are basically two measures of complexity: the time 
+before convergence and the space used to encode states.</p>
+
+<h2 id="silent-stabilization-and-certification">Silent stabilization and certification</h2>
+
+<p>As we said, a self-stabilizing algorithm ends up in a good configuration
+after some time, even if it started from a chaos of states. For example,
+if the goal is to compute a spanning tree, at the end of the 
+computation, every node has in its state the description of a pointer to
+a neighbor, and the collection of pointers forms a spanning tree. 
+Now suppose that a fault occur, and a pointer is 
+changed. If the nodes only hold the pointers in memory, 
+they cannot detect that something is wrong.</p>
+
+<p>Thus the nodes have to store more than just the output. For 
+example in the case of a spanning tree, the nodes keep their distance to
+the root and the ID of the root. 
+This can easily be computed during the computation. More importantly, 
+it is 
+enough for stabilization. Indeed, one can show that if the distances are 
+consistent, then the pointers must form a spanning forest, and the ID of 
+the root ensures the connectivity.</p>
+
+<p>A good property of this type of stabilization, is that once the algorithm 
+has stabilized to a correct solution, the states do not change anymore 
+(unless there is a fault) ; that is no rule of the algorithm can be 
+applied anymore. 
+These are called <em>silent algorithms</em>. (There are other algorithm that 
+keep exchanging information after stabilization.)</p>
+
+<p>Silent algorithms basically end up with a certification of the solution. 
+Such certification has been shown to be equivalent to so-called 
+proof-labeling schemes (or locally checkable proofs, 
+or more generally local certification)<sup id="fnref:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup>.</p>
+
+<h2 id="space-and-time-efficiency">Space and time efficiency</h2>
+
+<p>As said earlier, given an algorithm one can measure the time until it 
+stabilizes and the space it needs. The space needed for the certification,
+that is for the very end of the algorithm, is a lower bound on the 
+space needed. It was proved that actually one can always design an 
+algorithm with this space complexity (up to an additive $O(\log n)$ term), 
+but the technique uses exponential time.<sup id="fnref:1:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup> A question is then: what are 
+the problems that can be solved with optimal space and polynomial time?</p>
+
+<p>In a recent paper,<sup id="fnref:2" role="doc-noteref"><a href="#fn:2" class="footnote" rel="footnote">2</a></sup> we proved as a side result that minimum spanning 
+tree is one of these problems. A intriguing thing is that we were somehow 
+forced to use an uncommon approach: instead of book-keeping information
+during the computation for certification, we had to first build a solution
+and only then certify it.</p>
+
+<p>We’ll discuss this in detail in the 
+<a href="https://discrete-notes.github.io/build-certify-2">next post of the series</a>.</p>
+
+<h3 id="notes">Notes</h3>
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:1" role="doc-endnote">
+      <p>Lélia Blin, Pierre Fraigniaud, Boaz Patt-Shamir: Proof-Labeling Schemes versus Silent Self-stabilizing Algorithms. SSS 2014: 18-32 <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:1:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+    </li>
+    <li id="fn:2" role="doc-endnote">
+      <p>Lélia Blin, Swan Dubois, Laurent Feuilloley: Silent MST approximation for tiny memory. To appear at SSS 2020. (<a href="https://arxiv.org/abs/1905.08565">arxiv link</a>) <a href="#fnref:2" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

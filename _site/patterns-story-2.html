@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+
+  <head>
+  <link href="http://gmpg.org/xfn/11" rel="profile">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  <!-- Enable responsiveness on mobile devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        jax: ["input/TeX","output/HTML-CSS"],
+        extensions: ["tex2jax.js"],
+        tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+        },
+     "HTML-CSS": {
+      styles: {
+        ".MathJax .mo, .MathJax .mi": {}
+      }
+    }
+    });
+    </script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    });
+
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+    </script>
+
+<script type="text/javascript"
+        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <title>
+    
+      A research story about patterns in graphs (2) &middot; Discrete notes
+    
+  </title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/public/css/poole.css">
+  <link rel="stylesheet" href="/public/css/syntax.css">
+  <link rel="stylesheet" href="/public/css/theorems.css">
+
+  <!-- Icons -->
+  <!--<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/public/apple-touch-icon-144-precomposed.png">
+                                 <link rel="shortcut icon" href="/public/favicon.ico">-->
+
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link href='http://discrete-notes.github.io/feed.xml' rel='alternate' type='application/atom+xml'>
+</head>
+
+
+  <body>
+
+    <div class="container content">
+      <div class="masthead">
+        <h3 class="masthead-title">
+          <a href="/" title="Home">Discrete notes</a>
+
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/about/">About</a></small>
+          
+              &nbsp;&nbsp;&nbsp;<small><a href="/archive/">Archive</a></small>
+          
+
+        </h3>
+      </div>
+
+      <div class="post">
+  <h1 class="post-title">A research story about patterns in graphs (2)</h1>
+  <span class="post-date">15 Sep 2020</span>
+  <p>This is the second post of a series about the story of a paper on 
+patterns and graph classes. The first post is 
+<a href="https://discrete-notes.github.io/patterns-story-1">here</a>.</p>
+
+<p>After discovering that our class of diagonal rectangle graphs had been 
+studied by other people in our own university, we discovered that we 
+were not only two groups chasing this class.</p>
+
+<hr />
+
+<h2 id="second-twist-segments-and-parabolas">Second twist, segments and parabolas</h2>
+
+<p><a href="http://www.dim.uchile.cl/~jsoto/">José Soto</a> came back from
+a postdoc in Germany at some point of my stay in Chile. 
+We told him about our problem and solution
+and he told us he had just attended a Master defense in Berlin where 
+the same class was studied. The student was Thomas Hixon, and his 
+advisor <a href="http://page.math.tu-berlin.de/~felsner/">Stefan Felsner</a>. 
+They ended up with this class following yet another path.</p>
+
+<p>They were studying <em>segment graphs</em>, which are just intersection graphs 
+of segments. These are quite popular graphs ; in particular 
+<a href="https://en.wikipedia.org/wiki/Scheinerman%27s_conjecture">Scheinerman’s conjecture</a>
+(now a theorem) states that every planar graph can be represented as the
+intersection of segments.</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/scheinerman-1.png" alt="" class="center-image" height="70%" /></td>
+      <td><img src="assets/scheinerman-2.png" alt="" class="center-image" height="80%" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>When studying such graphs a popular way to look at special cases is to 
+allow only some directions for the segments. For example, on the 
+drawing above all segments 
+have angle $0$, $\pi/3$ or $2\pi/3$ with the horizontal.
+But Hixon and Felsner went into another direction, which is to allow 
+only segments lying on the set of lines tangent to a parabola.</p>
+
+<p><img src="../assets/segment-parabola.png" alt="" class="center-image" height="70%" /></p>
+
+<p>It happens that this defines intersection graphs that have the same 
+characterization as our class, thus is actually the same class.
+And even worse for us, they had the same kind of algorithm for maximum 
+independent set… 
+Actually, José Soto even knew about an older paper by 
+<a href="https://cs.uwaterloo.ca/~alubiw/Site/Anna_Lubiw.html">Lubiw</a> which 
+had an algorithm for the same class of graphs. She had arrived to this
+class by generalizing 
+<a href="https://en.wikipedia.org/wiki/Interval_graph">interval graphs</a> (in the
+same kind of perspective as Mauricio and Christopher from the previous 
+post).</p>
+
+<p>I was quite depressed to discover that I had worked all this weeks in vain, 
+and José (Correa) told me something like: “It’s actually good news: if people have
+already answered our questions, it means that we have good questions and 
+that’s the most important part.” (At the time I was not completely convinced 
+that this was good news!)</p>
+
+<p>In the end, we could strengthen our results in various ways 
+(more general rectangle configurations, faster algorithm, results about 
+integrality gap etc.), and it became my first paper.</p>
+
+<p>Meanwhile, I had been playing with the kind of characterization we had, 
+with forbidden configurations and an ordering, which is the main topic of 
+this series. More in the next posts.</p>
+
+<h2 id="epilogue-about-diagonal-rectangle-graphs">Epilogue about diagonal rectangle graphs</h2>
+
+<p>Believe it or not, yet another group had been “discovering” the same 
+graph class at the same period. This we learned from Hixon’s thesis, 
+which was citing it.</p>
+
+<p>Cantanzaro, Chaplick, Halldórson, Halldórson and Stacho, had introduced
+<em>max point-tolerance graphs</em>, as a variation of 
+<a href="https://en.wikipedia.org/wiki/Tolerance_graph">tolerance graphs</a>. They 
+defined it as a model for biology. More precisely, they too had the point 
+of view of intervals with points, and these represented segments of DNA 
+with a special position, for example a suspected deletion.</p>
+
+<p>Cantanzaro et al. and Hixon et al. ended up merging the papers. 
+It’s a bit crazy how four completely independent groups studied the same 
+graph class at the same moment (+ it had been studied before).</p>
+
+<p>Years later I presented some results about graphs at 
+<a href="http://www.fields.utoronto.ca/activities/17-18/grow2017">GROW 2017</a> and 
+mentioned this class without naming any authors or the story, and at 
+the end of the talk 
+<a href="https://www.maastrichtuniversity.nl/p70068141">Steven Chaplick</a> (one 
+of the authors of the merged paper) came to me and told me “by the way 
+this class you mentioned, it is known, it is not new”: he was 
+afraid I might be re-re-re-re-re-inventing it!</p>
+
+<h3 id="notes">Notes</h3>
+
+<ul>
+  <li><a href="http://page.math.tu-berlin.de/~felsner/Diplomarbeiten/Hixon-Master.pdf">Thomas Hixon’s Master thesis</a></li>
+  <li><a href="https://core.ac.uk/download/pdf/82682757.pdf">Lubiw’s paper</a></li>
+  <li><a href="https://arxiv.org/pdf/1508.03810.pdf">The merged paper of Hixon et al. and Cantanzaro et al.</a></li>
+</ul>
+
+</div>
+
+
+      
+
+
+
+      <div class="footer">
+        <p>
+          &copy; 2026. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

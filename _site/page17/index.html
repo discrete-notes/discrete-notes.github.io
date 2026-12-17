@@ -87,118 +87,83 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/reconstruction-conjectures">
-        Graph reconstruction conjectures
+      <a href="/attendance-PODC-2025">
+        About (non-)mandatory attendance at PODC 2025
       </a>
     </h1>
 
-    <span class="post-date">04 Oct 2024</span>
+    <span class="post-date">08 Jan 2025</span>
 
-    <p>Last week I attended an online talk by 
-<a href="https://perso.eleves.ens-rennes.fr/people/paul.bastide/">Paul Bastide</a>
-about graph reconstruction. In this post I will follow closely the 
-structure of the first part of his talk, surveying open problems in the area. 
-If you interested, the video is available online <a href="https://scalelite-info.univ-lyon1.fr/playback/presentation/2.3/deb1788b716ce04af06dc1761a32ab0e724bb232-1727436820184">here</a> (with suboptimal sound), and also 
-contains the second part where Paul speaks about his nice work on related problems.</p>
+    <p>UPDATE: As a consequence of this post, PODC CfP was modified to mention a 
+form of mandatory attendance. I’m leaving the original version of the post 
+here, and might have another post about the current formulation of the CfP.</p>
 
-<h2 id="general-approach">General approach</h2>
+<p>UPDATE 2: There is now a long workshop organized before PODC.</p>
 
-<p>Graph reconstruction is about reconstructing a graph (or at least deciding 
-if it has a given property) given a collection of partial views of it. 
-In other words, one makes queries to a hidden graph $G$ 
-(for various types of queries) and tries to output the hidden graph, or 
-determine whether $G$ satisfies some property. Sometimes the question is 
-whether this is possible at all, and sometimes the goal is to determine the 
-minimum number of queries needed.</p>
+<p><a href="https://www.podc.org/podc2025/">PODC 2025</a>, the flagship conference of 
+(the theory of) distributed computing will take place in Huatulco, a 
+seaside resort in southern Mexico.</p>
 
-<p>This has a similar flavor as graph 
-<a href="https://en.wikipedia.org/wiki/Property_testing">property testing</a> 
-(making queries to a hidden graph), but there is no epsilon: you want to 
-reconstruct the graph (resp. decide the property) exactly and 
-deterministically.</p>
+<p>This location choice has faced criticism due to its high carbon footprint. 
+For instance, the carbon-equivalent emissions associated with travel will 
+be more than double those for a conference in Paris.
+(See <a href="https://perso.liris.cnrs.fr/lfeuilloley/autre/SIGACT-column.pdf">the report</a> 
+we wrote with Tijn de Vos. At the time we only knew we only knew that the 
+conference would be in Mexico, so we assumed Mexico City.)
+Additionally, it is unclear whether the conference will significantly 
+benefit the local research community, given that only a small number of 
+researchers in Mexico specialize in this area. No discussions, as far as I 
+know, have taken place about organizing events to massively engage local students, 
+such as satellite workshops. Furthermore, the location was not initially 
+suggested by local researchers but by individuals from other countries who 
+have fond memories of previous conferences in Mexico.</p>
 
-<p>In the following, I discuss quickly the three conjectures that Paul 
-highlighted in his talk. They use three different types of queries: edge 
-queries, deck queries and line queries.</p>
+<p>Anyway, this choice is made. Now, a way to mitigate the carbon impact 
+is to relax mandatory in-person attendance (which I 
+<a href="https://discrete-notes.github.io/mandatory-attendance">blogged about</a> 
+earlier). I proposed to the steering committee that the call for papers 
+explicitly allow the program committee chair to permit remote presentations 
+on a case-by-case basis. While this suggestion represents only a small 
+step—since the chair could deny all requests—it would have been a move in 
+the right direction. The recently published call for papers actually does not 
+mention mandatory attendance at all. While most people
+likely expect papers to be presented on-site, there is no formal basis for 
+removing a paper from the proceedings if the author opts to present online.</p>
 
-<h2 id="evasivness-conjecture">Evasivness conjecture</h2>
+<p>I therefore encourage those hesitant to travel to Mexico to request online 
+presentations.</p>
 
-<p>The most natural type of queries one can think of is: Is (u,v) an edge of the 
-graph? This is an <em>edge query</em>. To be able to ask the question, one needs to 
-know the names of nodes, and here we can assume that they are between 1 and $n$, 
-for a known $n$. We will try to minimize the number of queries, for the
-worst name assignment.</p>
+<p>One might ask why one would submit to a conference if not to participate in
+that conference. I agree it makes little sense a priori, but our academic 
+system makes it so that having a PODC paper can change your career. Some 
+countries, for recruiting academics, simply compute a weighted average of 
+the publications, and PODC usually has a high weight, even compared to 
+DISC or Distributed Computing (respectively, the second flagship conference 
+of the area, and the main journal). Since it is impossible to change this in a 
+few month, we have to adapt to it.</p>
 
-<p>Now, one would like to prove statements of the form “deciding if the 
-graph is planar can be done in X edge queries”. 
-And at first, this seems hopeless and uninteresting. Indeed, deciding whether 
-the graph is empty takes $n(n-1)/2$ queries, the trivial upper bound.
-But it is not true of every property. For example, deciding whether a graph 
-is a <em>scorpion graph</em> can be done with $O(n)$ queries. The picture below 
-describes such graphs. The proof is non-trivial but shortish, see e.g. 
-<a href="https://math.uchicago.edu/~may/REU2015/REUPapers/Zhao.pdf">here</a>.</p>
+<p>A second issue is that online presentation can be less engaging than 
+on-site talks because of technical issues, less dynamic talks, and 
+lack of interaction at coffee breaks. My bet is that if one does things 
+right, an online talk can overall be better than an average on-site talk. 
+I would urge anyone planning to present online to make big efforts to 
+make the experience of the participants as good as possible. In particular, 
+having a great talk, prepared well in advance, rehearsed with diverse 
+audiences, and incorporating feedback. Also having recorded 
+versions of different formats (teaser, 20 minutes, extended version) would be 
+great. Finally, being very responsive with questions: being connected to the 
+PODC-DISC zulip channel, promptly answering questions via email, offering 
+video calls to discuss specific aspects. Of course this is more work than 
+sketching half-baked slides a few hours before your talk, but think about all 
+the time you will not spend in planes and airports! (From Lyon, where I am, 
+the round trip is almost 40 hours, see
+<a href="https://www.skyscanner.fr/transport/flights/lys/hux/250614/?adultsv2=1&amp;cabinclass=economy&amp;childrenv2=&amp;inboundaltsenabled=false&amp;outboundaltsenabled=false&amp;preferdirects=false&amp;rtn=0">skyscanner</a>)</p>
 
-<p><img src="../assets/scorpion.png" alt="" class="center-image" width="90%" /></p>
-
-<p>Being a scorpion graph is not a <em>monotone</em> property: it does not stay true 
-when one removes edges. (It seems that “monotone” refers either to removing 
-or to adding edges, depending on the author, but here it doesn’t matter.)
-The <a href="https://en.wikipedia.org/wiki/Aanderaa%E2%80%93Karp%E2%80%93Rosenberg_conjecture">Evasivness conjecture</a>
-states that for all monotone graph property, the edge query complexity is 
-the trivial $n(n-1)/2$. It is also known under the name of 
-Aanderaa–Karp–Rosenberg conjecture.</p>
-
-<p>There has been a series of papers proving that $c \cdot n^2$ queries are needed, 
-for larger and larger $c$, the current best being $c=1/3$. The conjecture 
-has been proved when 
-$n$ is a power of a prime, by studying “group actions on topological spaces” .</p>
-
-<h2 id="reconstruction-conjecture">Reconstruction conjecture</h2>
-
-<p>Consider now a new setting. One is given access to the <em>deck</em> of the hidden 
-graph $G$, which is the multiset of all the graphs that can be obtained by removing 
-exactly one vertex from $G$ (the <em>cards</em>). 
-On the picture below, the hidden graph is on the left and its deck 
-on the right. Note that for this setting it is important that the vertices 
-do not have no names.</p>
-
-<p><img src="../assets/deck.png" alt="" class="center-image" width="90%" /></p>
-
-<p>It’s not clear how to reconstruct the original graph from the deck, because 
-of all the symmetries. (Try to imagine what you would have done with the 
-deck above.)</p>
-
-<p>The <a href="https://en.wikipedia.org/wiki/Reconstruction_conjecture">reconstruction conjecture</a>
-states that it is always possible to reconstruct a graph from its deck 
-(assuming $n&gt;2$, an edge and two isolated vertices having the same deck).</p>
-
-<p>The conjecture has been proved for various graph classes, such as trees and 
-outerplanar graphs.</p>
-
-<h2 id="graham-tree-reconstruction-conjecture">Graham tree reconstruction conjecture</h2>
-
-<p>A less known conjecture is Graham tree reconstruction conjecture. (The only 
-reference I could find online is <a href="https://arxiv.org/pdf/1109.0522v1">here</a>, 
-but it seems to be well known in the reconstruction community.)</p>
-
-<p>It is based on the notion of line graph. Given a graph $G=(V,E)$, its line graph 
-is the graph $L(G)$, with vertex set $E$ (one vertex for each edge of $G$), 
-such that $(u,v)\in L(G)$ iff $u$ and $v$ correspond to edges that share 
-an endpoint in $G$. See the picture below.</p>
-
-<p><img src="../assets/line-graph-operation.png" alt="" class="center-image" width="80%" /></p>
-
-<p>If we iterate this operation, we get larger and larger graphs, in general, 
-and the sequence $|V(G)|, |L(V(G))|, |L(L(V(G)))| …$ increases rapidly.</p>
-
-<p>The question is: Is it the case that this sequence characterizes the original
-graph $G$? In general, this is not true, because two $k$-regular graphs
-of size $n$, have the same sequence (see the picture below for one step).
-But Graham conjectured that this is true for trees.</p>
-
-<p><img src="../assets/line-regular-graphs.png" alt="" class="center-image" width="90%" /></p>
-
-<p>All these three conjectures are still wide open.</p>
+<p>As for my plans, I decided not to submit to PODC 
+this year (being in the PC, and having nothing that would 
+be ready without rushing). However, I am happy to assist anyone making the 
+decision to present online both on the diplomatic side and for preparing 
+a great presentation.</p>
 
 
   </div>

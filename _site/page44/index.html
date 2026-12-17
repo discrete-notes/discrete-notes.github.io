@@ -87,166 +87,115 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/spring-cleaning-notes">
-        Spring cleaning notes
+      <a href="/spring-cleaning-2">
+        More spring cleaning notes
       </a>
     </h1>
 
-    <span class="post-date">22 Mar 2022</span>
+    <span class="post-date">15 Apr 2022</span>
 
-    <p>It’s been almost a year since the last set of technical notes and I’ve been 
-piling up topics to blog about. I’ll try to empty the list through a series of 
-spring cleaning blog posts.</p>
+    <p>A few more notes to empty the stack.</p>
 
-<p><img src="../assets/spring-cleaning.jpg" alt="" class="center-image" width="60%" /></p>
+<p><img src="../assets/cassis.jpg" alt="" class="center-image" width="60%" /></p>
 
-<h2 id="the-power-of-two-choices">The power of two choices</h2>
+<h2 id="odds-algorithm">Odds algorithm</h2>
 
-<p>The “power of two choices” is a neat idea and a surprizing theorem, with
-(really) useful applications.
-What follows is based on 
-<a href="http://libeccio.di.unisa.it/ASDII/2006/Approf/mitzenmacher.pdf">this survey</a>.</p>
+<p>The <a href="https://en.wikipedia.org/wiki/Odds_algorithm">odds algorithm</a> is a 
+general method for 
+<a href="https://en.wikipedia.org/wiki/Optimal_stopping">optimal-stopping problems</a>, 
+such as the <a href="https://en.wikipedia.org/wiki/Secretary_problem">secretary problem</a>.</p>
 
-<p>Consider the following simple scenario: $n$ balls are placed into $n$ bins, 
-following some rule.</p>
+<p>The setting is the following:</p>
+
+<ul>
+  <li>Let $n$ be an integer, and $p_1,…,p_n$ be numbers in $(0,1]$.</li>
+  <li>A sequence of bits $s=(s_k)_k$ is created by drawing each $s_k$ 
+independently at random with $P(s_k=1)=p_k$.</li>
+  <li>The player knows the $p_k$, sees the elements of the sequence $s$ one 
+after the other, and should stop on the last 1.</li>
+</ul>
+
+<p>An example of application is for auctions, where $s_k=1$ represents the 
+fact that the k-th bid is higher than all the bids that appeared before.</p>
+
+<p>Let’s start with some notations.
+Let the <em>odd of position $k$</em> be $r_k=\frac{p_k}{1-p_k}$. 
+For every $t\in [1,n]$, let $R_t=r_n + r_{n-1}+…+r_{t}$.
+Consider the first $t$ such that $ R_t &gt; 1$, and call it $t^{\ast}$. 
+(If the sum does not reach $1$, set $t^\ast=1$.)</p>
+
+<p>The odds algorithm is: stop as soon as you see a 1 at a position of 
+index $t^\ast$ or larger.</p>
+
+<p>This algorithm happens to be optimal!</p>
+
+<h2 id="order-of-the-authors-names">Order of the authors’ names</h2>
+
+<p>Recently, there has been efforts in the TCS community to reduce the bias 
+originating from the way we cite the authors of papers. Basically, the 
+current system has a positive bias towards people whose names appear early in 
+the alphabet. Q&amp;A:</p>
+
+<p><strong>Is it really a thing?</strong>
+I haven’t seen any statistics about TCS or even maths, but I have seen some 
+stats in economics (where they also use alphabetical order), and it is 
+clear that there is a non-negligible bias (check <a href="https://researchonresearch.blog/2018/11/28/theres-lots-in-a-name/">this blog post</a> 
+for more about this). The studies look serious, in particular controlling 
+the other possible factors (e.g. discrimination based on ethnicity, etc.).</p>
+
+<p><strong>Where does it come from?</strong>
+The most plausible explanation is that the bias comes from the habit of citing 
+papers by the name of the first author (either informally in discussions, 
+or formally with “et al.”). Knowing a name better than another introduces 
+a bias (e.g. when thinking about speakers for invited talks, or just 
+reviewing papers). At first, it seems like a weak effect, but given the 
+amount of money spent by companies on advertising, for exactly this purpose, 
+we probably underestimate it.</p>
+
+<p><strong>What are possible fixes?</strong> 
+Recent call for papers of TCS conferences 
+(e.g. <a href="http://acm-stoc.org/stoc2022/cfp.html">STOC 2022</a>) have taken into 
+account this phenomenon in several ways. One way is to ask authors to avoid 
+the “et al.” formulation. Another is to allow for randomized name ordering. 
+In order to avoid confusion between randomized and ranked orderings, the 
+notation ⓡ has been allowed (Author-random1 ⓡ Author-random2 ⓡ etc.). 
+This should appear in both the paper and the future citations of the paper. 
+It is arguably uglier than commas, but it seems worth it.</p>
+
+<h2 id="links">Links</h2>
 
 <ul>
   <li>
-    <p>First rule: place it in the least loaded bin of all. At the end you get 
-one ball per bin, but you have to check the load of the bins at every step.</p>
+    <p>David Eppstein has a list of 
+<a href="https://www.ics.uci.edu/~eppstein/junkyard/euler/">21 proofs of Euler formula</a>.
+Hopefully, I’ll find some time to write about my favorite proofs on this blog.</p>
   </li>
   <li>
-    <p>Second rule: do it at random. There is no checking involved, but the 
-maximum load at the end is around $\log n$, with high probability.</p>
+    <p>An <a href="https://www.youtube.com/watch?v=ahW96yYmWx0">excellent video</a> by Ryan 
+O’Donnell about the <a href="https://en.wikipedia.org/wiki/Switching_lemma">switching lemma</a>
+(both fun and very enlightening).</p>
+  </li>
+  <li>
+    <p>The <a href="http://bulletin.eatcs.org/index.php/beatcs">bulletin of EATCS</a> has 
+some new columns: “Know the people behind the papers”, that consists in 
+an interview of a well-known researcher (Keren Censor-Hillel in the current 
+issue, and Kurt Melhorn for the previous one), and “The Theory Blogs Column”
+(managed by Luca Trevisan) about TCS blogs (the first one is <em>Computational 
+complexity</em> by Lance Fortnow).</p>
+  </li>
+  <li>
+    <p>If you work with graphs in <a href="https://www.sagemath.org/">SageMath</a>, then 
+you should take a look at 
+<a href="https://github.com/jfraymond/phitigra/blob/master/README.md">Phitigra</a>, a 
+graph editor created by <a href="https://perso.limos.fr/~jfraymon/">Jean-Florent Raymond</a>.</p>
+  </li>
+  <li>
+    <p>At some point, I have been looking for a linux-compatible presentation viewer 
+that would show some additional information on the presenter laptop (next 
+slide, remaining time, etc.). It seems that <a href="https://pdfpc.github.io/">pdfpc</a> 
+is an option, but I haven’t tried it yet.</p>
   </li>
 </ul>
-
-<p>How to interpolate between these two, to have little load checking and 
-sublogarithmic maximum load? 
-The good idea for a third rule is: take two bins at random, and place the 
-ball in the least loaded bin.</p>
-
-<p><img src="../assets/balls-bins.png" alt="" class="center-image" width="80%" /></p>
-
-<p>The checking is limited: there are only two bin to check. 
-What about the maximum load at the end? One can prove that it is 
-$O(\log \log n)$ with high probability, which is small for every (?) 
-practical context.</p>
-
-<p>The work around this idea has been awarded the 
-<a href="https://en.wikipedia.org/wiki/Paris_Kanellakis_Award">Paris Kanellakis Award</a>, 
-that honors theoretical works having significant impact in practice. 
-(The authors are Yossi Azar, Andrei Broder, Anna Karlin, Michael Mitzenmacher, 
-and Eli Upfal). The laudatio for the award cites hashing 
-and load balancing as applications, and more specifically “i-Google’s web 
-index, Akamai’s overlay routing network, and highly reliable distributed 
-data storage systems used by Microsoft and Dropbox”.</p>
-
-<p>As for the proofs, they are quite non-trivial because of the conditioning 
-between the different random events. The survey mentioned above explains the 
-different techniques and ideas.</p>
-
-<h2 id="scaffolding">Scaffolding</h2>
-
-<p>Scaffolding is a graph problem (or set of problems) stemming from 
-bioinformatics. It has been in my things-to-blog-about list since it was 
-mentioned in the talk 
-<a href="https://www-sop.inria.fr/coati/events/JGA2020/presentation/mardi-aprem/44-Scornavacca.Celine.pdf">Graphs in phylogenomics, a few applications</a> by 
-<a href="https://sites.google.com/view/celinescornavacca">Celine Scornavacca</a></p>
-
-<p>The context of the problem is the reconstruction of a biology sequence, such 
-as DNA. In the first stage of DNA reconstruction, we might be given some 
-very small pieces of DNA, and it might might not be too hard to assemble them 
-into larger chunks. But then we have to do scaffolding: given a large set of 
-medium-length strings, we have to put them together, and it is not clear
-from the strings themselves how to do that.</p>
-
-<p>We have to use external knowledge. For example, for two strings $A$ and $B$
-of our input, we know that $A$ contains a substring $A’$, that is 
-often found not too far from substring $B’$ of string $B$, with some padding 
-$C$ in between. We want to get the most plausible combination of strings 
-with respect to this knowledge.</p>
-
-<p>In the talk mentioned above, the algorithmic problem was to build
-the longest (or heaviest) path alternating between strings of our input, 
-and weighted strings of padding.</p>
-
-<p>In 
-<a href="https://publications.mpi-cbg.de/Huson_2002_6349.pdf">this paper</a>, 
-the knowledge is of the form: the distance between this string and that 
-string should be in some interval [min, max]. One can then ask whether it 
-is possible to find a single string, that joins together all the strings of 
-the input, and satisfies all the constraints. 
-It is proved in the paper 
-that this second problem is NP-complete, by a pretty direct reduction to 
-the bandwidth problem.</p>
-
-<p>The bandwidth problem consists, given a graph and an integer $K$, to find a
-vertex ordering $\sigma$ such that for every edge $(u,v)$, 
-$|\sigma(u)-\sigma(v)|\leq K$.</p>
-
-<p><img src="../assets/scaffolding.png" alt="" class="center-image" width="90%" /></p>
-
-<p>(Note that “bandwidth” is maybe not the best name, given that the important 
-parameter is more similar to a stretch of the edges than to the natural 
-notion of bandwidth that would be the number of edges stacked one on top of 
-another. But the two notions are intuitively related.)</p>
-
-<h2 id="independent-set-of-rectangles">Independent set of rectangles</h2>
-
-<p>The maximum independent set of rectangles problem is following: given a set of
-axis-aligned rectangles, find the largest set of rectangles that do not 
-intersect.</p>
-
-<p><img src="../assets/independent-rectangles.png" alt="" class="center-image" width="80%" /></p>
-
-<p>The key question on this problem is: Does there exist a polynomial-time
-constant-approximation algorithm?</p>
-
-<p>I’ve worked on this problem in 2013, and we gave a positive answer in a 
-special case. Last year, I was amazed to discover on the arxiv 
-<a href="https://arxiv.org/pdf/2101.00326.pdf">a paper</a> 
-by Joseph B. Mitchell solving the general problem (FOCS 2021). 
-The only sad thing was that the approximation constant was large. 
-But later the constant was brought down to 3 by Waldo Gálvez, Arindam Khan, 
-Mathieu Mari, Tobias Mömke, Madhusudhan Reddy Pittu, and Andreas Wiese 
-(SODA 2022). Great!</p>
-
-<h2 id="reviewsubmission-balance">Review/submission balance</h2>
-
-<p>At the end of 2021, I wanted to measure my balance between reviews and 
-submissions. There are several difficulties. First, one should count fractions 
-of submissions, since a paper submitted with eight authors should weight less
-than a solo paper. Also a journal paper takes more energy to review than 
-a conference paper, and there might be several revisions.</p>
-
-<p>At the end, I couldn’t find a precise and meaningful way to measure the 
-balance, but as my conference/journal ratio is similar for submissions and
-reviews, and as the number of authors of my paper is usually three, that 
-is, approximately the number of reviewers of a paper, it is relevant to just 
-count in the simplest way possible.</p>
-
-<p>In 2021, I both submitted and reviewed more than the previous years, and 
-both counts are around 12, so quite balanced.</p>
-
-<h2 id="iceberg-orientation">Iceberg orientation</h2>
-
-<p>Finishing with a bit of fun. One often pictures an iceberg as a kind of 
-tower of ice, with only the roof being above sea level, like on the picture 
-below.</p>
-
-<p><img src="../assets/iceberg-1.png" alt="" class="center-image" width="60%" /></p>
-
-<p>Actually, this type of orientation is unstable, and a stable orientation 
-would look more like this.</p>
-
-<p><img src="../assets/iceberg-2.png" alt="" class="center-image" width="60%" /></p>
-
-<p>This was reminded by Megan Thompson-Munson in
-<a href="https://twitter.com/GlacialMeg/status/1362557149147058178?ref_src=twsrc%5Etfw">this twitter thread</a>, 
-and then Joshua Tauberer made 
-<a href="https://joshdata.me/iceberger.html">this webpage</a>, where you can draw an 
-iceberg shape and see how it would stabilize.</p>
 
 
   </div>

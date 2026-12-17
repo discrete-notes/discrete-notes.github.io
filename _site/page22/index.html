@@ -87,44 +87,104 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/PC-members-submissions">
-        Submissions by PC members
+      <a href="/drawing-step-by-step">
+        A drawing step-by-step
       </a>
     </h1>
 
-    <span class="post-date">12 Mar 2024</span>
+    <span class="post-date">02 Apr 2024</span>
 
-    <p>Mohammad Hajiaghayi 
-<a href="https://blog.computationalcomplexity.org/2024/01/guest-post-by-mohammad-hajiaghayi-on.html">reports on the Computational Complexity blog</a> 
-discussions at SODA 2024’s business meeting about submissions by PC members. 
-There has been discussions in recent years at STOC/FOCS/SODA about whether
-PC submissions should be allowed at all, but here the issue was 
-the acceptance rate for PC member submissions. It ended up being much 
-higher than the global acceptance rate: 42% versus 29%. The steering 
-committee required the PC to lower the PC acceptance rate to 35%.</p>
+    <p>I have been asked a few times how I make the drawings for my slides and 
+for this blog. I’ll write a couple of posts about this. The first one shows
+how I build a picture step-by-step.</p>
 
-<p>Of course it is not clear in which proportions does this discrepency stems 
-from unfair bias or from the possibility that individuals in the PC write 
-better papers (after all they are arguably more notable reasearchers than 
-the average).
-I would argue that there is something in between: a community creates 
-implicit standards of what a paper should look like, and people in the PC know 
-these secret codes very well, while people more on the periphery do not 
-know them. By the way, the SODA submissions are double-blind, but we know 
-that this is only partially good to avoid bias.</p>
+<p>Almost all drawing softwares allow to draw on several <em>layers</em>, and 
+show/hide them at will. I’ll illustrate how I use layers to get the 
+following pair of pictures I made for a post a few weeks ago.</p>
 
-<p>I’m curious about the situation of PODC and DISC with respect to 
-this topic. I don’t have access to PC submission acceptance rates, but I 
-quickly looked at the number of accepted papers co-authored by a PC member,
-and at the number of PC members co-authoring a paper, at PODC and DISC 2023.</p>
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/planar-matching-5.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/planar-matching-1.png" alt="" class="center-image" width="90%" /></td>
+    </tr>
+  </tbody>
+</table>
 
-<p><img src="../assets/PC-submissions.png" alt="" class="center-image" width="90%" /></p>
+<p>The first layers I create is a white background, that I won’t edit, all the 
+other layers are transparent. On the first (transparent) layer I very quickly 
+draw a draft of the (first) picture. On this draft layer, I draw without 
+erasing, in one color, just to place the elements.</p>
 
-<p>To be honest, I don’t know what to do with these numbers. But I have been 
-hesitant recentely to submit papers when I was a PC member, and at least 
-now I have some estimate of how standard this is. (I finally submitted the 
-paper because it was the good timing for my student, and it was rejected.)</p>
+<p><img src="../assets/drawing-tablet-1.png" alt="" class="center-image" width="70%" /></p>
 
+<p>Then I reduce the opacity of this first draft layer, and create a second draft, 
+where I better place the elements, and have colors. On that one, I roughly 
+erase the useless stuff.</p>
+
+<p><img src="../assets/drawing-tablet-2.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Then I hide the first draft completely, reduce the opacity of the second 
+draft, to create a draft for the second picture.</p>
+
+<p><img src="../assets/drawing-tablet-3.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Now, I draw the final version of the first picture. I do so on many layers 
+which are from top to bottom: 
+(1) vertices contours, (2) edges of the matching in grey, (3) the other edges of the graph, and 
+(4) vertices colors, (5) edges of the matching in bold blue. 
+Below are these five layers, along with the picture with all layers but (5).</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/drawing-tablet-5.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/drawing-tablet-6.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/drawing-tablet-7.png" alt="" class="center-image" width="90%" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/drawing-tablet-9.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/drawing-tablet-8.png" alt="" class="center-image" width="90%" /></td>
+      <td><img src="../assets/planar-matching-5.png" alt="" class="center-image" width="90%" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A few remarks:</p>
+
+<ul>
+  <li>
+    <p>The layers (2) and (5) are not used together: when I want to highlight 
+the edges of the matching I use (5), otherwise I use (2). 
+In general, to have an animation in a talk, I show/hide layers.</p>
+  </li>
+  <li>
+    <p>I’m not always sure which objects are going to be appear together or not. 
+I often have more layers than necessary. For example here, layer (1) and 
+(4) could have been merged. This is also useful when I want to modify a 
+picture for a later presentation, since it gives more flexibility.</p>
+  </li>
+  <li>
+    <p>The order of the layers is important. For example, I can fill the vertices 
+with colors harshly, because anyway layer (1) will be on top of 
+layer (4).</p>
+  </li>
+</ul>
+
+<p>I follow a similar process for the second picture. One handy thing in the software 
+I use (which is gimp) is that you can have folders of layers, hence I can hide in 
+one click the folder of layers for picture 1, while working on picture 2.</p>
+
+<p>Finally, I display both pictures together for cropping. This allows to have 
+the exact same frame, for animations in slides, and for allignment in blog 
+posts.</p>
+
+<p><img src="../assets/drawing-tablet-10.png" alt="" class="center-image" width="70%" /></p>
 
   </div>
   

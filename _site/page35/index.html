@@ -87,207 +87,81 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/crossing-number">
-        Quick read&#58; Low crossing numbers
+      <a href="/perfect-matchings-optional-vertices">
+        Perfect matchings with optional vertices
       </a>
     </h1>
 
-    <span class="post-date">20 Jan 2023</span>
+    <span class="post-date">02 Mar 2023</span>
 
-    <p>In December, I participated in an algorithms/OR 
-<a href="http://gdrro.lip6.fr/?q=node/294">mini-workshop</a>, where I attended the talk 
-of <a href="https://csikosm.github.io/">Mónika Csikós</a> about her work on structures 
-with low 
-crossing number 
-(more precisely: <a href="https://drops.dagstuhl.de/opus/volltexte/2021/13827/pdf/LIPIcs-SoCG-2021-28.pdf">this paper</a>
-and <a href="https://arxiv.org/pdf/2209.01147.pdf">that paper</a> 
-with <a href="https://lipn.univ-paris13.fr/~mustafa/index.html">Nabil Mustafa</a>). 
-Here is a glimpse of it.</p>
+    <p>This post is about a simple problem related to matchings.</p>
 
-<h2 id="set-systems-and-crossing-number">Set systems and crossing number</h2>
+<h2 id="the-problem">The problem</h2>
 
-<p>A <em>set system</em> $(X,S)$ is just a ground set $X$ with a family of subsets $S$. 
-Alternatively, you can think of an hypergraph: a set of vertices 
-with a set of hyperedges. 
-I will use both points of view.</p>
+<p>Consider the following problem, that I will call <em>perfect matching with 
+optional vertices</em>.</p>
 
-<p>The picture below illustrates a set system with $S=${$S_1, S_2, S_3, S_4$}.</p>
+<p><strong>Input:</strong> A graph $G=(V,E)$, and a subset of vertices $S\subset V$.</p>
 
-<p><img src="../assets/set-system.png" alt="" class="center-image" width="70%" /></p>
+<p><strong>Question:</strong> Does there exist a matching of $G$ such that all the vertices 
+in $V\setminus S$ are matched?</p>
 
-<p>Now, consider a pair of vertices $x,y \in X$. Such a pair <em>crosses an hyperedge</em> 
-if it has one endpoint in the hyperedge, and one endpoint out of it. 
-For example in the picture above $(x_1,x_2)$ crosses $S_4$ (but no other 
-hyperedge).</p>
+<p>In other words, you look for a relaxed 
+<a href="https://en.wikipedia.org/wiki/Perfect_matching">perfect matching</a>, where 
+it is ok that some vertices are unmatched if they belong to $S$. 
+I call $S$ the <em>set of optional vertices</em>.</p>
 
-<p>We are interested in computing a graph $G$ on top of the hypergraph, whose 
-vertex set is equal to
-the vertex set $X$ of the hypergraph, and whose edge set $E\subseteq X^2$ is 
-such that:</p>
+<p>For example, here is a graph with optional vertices in yellow, and a solution
+in orange.</p>
 
-<ul>
-  <li>it satisfies some structural constraints, for example being a spanning 
-path or a spanning tree or a perfect matching ;</li>
-  <li>it has <em>low crossing number</em> which means that for every hyperedge $S_i$, the 
-number of edges of $G$ crossing $S_i$ is small.</li>
-</ul>
+<p><img src="../assets/matching-option-A3.png" alt="" class="center-image" width="80%" /></p>
 
-<p>For example, below are two spanning paths for the same set system. The first 
-one has crossing number 2 (every hyperedge is crossed at most twice), while 
-the second has crossing number 6, because the hyperedge in the middle is 
-crossed six times.</p>
+<p>And here is an instance that has no solution (because both vertices on the 
+right have to be matched, and this is impossible).</p>
 
-<p><img src="../assets/crossing-nb-1.png" alt="" class="center-image" width="65%" />
-<img src="../assets/crossing-nb-2.png" alt="" class="center-image" width="65%" /></p>
+<p><img src="../assets/matching-option-B1.png" alt="" class="center-image" width="70%" /></p>
 
-<h2 id="an-application">An application</h2>
+<p>What is the complexity of this problem? Is it polynomial because it 
+ressembles perfect matching, or is it NP-hard because you somehow have to 
+enumerate all the possible subsets of $S$? 
+If you like algorithms, maybe 
+you want to take a few minutes to think about it.</p>
 
-<p>Such structures with low crossing number have a lot of applications in 
-geometry, theory of ML, and discrepancy theory. 
-Here is a simple example.</p>
+<h2 id="a-solution">A solution</h2>
 
-<p>Suppose you have a huge set system, and you want a very compact data structure 
-to answer queries of the form 
-“list the points in hyperedge X”. If you have a spanning path with 
-low crossing number, this is easy. 
-Indeed, you just have to store the points in the order of the path, and then
-for every hyperedge store a few intervals.
-This is because for any hyperedge the path crosses the border only a 
-small number of times, and it is enough to remember what are the points of 
-entry and exit. See the picture below.</p>
+<p>I came up with this problem while studying some notion of robustness, in 
+the spirit of <a href="https://arxiv.org/abs/1905.04106">this paper</a>. 
+And I immediately thought about asking <a href="https://inf.ethz.ch/people/person-detail.Mjc0MDE3.TGlzdC8zMDQsLTg3NDc3NjI0MQ==.html">Nicolas El Maalouly</a> a PhD student at ETH Zurich
+I had met a few months before, who is a specialist of matchings. 
+And he very quickly answered with the following neat algorithm. 
+Thanks again Nicolas for this!</p>
 
-<p><img src="../assets/crossing-nb-3.png" alt="" class="center-image" width="90%" /></p>
+<p>The answer to the complexity question is that it is not harder than perfect 
+matching. Actually, there is a very efficient reduction to perfect matching.</p>
 
-<h2 id="a-condition-for-existence">A condition for existence</h2>
+<p>Assume first that the graph has an even number of vertices. 
+We create a new graph $G’$ by adding all the missing edges between the 
+optional vertices, like on the drawing below.</p>
 
-<p>To get some intuition about the crossing number, consider a
-hypergraph that contains all the possible hyperedges on a set of $n$ vertices. 
-This hypergraph does not have a spanning path of crossing number lower than 
-$n-1$. 
-Indeed, for any path, the hyperedge that takes every 
-other vertex of the path is crossed $n-1$ times. See the picture below.</p>
+<p><img src="../assets/matching-option-A4.png" alt="" class="center-image" width="80%" /></p>
 
-<p><img src="../assets/crossing-sans-VC.png" alt="" class="center-image" width="80%" /></p>
+<p>Then we run a perfect matching algorithm on $G’$. If a perfect matching 
+exists in $G’$, we can simply remove the edges we just added, and get a 
+perfect matching with optional vertices of the original graph $G$. 
+Now, for the reverse direction, if a perfect matching with optional vertices 
+exists in $G$, then there is a perfect matching in $G’$: just pair the 
+unmatched optional vertices two by two (which is possible since $G$ has an even number 
+of vertices), and add these edges in the matching.</p>
 
-<p>It is actually a challenge to get crossing number $o(n)$, and it is already 
-useful to have this, hence when we say “low crossing number”, we mean “crossing number 
-$o(n)$”. Note that the example above shows that we cannot always hope for a 
-spanning path with a low crossing number. 
-Nevertheless, by bounding some structural parameters of the hypergraph 
-one can ensure that a spanning path with low crossing number exists. 
-Specifically:</p>
+<p>Now if $G$ has an odd number of vertices, we first add a new optional
+vertex, and then we add the missing edges to have a clique of optional 
+vertices, like on the drawing below.</p>
 
-<p><strong>Theorem:</strong> If the dual VC dimension of $(X,S)$  is at most $d$, then there 
-exists a spanning path with crossing number $O(n^{1-1/d})$.</p>
+<p><img src="../assets/matching-option-B2.png" alt="" class="center-image" width="80%" /></p>
 
-<p>I don’t want to define the dual VC dimension here, since it is not needed 
-for the rest of the post, and it is a bit of a mouthful. But let’s just 
-say that bounding it rules out the behavior above, while many natural 
-hypergraphs do have a bounded dual VC dimension (including the ones arising 
-from geometry, which is one of the main applications of what we discuss here).</p>
+<p>Now the same kind of reasonning holds.</p>
 
-<h2 id="the-previous-algorithm">The previous algorithm</h2>
-
-<p>In 1989, Chazelle and Welzl gave a polynomial algorithm for computing a 
-spanning tree with low crossing number (see <a href="https://link.springer.com/content/pdf/10.1007/BF02187743.pdf">this paper</a>) under the assumption of the theorem above. 
-The main contribution of Csikós-Mustafa paper is to improve the complexity 
-by modifying the algorithm in several clever ways.
-For the explanation we will keep the example of a spanning paths, but again 
-it could be a spanning tree or a perfect matching.</p>
-
-<p>The original algorithm 
-follows the intuition of the 
-<a href="https://en.wikipedia.org/wiki/Multiplicative_weight_update_method">multiplicative weight update method</a>. 
-The algorithm defines and updates a <em>weight for every hyperedge</em> and a
-<em>cost for every edge</em> (here edge simply means an element of $X^2$, or in 
-other words, we have an underlying clique).
-The <em>cost of an edge</em> will simply be the sum of the weights of the hyperedges 
-it crosses. 
-Let’s see the pseudo-code and then comment on it.</p>
-
-<ol>
-  <li>Initially, every hyperedge has weight 1.</li>
-  <li>For $i=1$ to $n-1$:
-    <ul>
-      <li>Select an edge $e$ with minimum cost, and add it to the path.</li>
-      <li>Double the weight of any hyperedge that is crossed by $e$.</li>
-      <li>Remove all vertices that have two incident edges selected (i.e. those that 
-do not need more edges, since we look for a path).</li>
-    </ul>
-  </li>
-</ol>
-
-<p>Intuitively, here is what’s going on. Since, we want to minimize the 
-maximum crossing number of an hyperedge, one wants to keep an eye on the 
-hyperedges that are already crossed by a lot of selected edges, and try to 
-avoid adding even more edges crossing them. 
-In the algorithm, an hyperedge in this situation will have a high weight, 
-hence in general the algorithm will not 
-pick an edge that is crossing it. The magic of the 
-multiplicative weight update method (and of the dual VC dimension) is that 
-doubling the weights allows to get theoretical guarantees on the outcome.</p>
-
-<p>Now the complexity of this algorithm is basically the cost of 
-finding the edge of minimum cost for each iteration of the loop, which 
-leads to $O(mn^3)$ (where $n$ is the size of $X$ and $m$ is the size of $S$).</p>
-
-<h2 id="key-new-idea-sampling-edges">Key new idea: sampling edges</h2>
-
-<p>The new algorithm achieves complexity of $\tilde{O}(mn^{1/d}+n^{2+1/d})$. 
-The dependency in $d$ might seem counter-intuitive: the larger the parameter, 
-the fastest they solve the problem. But remember that the goal is to compute
-a spanning path with crossing number $O(n^{1-1/d})$, hence the target becomes 
-easier to reach when $d$ increases.</p>
-
-<p>For the new algorithm, the key idea is to avoid 
-the costly procedure of finding the edge with the smallest cost. 
-Instead, we will do some sampling. That is, we define <em>weights for edges</em>, 
-and sample according to these weights, which means that the probability 
-of picking an edge will be proportional to the weight.
-Just to clarify the vocabulary: now both edges and hyperedges have weights, 
-and there are no cost anymore.</p>
-
-<p>So how do we update the weights of the edges in order to give more weights 
-to the ones that do not cross already-heavy hyperedges? One way would be, 
-for every edge, to go over the hyperedges it crosses and infer some weight, 
-but we would revived the $O(mn^2)$ we want to avoid. 
-Instead the edge weight update will itself depend on a sampling.</p>
-
-<p>Here is the pseudo-code of the modified algorithm.</p>
-
-<ol>
-  <li>Initially, every hyperedge and every edge has weight 1.</li>
-  <li>For $i=1$ to $n-1$:
-    <ul>
-      <li>Sample an edge $e$ according to edge weights, and add it to the path.</li>
-      <li>Sample a hyperedge $h$ according to hyperedge weights.</li>
-      <li>Double the weight of any hyperedge that is crossed by $e$.</li>
-      <li>Halve the weights of any edge that is crossing $h$.</li>
-      <li>Remove all vertices that have two incident edges already in the path.</li>
-    </ul>
-  </li>
-</ol>
-
-<p>Thanks to sampling, the complexity of each loop is reduced. What is less
-clear is whether this is good enough to lead to a good path. And the answer
-is no a priori.</p>
-
-<h2 id="more-new-ideas">More new ideas</h2>
-
-<p>Something that makes the algorithm above deviate from the desired behavior 
-is the innocent-looking last step of every loop (that is, removing 
-the vertices that are useless) that messes up the structure of the weights. 
-And the error is amplified, iteration after iteration. What the authors do
-is to reinitialize the weights periodically (a logarithmic number of times), 
-to avoid too much deviation.</p>
-
-<p>Finally, to gain even more on the complexity, they also do not fully perform
-the weight doubling and weight halving, and again sample (uniformly this 
-time) for this step.</p>
-
-<p>A very nice algorithm! And also an implementable one: the authors have an 
-<a href="https://github.com/csikosm/LowCrossingMatchings">open-access code</a> that
-can handle large instances.</p>
+<p>(I guess this was known before, but I couldn’t find a reference.)</p>
 
 
   </div>

@@ -87,124 +87,147 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/teaser-planarity">
-        Teaser for distributed certification of planarity
+      <a href="/patterns-story-1">
+        A research story about patterns in graphs (1)
       </a>
     </h1>
 
-    <span class="post-date">27 Aug 2020</span>
+    <span class="post-date">09 Sep 2020</span>
 
-    <p>A recent paper of mine, 
-<em>Compact Distributed Certification of Planar Graphs</em> 
-(<a href="https://arxiv.org/abs/2005.05863">here on arxiv</a>) was presented at 
-PODC 2020 (joint work with Pierre Fraigniaud, Ivan Rapaport, 
-Éric Rémila, Pedro Montealegre and Ioan Todinca). 
-<a href="https://www.youtube.com/watch?v=J428OKdCYDE">Here</a> is the link to 
-the video by Pedro.</p>
+    <p>Almost one year ago, I wrote 
+<a href="https://discrete-notes.github.io/patterns-1">a blog post</a> about graph 
+classes and patterns, and said that some other posts 
+would follow. Well, there has not been no other posts, but now the 
+paper has been definitely accepted in a journal so it’s a good moment
+to write about this again. Actually, I won’t continue on the purely 
+scientific perspective of the first post, instead I’ll tell the story of
+the paper. I really enjoy such “research stories”, and unfortunately 
+they are not often told.</p>
 
-<p>I was to give a teaser of it at HALG in a few days, but as I 
-cannot be (virtually) present, here is a blog version (and Ioan 
-kindly agreed to give the real talk).</p>
+<hr />
 
-<h2 id="the-problem">The problem</h2>
+<h2 id="starting-point">Starting point</h2>
 
-<p>Consider the following problem.
-The nodes of a graph want to know whether the graph they live in is 
-planar. But every node has a very limited knowledge of the graph.
-Basically, every node can only see its neighborhood.</p>
+<p>The story begins in Chile where I did an internship in 2013 with 
+<a href="https://www.dii.uchile.cl/~jcorrea/">José Correa</a>. When I arrived, 
+José had just attended IPCO (which had been organized in Valparaiso), 
+and came back with a problem we could study. The problem is following.</p>
 
-<p><img src="../assets/planar-teaser-local.png" alt="" class="center-image" width="70%" /></p>
-<p align="center"><small><i>
-The node towards which the arrow is pointing can see only the yellow 
-part of the graph.
-</i></small></p>
+<p>Input: A set of axis-aligned rectangles touching some curve.</p>
 
-<p>More precisely, every node is equipped with a unique identifier, and 
-knows its identifier, its degree, and the identifiers of its neighbors.</p>
+<p><img src="../assets/rectangles-1.png" alt="" class="center-image" width="80%" /></p>
 
-<p>The mechanism to decide if the graph is planar or not is the following:</p>
+<p>Task: Find the maximum independent set of rectangles.</p>
+
+<p><img src="../assets/rectangles-2.png" alt="" class="center-image" width="80%" /></p>
+
+<p>I think I remember the paper was presenting an approximation algorithm 
+with a large approximation ratio, and anyway it was not the main focus 
+of the authors (but to be honest I don’t remember).</p>
+
+<p>After some quick research, it appeared that the general problem of maximum
+independent set of rectangles (without the curve) was a popular one, 
+thus worth studying even in special cases.
+The idea was to simplify it even more than in the IPCO paper and to try 
+to have a clean 
+approximation algorithm with a small approximation ratio. We ended up 
+studying configurations where the curve is a decreasing straight line.</p>
+
+<p><img src="../assets/rectangles-3.png" alt="" class="center-image" width="60%" /></p>
+
+<h2 id="some-results">Some results</h2>
+
+<p>After some time, we basically had two results: a polynomial-time exact 
+algorithm for this case, and a characterization of the 
+<a href="https://en.wikipedia.org/wiki/Intersection_graph">intersection graph</a>. 
+Here the intersection graph is defined by creating a node for each 
+rectangle and having an edge when the two corresponding rectangles 
+intersect</p>
+
+<p><img src="../assets/diagonal-graph.png" alt="" class="center-image" width="70%" /></p>
+
+<p>The characterization is the following: a graph is the intersection graph
+of rectangles intersecting a diagonal line (that we called <em>diagonal 
+rectangle graphs</em>) if and only if there exists an ordering of the nodes 
+such that the following pattern does <em>not</em> appear: four nodes $a&lt; b &lt; c &lt; d$, 
+such that $(a,c)$ and $(b,d)$ are edges and $(b,c)$ is not an edge.</p>
+
+<p>It is easy to see that, if you consider the ordering of the rectangles 
+along the diagonal, it is not possible to have some rectangles $A$, $B$, 
+$C$ and $D$ in this order, such that $A$ and $C$ intersect, and $B$ and 
+$D$ intersect, but $B$ and $C$ <em>do not</em> intersect.</p>
+
+<p><img src="../assets/rectangle-characterization.png" alt="" class="center-image" width="60%" /></p>
+
+<p>It is not much harder to prove the full characterization.</p>
+
+<h2 id="first-twist-and-sensors">First twist and sensors</h2>
+
+<p>Then I gave a talk at the local seminar about these results, and someone
+in the audience asked “How long have you been working on that? Because 
+we have been working on the exact same graphs.” It was 
+<a href="http://www.dim.uchile.cl/~mausoto/">Mauricio Soto</a> who was working 200 
+meters away from my office. 
+He and <a href="https://www.ing-mat.udec.cl/~cthraves/">Christopher Thraves</a> 
+had been working on the graph class (and not the optimization 
+problem) for some time, and ended up with the same characterization. 
+What is funny is that they came from a completely different path.</p>
+
+<p>Mauricio and Chirstopher were interested in sensor networks. A classic 
+model for those, is to consider that you have some sensors in the plane, 
+and that every sensor can communicate with the other sensors that are 
+at distance at most $d$ (where $d$ is some parameter).</p>
+
+<p><img src="../assets/sensors-1.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Now you can 
+associate a graph with this model: a node for each sensor, and an edge 
+every time two sensors can communicate.</p>
+
+<p><img src="../assets/sensors-2.png" alt="" class="center-image" width="70%" /></p>
+
+<p>This is equivalent to consider 
+the intersection graph where you have a disks of radius $d/2$ 
+around each sensor, and put an edge if the disks intersect.</p>
+
+<p><img src="../assets/unit-disk.png" alt="" class="center-image" width="70%" /></p>
+
+<p>And as we can re-scale everything, we can say that $d/2=1$ and the class
+ of graphs is called 
+<a href="https://en.wikipedia.org/wiki/Unit_disk_graph">unit disk graphs</a>.</p>
+
+<p>Now what Mauriocio and Christopher were after was a class of graphs 
+that could handle the cases where the sensors do not have the same range
+ in every direction (because of technology issues or obstacles) and are 
+ not identical. As this is a pretty wild scenario, they decided to start 
+ with the case where the sensors are aligned. Now every sensor has a 
+ position on the line and an interval that represent the zone it can 
+ “see”. The graph that they associate with this case is the intersection 
+ graph where two sensors “intersect” if they can see each other, that 
+ is if each sensor is in the interval of the other.</p>
+
+<p><img src="../assets/p-box.png" alt="" class="center-image" width="70%" /></p>
+
+<p>And now this class of graphs they call <em>p-box graphs</em>, ends up being 
+the exact same class as our diagonal rectangle graphs!
+Basically if you take the branch of the interval that is on the right to
+ the sensor point and make it vertical, you can create a rectangle.</p>
+
+<p><img src="../assets/p-box-rectangles.png" alt="" class="center-image" width="70%" /></p>
+
+<p>In the end, their work was more on the graph theory aspects and ours 
+more on the optimization side, so we decide not to merge the results, 
+and to continue on our respective paths (acknowledging the other group 
+in the future papers).</p>
+
+<p><a href="https://discrete-notes.github.io/patterns-story-2">Next post of the series.</a></p>
+
+<h3 id="notes">Notes</h3>
 
 <ul>
-  <li>if the network is not planar, at least one node should raise an alarm</li>
-  <li>if the network is planar, no node should raise an alarm.</li>
+  <li><a href="https://www.dmtcs.org/dmtcs-ojs/index.php/dmtcs/article/viewFile/2508/4670.pdf">The paper by Mauricio and Christopher</a>.</li>
+  <li>Thanks to <a href="https://sites.google.com/view/dufoulon/accueil">Fabien Dufoulon</a> for spotting some typos.</li>
 </ul>
-
-<h2 id="with-a-little-help-from-a-friend">With a little help from a “friend”</h2>
-
-<p>The problem cannot be solved without help. Indeed, it could be that 
-locally everything seems fine, for every node, but that there are “long 
-paths” forming a $K_{5}$ for example.</p>
-
-<p>The help comes as a labeling: every node is assigned a label. 
-Theses labels can be seen by the nodes: a node can see its own label 
-and the labels of its neighbors.</p>
-
-<p><img src="../assets/planar-teaser-labels.png" alt="" class="center-image" width="70%" /></p>
-
-<p>Now we want the nodes to have procedure such that the following 
-condition is verified:</p>
-
-<ul>
-  <li>if the network is not planar, then for all possible labeling, 
-at least one node should raise an alarm,</li>
-  <li>if the network is planar, then there exists a labeling such that 
-no node raises an alarm.</li>
-</ul>
-
-<p>Note that this condition is similar to the one of the complexity class 
-NP.</p>
-
-<h2 id="question-and-answer">Question and answer</h2>
-
-<p>It is known that for any property (not just planarity) such a procedure 
-(labeling + rule to raise an alarm or not) exists, but the labels are 
-large. Now the question is:</p>
-
-<p><strong>Question:</strong> What is the optimal label size?</p>
-
-<p>And our answer is:</p>
-
-<p><strong>Theorem:</strong> The optimal label size is $\Theta(\log n)$.</p>
-
-<h2 id="technique">Technique</h2>
-
-<p>Two words on the technique.</p>
-
-<p>Things that do not work:</p>
-
-<ul>
-  <li>Kuratowski theorem: it is not easy to certify locally that something 
-(a minor) does not exist.</li>
-  <li>Coordinates: if the endpoints of two edges are far away in the graph, 
-they cannot check whether the two edges intersect or not.</li>
-  <li>face numbering: this is more tricky, but there are examples where any 
-local verification could be fooled if given only face and edge numbers.</li>
-</ul>
-
-<p>What we do (in a nutshell):</p>
-
-<ul>
-  <li>We first locally encode a transformation of the graph, where we 
-basically blow up a spanning tree, to have an hamiltonian cycle.</li>
-</ul>
-
-<table>
-  <tbody>
-    <tr>
-      <td><img src="../assets/planar-teaser-tree-1.png" alt="" class="center-image" width="70%" /></td>
-      <td><img src="assets/planar-teaser-tree-2.png" alt="" class="center-image" width="70%" /></td>
-    </tr>
-  </tbody>
-</table>
-
-<ul>
-  <li>Then we use this Hamiltonian cycle to order the nodes along a line 
-(similarly to outerplanar graphs), and then giving to every node its 
-rank on the line is basically enough for the node to check the planarity
-of this transformed graph.</li>
-</ul>
-
-<p><img src="../assets/planar-teaser-outerplanar.png" alt="" class="center-image" width="70%" /></p>
 
 
   </div>

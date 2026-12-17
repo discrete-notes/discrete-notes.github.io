@@ -87,175 +87,177 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/february-21-notes">
-        Notes for February 21
+      <a href="/distributed-plants">
+        A distributed computing view of plants
       </a>
     </h1>
 
-    <span class="post-date">25 Feb 2021</span>
+    <span class="post-date">26 Mar 2021</span>
 
-    <p>Some February notes.
-As usual I have a growing backlog of topics I want to write about, so this is 
-not very new stuff.</p>
+    <p>I’ve recently been interested in understanding the structure of living beings 
+using the algorithmic lens, and in particular the structure of plants. 
+A classic model in this domain is the notion of
+<a href="https://en.wikipedia.org/wiki/L-system">L-system</a>, a form of grammar. 
+I’ll describe the L-systems in a later post, 
+but today I’d like to just write the thoughts that come to mind when thinking 
+about this topic with distributed computing tools in mind.</p>
 
-<p><img src="../assets/chambran.jpg" alt="" class="center-image" width="70%" /></p>
-<p align="center"><small><i>
-A picture from February 2021.
-</i></small></p>
+<h2 id="from-trees-to-trees">From trees to trees</h2>
 
-<h2 id="karp-sipser-algorithm-and-simple-algorithms">Karp-Sipser algorithm and simple algorithms</h2>
-
-<p>Simple algorithms, even when they do not achieve state-of-the-art performance
-or precision, are precious. As the call for paper of 
-<a href="https://www.siam.org/conferences/cm/conference/sosa21">SOSA</a> states:
-“The benefits of simplicity are manifold: simpler algorithms manifest a better 
-understanding of the problem at hand; they are more likely to be implemented and 
-trusted by practitioners; they can serve as benchmarks, as an initialization 
-step, or as the basis for a “state of the art’’ algorithm; they are more easily 
-taught and are more likely to be included in algorithms textbooks; and they 
-attract a broader set of researchers to difficult algorithmic problems.”</p>
-
-<p>I came across Karp-Sipser algorithm while working on kidney exchange with 
-<a href="https://www.dii.uchile.cl/~jcorrea/">José Correa</a> and his master student 
-Guillermo Dinamarca. It is a very simple matching algorithm with surprizingly 
-good performance. The basic version is the following:</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>	Iterate: 
-	1. If there are pendent edges, take one at random, 
-	add it to the matching, remove the nodes from the graph.
-	2. Otherwise take an edge at random, 
-	add it to the matching, remove the nodes from the graph.
-</code></pre></div></div>
+<p>Trees in the CS/maths sense are quite different from real trees.</p>
 
 <table>
   <tbody>
     <tr>
-      <td><img src="../assets/karp-sipser-1.png" alt="" class="center-image" width="80%" /></td>
-      <td><img src="../assets/karp-sipser-3.png" alt="" class="center-image" width="80%" /></td>
-      <td> <img src="../assets/karp-sipser-4.png" alt="" class="center-image" width="80%" /></td>
+      <td><img src="../assets/binary-tree.png" alt="" class="center-image" width="80%" /></td>
+      <td><img src="assets/arbre-1.png" alt="" class="center-image" width="70%" /></td>
     </tr>
   </tbody>
 </table>
 
-<table>
-  <tbody>
-    <tr>
-      <td><img src="../assets/karp-sipser-5.png" alt="" class="center-image" width="70%" /></td>
-      <td><img src="../assets/karp-sipser-6.png" alt="" class="center-image" width="70%" /></td>
-    </tr>
-  </tbody>
-</table>
+<p>Even if we root both trees on the bottom, there are several step to take 
+to transform a mathematical tree into some representation that looks like a real 
+tree.
+Two mandatory steps are to add thickness and length to the edges, and to embed 
+the graph in 3D. I guess the first step can be modeled
+by some system of weights on the edges, and the second would need 
+at least some local encoding of angles between the edges.</p>
 
-<p align="center"><small><i>
-A run of Karp-Sipser algorithm. The blue edges are taken using the first rule. 
-The red edge is taken using the second rule. The grey edges are the edges that 
-that removed.
-</i></small></p>
+<p>But for now, let’s just think about graphs, and see what we can say.</p>
 
-<p>There exists a slightly more complicated version (as detailed in 
-<a href="https://cscresearchblog.wordpress.com/2018/11/16/karp-sipser-heuristic-and-reductions/#arfp">this blog post</a>), 
-but let’s focus on this one.</p>
+<h2 id="a-first-model">A first model</h2>
 
-<p>Consider a (sparse) <a href="https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93R%C3%A9nyi_model">Erdos-Renyi random graph</a>, 
-with $cn/2$ edges. 
-It is proved in <a href="https://www.researchgate.net/profile/Alan-Frieze/publication/240470502_Maximum_matchings_in_sparse_random_graphs_Karp_-_Sipser_re_-_visited_Random_Structures_and_Algorithms/links/5785455308aec5c2e4e11c0b/Maximum-matchings-in-sparse-random-graphs-Karp-Sipser-re-visited-Random-Structures-and-Algorithms.pdf">this paper</a>, that refines the <a href="https://ieeexplore.ieee.org/abstract/document/4568355">original one</a> that:</p>
+<p>Let’s try to think about how one would “generate a tree”. 
+For someone with an algorithmic background the first idea is 
+probably to consider a rule such as:</p>
 
 <ul>
-  <li>If $c&lt; e $, then Karp-Sipser algorithm finds a maximum matching with high 
-probability (!).</li>
-  <li>If $c &gt; e$, then with high probability Karp-Sipser algorithm finds a 
-$O(n^{1/5+o(1)})$ approximation of the maximum matching.</li>
+  <li>start from a single node (the seed)</li>
+  <li>apply recursively a local rule of the form “a leaf can be transformed into an 
+internal node with two leafs”:</li>
 </ul>
 
-<p>The sharp threshold at $e$ is surprising at first, but actually such thresholds 
-often appear in topics related to random graphs.
-Note that the even simpler algorithm that just takes edges at random does not 
-achieve such a good result.</p>
+<p><img src="../assets/binary-plant.png" alt="" class="center-image" width="80%" /></p>
 
-<p>The algorithm also performs very well in practice, see the blog post mentioned 
-above.</p>
+<p>Apart from the topics of thickness and 3D, can we be satisfied with this
+model? 
+Not quite. Let’s look at a few problems.</p>
 
-<h2 id="making-surveys-more-accurate-via-mechanism-design">Making surveys more accurate via mechanism design</h2>
+<ul>
+  <li>
+    <p><strong>The models generates infinite trees</strong>.
+We have not mentioned any termination, so the result of our generative 
+process is an infinite tree, and (at least last time I checked) most real trees 
+were finite. 
+We can maybe say that we stop the process at some point and see what the object 
+looks like. This is not that bad, as anyway trees grow, so you can think that the
+process is infinite, but slower and slower, until the death of the tree.</p>
+  </li>
+  <li>
+    <p><strong>The process is synchronous</strong>. At least on the picture, I have assumed that
+at each step the local rule is applied on every leaf. This is probably too much 
+to ask, as there is no global clock in a tree. Therefore, from a distributed computing 
+point of view, the process is asynchronous. One can expect that the asymmetry 
+of real trees is partly due to this asynchrony. 
+Note that actually in Nature there are some kind of clocks: the cycle of days 
+and nights, the cycle of seasons etc.</p>
+  </li>
+  <li>
+    <p><strong>All nodes have 2 children</strong>. When looking at the pictures, this regularity 
+seems wrong. Pictures like this seem more natural:</p>
+  </li>
+</ul>
 
-<p>I am sometimes a bit suspicious about some results in say medecine or sociology, 
-that are based on surveys. There is an obvious bias: only people willing to 
-answer such surveys appear in the result.</p>
+<p><img src="../assets/arbre-degre-divers.png" alt="" class="center-image" width="60%" /></p>
 
-<p><img src="../assets/survey.png" alt="" class="center-image" width="60%" /></p>
+<p>But on the other hand we said that the focus was on the mere graph structure, 
+and then maybe a node with three leaves can be two binary nodes that would be 
+very close once we add thickness and length. This seems to also make some sense
+from a biology point of view.</p>
 
-<p>This is an issue only if there is a correlation between the willingness to 
-answer the survey and the topic of the survey. But such correlation can appear
-pretty easily. For example in a survey about the people weights, a person who is 
-happy with his/her weight might be more willing to answer. 
-This is the starting point of a 
-<a href="https://theorydish.blog/2020/05/19/incentive-compatible-sensitive-surveys/">not so recent post</a>
-on the blog <em>Theory Dish</em>.</p>
+<p><img src="../assets/arbre-degre-3.png" alt="" class="center-image" width="80%" /></p>
 
-<p>The blog details several approaches to design a mechanism that would allow to 
-get an unbiased sample. These mechanisms are based on paying the individuals for
-their data. Different people would give different prices to their data, and one 
-would like to pay the right price for each person. To do so the mechanisms 
-basically ask the price for each individual, and then use a probabilistic 
-process to decide whether to make an offer or not, and to decide the amount of 
-the offer.</p>
+<p>Anyway, let’s say that we do want to have a degree distribution that feels 
+natural. 
+(Note that we have not yet said how we want to evaluate the relevance of the 
+models, so for now let’s say that we look for this undefined notion of “natural”).</p>
 
-<p>Once the problem is defined in a mathematical way, one can try to optimize the 
-mechanism, minimizing the variance etc.</p>
+<h2 id="enriching-the-model">Enriching the model</h2>
 
-<h2 id="about-distinguishing-some-papers-in-a-conference">About distinguishing some papers in a conference</h2>
+<p>We do need to enrich the model with more than strictly local rules (except if we 
+are fine with $k$-regular trees, for some $k$, but we are not). 
+Then a natural idea is to think that all nodes hold some label (or letter if you 
+are into automata, or color if you are into graph colorings).
+In terms of distributed computing, we can think of these labels/colors as 
+constant size local memory. 
+With this we can have more refined rules, such as:</p>
 
-<p>There is a trend in conferences to distinguish some papers from the others. 
-In the conferences I go to, this takes of form of best papers awards and of 
-invitation to journals special issues. I saw in the 
-<a href="http://easyconferences.eu/lics2021/cfp/">call for paper of LICS 2021</a> that 
-another distinction was introduced:</p>
+<p><img src="../assets/regle-algue.png" alt="" class="center-image" width="60%" /></p>
 
-<p>“Starting in 2021, around 10% of accepted LICS papers will be selected as 
-distinguished papers. These are papers that, in the view of the LICS program 
-committee, make exceptionally strong contribution to the field and should be 
-read by a broad audience due their relevance, originality, significance and 
-clarity.”</p>
+<p>Such enhanced rules create more interesting structures.</p>
 
-<p>Also, I think that large machine learning conferences use various such “levels”
-for papers, like poster presentation, oral presentation, etc.</p>
+<p><img src="../assets/algue.png" alt="" class="center-image" width="60%" /></p>
 
-<p>I don’t know what to think about this. One the one hand one would like to have 
-all conference participants on the same level, to insure a friendly egalitarian 
-atmosphere, and avoid one more layer of competition in the publication process. 
-On the other hand, having more levels allows to give a finer note to a paper, 
-avoiding the pretty random threshold of “it is accepted thus a really good paper” 
-versus “it is not accepted, thus is not at the level of the conference”.</p>
+<p>These structures are nicer, but still very rigid, and quite unnatural.</p>
 
-<h2 id="feedback-about-teaching-online">Feedback about teaching online</h2>
+<p>To avoid this effect one can add some probability to the model. On the one hand, 
+it will add some variance to the shape, thus make it look more natural, and 
+on the other hand it seems reasonable from a biology point of view to assume that 
+not everything is deterministic.</p>
 
-<p>Jukka Suomela has a <a href="https://jukkasuomela.fi/online-teaching-2020/">very useful post</a> 
-about his experience in online teaching.</p>
+<h2 id="going-further-and-questions">Going further and questions</h2>
 
-<p>The course taught is in a format that is not very common in France: 6 weeks, 
-with an expected student workload of 20+ hours/week. 
-This allowed Jukka and his team to have a very active slack channel, which 
-probably made students feel more involved, and more connected to each other. 
-(The student feedback on the course was excellent.)</p>
+<p>Is this satisfying? The structures created would indeed look more like plants. One
+issue is that the result is somehow fractal, or at least everywhere the same in 
+the tree: a node with label $A$ will always generate the same probabilistic 
+distribution of branches. This is probably fine for some plants which have very 
+regular shapes. A well-known example of such a plant is the Romanesco broccoli.</p>
 
-<p>The students had access to brief recorded lectures of very high 
-quality (you can find them online). The text of these lectures was written in 
-advance, and the sound and image quality is well above the average. 
-The short format and the quality help to stay focused, which is usually hard in 
-remote teaching.</p>
+<p><img src="../assets/romanesco.png" alt="" class="center-image" width="60%" /></p>
 
-<p>Jukka also used a script for his SWAT 2020 keynote talk, you can find 
-the video of the talk 
-<a href="https://www.youtube.com/watch?v=Z3-GhX4a4cU&amp;feature=youtu.be">here</a>
-and the script <a href="https://jukkasuomela.fi/landscape-of-locality/">here</a>. 
-Without going all the way to exactly reading a script, I guess that writing
-a text that goes with a set of slides makes things clearer in the speaker’s mind.
-Actually for their first lectures, the lecturers at 
-<a href="https://en.wikipedia.org/wiki/Coll%C3%A8ge_de_France">Collège de France</a> 
-(a prestigious French research institution) are advised to do exactly that: write
-the text of the lecture in advance.</p>
+<p>But real trees are not so fractal-like.
+For example one can see that the lowest part is very different from the upper 
+part. This implies that the generation process is not purely local.</p>
 
-<p>[EDIT: there used to be a drawing here to finish the post. It has been 
-moved to a separate post.]</p>
+<p>There are two natural way to understand this. One way is to assume that these 
+differences between different part of the tree come from the environment, and 
+then the environment should somehow appear in the rules. Another way is to assume
+that there is some global process going on, for example some communication 
+between the different parts of the tree. From a distributed computing perspective
+this could be captured by considering a memory at each node, with some more
+complicated dynamics.
+In this perspective, a lot of questions come to mind:</p>
+
+<ul>
+  <li>
+    <p>What is the size of this memory? For example, if we capture some 
+plant structures by a class of (mathematical) trees, what is the minimum size 
+of the local memory to generate this class? (This would be close to the approach
+that people have been successfully developing for understanding ants, 
+see for example <a href="https://amoskorman.com/">Amos Korman’s research</a>.)</p>
+  </li>
+  <li>
+    <p>Is this memory mutable, that is can it change during the process, or is 
+it non-mutable, that is, it is fixed once the node is created? (If it is fixed, 
+then we basically have the same model as with the labels, but with non-constant 
+size which allows for a lot more flexibility.)</p>
+  </li>
+  <li>
+    <p>What can we say about robustness? What if we want some type of structure, or 
+some properties (eg many leaves) but there are faults, or some probabilistic
+behavior? Can we ensure some fault-tolerance?</p>
+  </li>
+</ul>
+
+<p>Clearly this set of questions come to my mind because of my distributed computing 
+background, and one would have to check what are the meaningful ones from 
+a biology perspectives.</p>
+
+<p>In a next post I will try to give an overview of the L-systems, and of their 
+extensions, which are quite close to what I’ve described intuitively above, but 
+with the vocabulary of formal grammars (which might not be the best angle to 
+answer the quantitative questions above).</p>
+
 
   </div>
   

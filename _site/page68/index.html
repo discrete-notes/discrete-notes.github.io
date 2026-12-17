@@ -87,173 +87,222 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/build-certify-2">
-        Can we always build and certify at the same time? (MST with fragments)
+      <a href="/build-certify-3">
+        Can we always build and certify at the same time? (Maybe not.)
       </a>
     </h1>
 
-    <span class="post-date">06 Oct 2020</span>
+    <span class="post-date">20 Oct 2020</span>
 
-    <p>This is the second post of a series about self-stabilization. 
-(The first post is <a href="https://discrete-notes.github.io/build-certify-1">here</a>). 
-Many 
-self-stabilizing algorithms build and certify a solution at the same 
-time, and the main question of this series is whether this is always 
-possible if one insists on space and time efficiency.</p>
+    <p>This is the third and last post about building and certifying solutions, 
+in particular for the minimum spanning tree problem. The first post is 
+<a href="./build-certify-1.html">here</a>.
+In the <a href="./build-certify-1.html">second post</a>, 
+we saw the classic way to build an MST in a distributed manner, using 
+fragments. And we saw that one can build a certification of this MST 
+during its computation. 
+Unfortunately, this certification is not optimal for all ranges of weights.
+There exists another certification, that is optimal for all weight range,
+but it is computed <em>after</em> the MST.</p>
 
-<p>We will discuss this question on a particular problem: minimum spanning
-tree. To do so we first need to describe the classic structure of MST 
-algorithms, and the certification that follows. That’s what this post 
-is about.</p>
+<p>In this post, we argue that this two-phase approach might be unavoidable.</p>
 
-<p><img src="../assets/arbre-fragments.png" alt="" class="center-image" width="60%" /></p>
+<p><img src="../assets/build-certify-3.png" alt="" class="center-image" width="80%" /></p>
 
-<h2 id="building-an-mst-with-fragments">Building an MST with fragments</h2>
+<h2 id="what-does-it-mean-to-build-and-certify-at-the-same-time">What does it mean to build and certify at the same time?</h2>
 
-<p>The classic way to build a minimum spanning tree (MST), is to use 
-so-called <em>fragments</em>. This technique originates from 
-<a href="https://en.wikipedia.org/wiki/Bor%C5%AFvka%27s_algorithm">Borůvka’s algorithm</a> 
-and is used in the celebrated 
-<a href="https://en.wikipedia.org/wiki/Distributed_minimum_spanning_tree#GHS_algorithm">GHS algorithm</a>.
-We will describe this approach on the following weighted graph.</p>
+<p>It is unclear at first what it means to build and certify “at the same 
+time”. Indeed, any algorithm can look like a black box, that outputs the
+MST and its certification at the same time. One can imagine for example, 
+an algorithm with a tentative MST, that would be certified, and only 
+then copied in some other variables that would be the “output variables”.</p>
 
-<p><img src="../assets/MST-1.png" alt="" class="center-image" width="90%" /></p>
+<p>As such, there might not be a good general definition for the intuitive 
+idea that the certification is a trace of the execution. But for MST, 
+all the classic efficient distributed algorithms that I know of build on
+the idea of merging fragments little by little. Then we will say that 
+a certification is “simultaneous” if it is incremental, in the sense that
+after each merge, one can append a sublabel to the current certificate. 
+At the end, the certificate should be the concatenation of the pieces 
+associated with the different merges.</p>
 
-<p>The general method is the following.
-We will select edges little by little.
-At any point of the algorithms, there are <em>fragments</em>, 
-which are sets of nodes, such that they are connected by a spanning 
-tree of selected edges. At the beginning, every node is its own fragment.
-When a new edge is selected, the two fragments of the two endpoints 
-merge, that is, the two sets of nodes merge into one set, and the two 
-spanning trees are connected into one spanning tree.
-It can be that more than two trees merge at the same time.
- At the end of the 
-computation there is only one fragment, with one spanning tree, and 
-this spanning tree has minimum weight.</p>
+<p>Actually, this idea can go a bit beyond MST. Basically, in the MST 
+algorithm based on fragments, the nodes discover more and more of the 
+graph and commit to the choice of some edges, little by little. 
+Simultaneous certification means that every time the algorithm looks 
+“further” it has to certify what has been done already, and this might 
+make sense for other tasks than MST.</p>
 
-<p>Now let’s get into the details with our example. (For simplicity, we do 
-not rewrite all the weights on all the pictures.)</p>
+<h2 id="about-fragments-names">About fragments names</h2>
 
-<p>First, every node 
-chooses the lightest among its adjacent edges. In the picture, a yellow
- arrow $u \rightarrow v$ means that $u$ chooses $(u,v)$.</p>
+<p>We want to show that simultaneous certification may not be possible for
+MST if we want the optimal certificate size. The optimal size is 
+$\Theta(\log n \log W)$ where $W$ is the maximum weight as proved by 
+Korman and Kutten. For small weights e.g. $W=\log n$ this is smaller 
+than the scheme 
+presented in the previous post, which uses $\Theta(\log^2 n)$ bits.</p>
 
-<p><img src="../assets/MST-2.png" alt="" class="center-image" width="90%" /></p>
+<p>The reason why the previous scheme uses $\Theta(\log^2 n)$ bits is 
+simple: a node can be in $\log n$ successive fragments, and for each of 
+them it stores an identifier on $O(\log n)$ bits.</p>
 
-<p>For now, we consider only the case where the edge weights are distinct, 
-like in our example.
-Then there is no choice for the nodes, and all 
-the edges that have been chosen by at least one node are selected.
-The set of selected edges forms a forest, and each tree of this forest 
-is a fragment.</p>
+<p>But why do we need these IDs? 
+We need to differentiate between fragments because
+when we 
+want to use an edge to perform a merge, it is important to be able to 
+tell whether the two endpoints of the edge are different fragments (and
+then the merge is legit) or whether they are in the same fragment (and 
+then the merge is forbidden). 
+Taking an ID from each fragment as its “name” is an easy way to do that, as IDs 
+are distinct by definition.</p>
 
-<p><img src="../assets/MST-3.png" alt="" class="center-image" width="90%" /></p>
+<p><img src="../assets/good-bad-merges.png" alt="" class="center-image" width="80%" /></p>
 
-<p>(In the picture above, the non-selected edges between nodes of a 
-fragments are more transparent, because they will not be useful anymore.)</p>
+<h2 id="node-names-in-the-optimal-scheme">Node names in the optimal scheme</h2>
 
-<p>So now for the second phase, every fragment chooses the <em>lightest 
-out-going edge</em> that is the lightest among all edges that have exactly 
-one extremity in the fragment.</p>
+<p>The optimal does not use exactly the same strategy of following the algorithl, 
+but on a high level the approach is similar, and in particular the core of the 
+scheme is a clever way to name nodes. Before we continue with our discussion, 
+it is interesting to give some insights about these node names.</p>
 
-<p><img src="../assets/MST-4.png" alt="" class="center-image" width="90%" /></p>
+<p>To make this more concrete, consider that the labels are built by a “prover”.
+The prover first looks at the tree, and chooses a node to be the center. 
+A center should be such that if 
+we root the tree at the center, then the subtrees have size at most half of the 
+full tree. Here is our example from the previous post.</p>
 
-<p>And again, we merge the corresponding fragments by selecting the chosen
-edges.</p>
+<p><img src="../assets/fragments-names-0.png" alt="" class="center-image" width="80%" /></p>
 
-<p><img src="../assets/MST-5.png" alt="" class="center-image" width="90%" /></p>
+<p>On this graph, the prover chooses D as a center. 
+Here the subtrees have sizes 3, 1, 1 and 4, and the full tree has size 10, thus
+the condition is satisfied.</p>
 
-<p>The last phase is the one where the last fragments get merged.</p>
+<p>Now the second step is that the prover labels the $k$ subtrees from 1 to $k$, in
+in decreasing order of size.</p>
 
-<p><img src="../assets/MST-6.png" alt="" class="center-image" width="90%" /></p>
+<p><img src="../assets/fragments-names-1.png" alt="" class="center-image" width="80%" /></p>
 
-<p>And we get the final tree, which is a minimum spanning tree.</p>
+<p>Then the same operation is repeated in the subtrees. For the subtrees of size 1, 
+the center is obviously the only node of the subtree. For the two other subtrees, 
+the prover chooses again a center, and labels the subtrees.</p>
 
-<p><img src="../assets/MST-7.png" alt="" class="center-image" width="90%" /></p>
+<p><img src="../assets/fragments-names-2.png" alt="" class="center-image" width="80%" /></p>
 
-<h2 id="properties">Properties</h2>
+<p>And then again for in the last non-trivial subtree.</p>
 
-<p>Here are a few comments about this process. We will reuse some of these
-properties in the next post.</p>
+<p><img src="../assets/fragments-names-3.png" alt="" class="center-image" width="80%" /></p>
+
+<p>At the end, the prover assigns to each node a name that is just the 
+concatenation of the successive subtree numbers it has received.</p>
+
+<p><img src="../assets/fragments-names-4.png" alt="" class="center-image" width="80%" /></p>
+
+<h2 id="why-are-these-node-names-useful-checkable-and-small">Why are these node names useful, checkable and small?</h2>
+
+<p>One can use the names to reconstruct the sequence of splits. In particular, two
+adjacent nodes can check at which point they were separated: it is the first 
+position in their names were the number differs. For example on the the picture 
+above two nodes on the right have names “111” and “12.” respectively, thus they 
+were in the same subtree after the first split, but they were in different 
+subtrees after the second split.</p>
+
+<p>Now, this is interesting: if we consider the sequence bottom-up instead of 
+top-down we have fragments merging instead of splitting, and the node names allow
+the nodes to know whether or not they are in the same fragment at that point. 
+This is what the IDs were useful for in the previous scheme.</p>
+
+<p>An important point here is that we need to check that these names are correct
+and that the prover does not fool the nodes. But this is easy: as in a split (or
+a merge when looking in the reverse direction) there is a special node, the 
+center, that can see the name of the subtrees and check that they are different. 
+(Given some small additional pieces of information it can also check that the 
+numbering is in the reverse order of sizes, but let’s not go into this.)</p>
+
+<p>Let’s take a look at the size of these names. First, we need to write the 
+subtree numbers in binary. Thus at first sight, we again get 
+some $\log^2n$ term, because each subtree number can be as large as $\log n$, 
+and there can be as many as $\log n$ successive splits. But actually, it is 
+known that numbering the subtrees in the reverse order of size allows to get 
+names in $O(\log n)$ bits.</p>
+
+<p>This is great: we have a technique to get compact fragment names by basically 
+having node names that encode all the fragment names. Of course now the problem 
+is that to choose this names we need to go top-down, with the computation of the
+ centers etc.</p>
+
+<h2 id="why-couldnt-we-get-small-names-during-computation">Why couldn’t we get small names during computation?</h2>
+
+<p>Suppose we want to avoid using IDs for naming the fragments, and we want to find
+a smart way to assign names to the fragments. The essential part is that these 
+names should be different.</p>
+
+<p>Let us recall the two properties that we noted about the classic MST algorithms:</p>
 
 <ul>
   <li>
-    <p>Here we have assumed that the weights are distinct, but in general 
-this is not the case. If not, then we need an extra step, where the 
-nodes decide which of the lightest outgoing edges will be selected. 
-Also an extra-step is needed in case two fragments choose ceach other to
- merge, but using different edges. Again the nodes can decide which 
- edge wil be kept.</p>
+    <p>It could be that a fragment merges with just one other fragments, but it can 
+also be two or actually $\Theta(n)$.</p>
   </li>
   <li>
-    <p>The process is incremental: the edges that have been added in an early 
-phase are kept during the whole computation and appear in the final
-MST.</p>
-  </li>
-  <li>
-    <p>There are at most $O(\log n)$ phases, because the number of fragments 
-is at least halved at each phase.</p>
-  </li>
-  <li>
-    <p>In the process, the merging is quite uncontrolled: it could be that a
-fragments merges with just one other fragment (like in the two last 
-phases in the example), but it can also be two (like in the first 
-phase, in the middle and on the left), or actually $\Theta(n)$.</p>
-  </li>
-  <li>
-    <p>Also the place where the fragments merge is uncontrolled: a large 
-fragment can be merging with one fragment in some places and with 
-another fragment very far away.</p>
+    <p>The place where the fragments merge is uncontrolled: a fragment 
+can be merging with one fragment in some places and with another 
+fragment very far away.</p>
   </li>
 </ul>
 
-<h2 id="mst-certification">MST certification</h2>
+<p>If we take the vanilla version of the algorithm, with these two properties, 
+it seems difficult to get small names that can be checked. Indeed, in this case,
+the following scenario can occur. There is central fragment that is a long path,
+and at each endpoint, $k$ fragments are merging. The prover provides some names 
+for these fragments, that are supposed to be different.</p>
 
-<p>It is possible to certify an MST by basically describing the key pieces 
-of the process above. This scheme uses certificates of $O(\log^2!n)$ bits
-which is very good, although not optimal for every weight range.</p>
+<p><img src="../assets/MST-communication.png" alt="" class="center-image" width="80%" /></p>
 
-<p>We will describe these labels quickly, using the same example as above. 
-In particular we will focus on the node named $I$ in the following 
-drawing.</p>
+<p>But now, how do the nodes check that these names are different? Maybe the same 
+name is used, once on the left and once on the right. If the prover can chose 
+arbitrary names in $[1,2k]$, then having a compact way to certify that the sets 
+of names are disjoint is impossible. Indeed it would contradict a classic 
+result for (non-deterministic) disjointness problem in communication complexity.</p>
 
-<p><img src="../assets/MST-certificates-1.png" alt="" class="center-image" width="80%" /></p>
+<p>How to avoid this? One way is to force that only two fragments can merge at a 
+time. But then the process can be slow. To see that consider a path in 
+which the weights are increasing. At the first phase the first and the second 
+nodes merge, but the third node cannot merge with the second and has to wait. 
+And actually all the nodes except the first two have to wait. At the second phase,
+only the third node can merge etc. At the end there can be as many as $n$ phases,
+and then it seems hard to get small labels.</p>
 
-<p>For this node, the important steps are: the merge with $J$, then the 
-merge of the fragment $[I,J]$ with the fragment $[F,H]$, and then 
-the merge of $[I,J,F,H]$ with $[A,B,C,D,E,G]$.</p>
+<p>A second way to avoid the communication problem is to control better the names 
+of the fragments. Indeed, for the communication complexity reduction to work, 
+the names on the two sides need to be arbitrary. If we make sure that the names 
+on the right begin with 0 and the names on the left begin with 1, then it does 
+not work. And indeed it is easy to check that one can certify the difference 
+between these names with a few bits. But now, remember that to get small names
+the optimal scheme had to use a naming related to the fragments sizes. And this 
+would not work with the 0/1 idea: there is no reason why all the large fragments
+should be on one side.</p>
 
-<p><img src="../assets/MST-certificates-2.png" alt="" class="center-image" width="80%" /></p>
-
-<p>This translate into the following certificate for $I$:</p>
-
-<p><img src="../assets/MST-certificates-3.png" alt="" class="center-image" width="80%" /></p>
-
-<p>In addition to the number of the phase, and the characteristics of the 
-merging edge, the node is given the name its “parent” in a spanning tree
- of the fragment pointing towards the merge edge and the distance to 
- the merge edge. These two last pieces of information are necessary to 
- certify the existence of a merge edge.</p>
-
-<p>These certificates are enough to check that the given tree is an MST. 
-Of course this needs a proof, but the basic idea is that the node can 
-check that the algorithm can be executed on the graph.</p>
-
-<p>This scheme uses certificates of size precisely $O(\log^2n + \log n \log W)$,
-where $W$ is the maximum weight.
-This corresponds to $O(\log n)$ phases, for which we store pieces of information 
-of size $O(\log n)$ (IDs of nodes and distance) and of size $O(\log W)$ 
-(edge weights).</p>
-
-<p><a href="https://discrete-notes.github.io/build-certify-3">Next post of the series</a>.</p>
+<p>So here are so elements that make me think that simultaneous certification is 
+not possible if we want optimal size. But maybe something smarter can be done!</p>
 
 <h3 id="notes">Notes</h3>
 
 <ul>
-  <li>The paper introducing this certification is: Amos Korman, Shay Kutten, David Peleg:
-Proof labeling schemes. Distributed Comput. 22(4): 215-233 (2010)</li>
+  <li>
+    <p>The paper defining the optimal scheme is: <em>Amos Korman, Shay Kutten:
+Distributed verification of minimum spanning trees. Distributed Comput. 20(4): 253-266 (2007)</em></p>
+  </li>
+  <li>
+    <p>I wrote a note to describe this scheme in a more pedagogical way. See 
+<a href="https://arxiv.org/abs/1909.07251">here</a>.</p>
+  </li>
+  <li>
+    <p>Reduction to communication complexity in similar contexts exists, the first 
+being: <em>Mika Göös, Jukka Suomela: Locally Checkable Proofs in Distributed 
+Computing. Theory Comput. 12(1): 1-33 (2016)</em></p>
+  </li>
 </ul>
+
 
   </div>
   

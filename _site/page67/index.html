@@ -87,222 +87,238 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/build-certify-3">
-        Can we always build and certify at the same time? (Maybe not.)
+      <a href="/pile-automn-notes-2020">
+        A pile of autumn notes
       </a>
     </h1>
 
-    <span class="post-date">20 Oct 2020</span>
+    <span class="post-date">02 Nov 2020</span>
 
-    <p>This is the third and last post about building and certifying solutions, 
-in particular for the minimum spanning tree problem. The first post is 
-<a href="./build-certify-1.html">here</a>.
-In the <a href="./build-certify-1.html">second post</a>, 
-we saw the classic way to build an MST in a distributed manner, using 
-fragments. And we saw that one can build a certification of this MST 
-during its computation. 
-Unfortunately, this certification is not optimal for all ranges of weights.
-There exists another certification, that is optimal for all weight range,
-but it is computed <em>after</em> the MST.</p>
+    <p>I have a growing pile of topics on which I’d like to write some notes. Here are 
+some of them.</p>
 
-<p>In this post, we argue that this two-phase approach might be unavoidable.</p>
+<p><img src="../assets/arbre-automne.png" alt="" class="center-image" width="70%" /></p>
 
-<p><img src="../assets/build-certify-3.png" alt="" class="center-image" width="80%" /></p>
+<h2 id="differential-privacy">Differential privacy</h2>
 
-<h2 id="what-does-it-mean-to-build-and-certify-at-the-same-time">What does it mean to build and certify at the same time?</h2>
+<p>Differential privacy keeps showing up in papers titles, keynotes, and in 
+laudatio of awards (recently, the Knuth award of 
+<a href="https://en.wikipedia.org/wiki/Cynthia_Dwork">Cynthia Dwork</a>), so I tried to
+understand a bit what it is.</p>
 
-<p>It is unclear at first what it means to build and certify “at the same 
-time”. Indeed, any algorithm can look like a black box, that outputs the
-MST and its certification at the same time. One can imagine for example, 
-an algorithm with a tentative MST, that would be certified, and only 
-then copied in some other variables that would be the “output variables”.</p>
+<p>A very good reference seems to be the book “The Algorithmic Foundations of 
+Differential Privacy” by Dwork and Roth
+(pdf version <a href="https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf">here</a>). 
+I just skimmed through the first 30 pages, but it already gives a lot 
+insights, in particular about why easy approaches fail. Here is a one paragraph 
+summary, if you have no idea what differential privacy is about.</p>
 
-<p>As such, there might not be a good general definition for the intuitive 
-idea that the certification is a trace of the execution. But for MST, 
-all the classic efficient distributed algorithms that I know of build on
-the idea of merging fragments little by little. Then we will say that 
-a certification is “simultaneous” if it is incremental, in the sense that
-after each merge, one can append a sublabel to the current certificate. 
-At the end, the certificate should be the concatenation of the pieces 
-associated with the different merges.</p>
+<p>Differential privacy is about the following type of question: given a database
+with information about individuals, how to allow queries about the population 
+(e.g. the average size of the individuals) without leaking information about a 
+particular person. There are tons of questions one can ask about what this 
+means, what is a good definition etc. and the book is very good to answer these. 
+The approach of differential privacy is to ask the following property: if one
+individual is replaced by another one in the database, then the result of the 
+queries should almost not change.</p>
 
-<p>Actually, this idea can go a bit beyond MST. Basically, in the MST 
-algorithm based on fragments, the nodes discover more and more of the 
-graph and commit to the choice of some edges, little by little. 
-Simultaneous certification means that every time the algorithm looks 
-“further” it has to certify what has been done already, and this might 
-make sense for other tasks than MST.</p>
+<p>[If you know already the idea and want something more solid, you might like the 
+recent primer by Kamath and Ullman. See 
+<a href="https://kamathematics.wordpress.com/2020/04/14/a-primer-on-private-statistics-part-i/">here</a>
+for the blog version.]</p>
 
-<h2 id="about-fragments-names">About fragments names</h2>
+<h2 id="algebraic-graph-theory-two-introductory-talks">Algebraic graph theory: two introductory talks</h2>
 
-<p>We want to show that simultaneous certification may not be possible for
-MST if we want the optimal certificate size. The optimal size is 
-$\Theta(\log n \log W)$ where $W$ is the maximum weight as proved by 
-Korman and Kutten. For small weights e.g. $W=\log n$ this is smaller 
-than the scheme 
-presented in the previous post, which uses $\Theta(\log^2 n)$ bits.</p>
+<p>Understanding graphs by seeing them as matrices
+is called <a href="https://en.wikipedia.org/wiki/Algebraic_graph_theory">algebraic graph theory</a>
+(or sometimes 
+<a href="https://en.wikipedia.org/wiki/Spectral_graph_theory">spectral graph theory</a>, 
+although it is a bit more restrictive). It’s a fascinating topic, that offers 
+some fresh perspective on graph theory.</p>
 
-<p>The reason why the previous scheme uses $\Theta(\log^2 n)$ bits is 
-simple: a node can be in $\log n$ successive fragments, and for each of 
-them it stores an identifier on $O(\log n)$ bits.</p>
-
-<p>But why do we need these IDs? 
-We need to differentiate between fragments because
-when we 
-want to use an edge to perform a merge, it is important to be able to 
-tell whether the two endpoints of the edge are different fragments (and
-then the merge is legit) or whether they are in the same fragment (and 
-then the merge is forbidden). 
-Taking an ID from each fragment as its “name” is an easy way to do that, as IDs 
-are distinct by definition.</p>
-
-<p><img src="../assets/good-bad-merges.png" alt="" class="center-image" width="80%" /></p>
-
-<h2 id="node-names-in-the-optimal-scheme">Node names in the optimal scheme</h2>
-
-<p>The optimal does not use exactly the same strategy of following the algorithl, 
-but on a high level the approach is similar, and in particular the core of the 
-scheme is a clever way to name nodes. Before we continue with our discussion, 
-it is interesting to give some insights about these node names.</p>
-
-<p>To make this more concrete, consider that the labels are built by a “prover”.
-The prover first looks at the tree, and chooses a node to be the center. 
-A center should be such that if 
-we root the tree at the center, then the subtrees have size at most half of the 
-full tree. Here is our example from the previous post.</p>
-
-<p><img src="../assets/fragments-names-0.png" alt="" class="center-image" width="80%" /></p>
-
-<p>On this graph, the prover chooses D as a center. 
-Here the subtrees have sizes 3, 1, 1 and 4, and the full tree has size 10, thus
-the condition is satisfied.</p>
-
-<p>Now the second step is that the prover labels the $k$ subtrees from 1 to $k$, in
-in decreasing order of size.</p>
-
-<p><img src="../assets/fragments-names-1.png" alt="" class="center-image" width="80%" /></p>
-
-<p>Then the same operation is repeated in the subtrees. For the subtrees of size 1, 
-the center is obviously the only node of the subtree. For the two other subtrees, 
-the prover chooses again a center, and labels the subtrees.</p>
-
-<p><img src="../assets/fragments-names-2.png" alt="" class="center-image" width="80%" /></p>
-
-<p>And then again for in the last non-trivial subtree.</p>
-
-<p><img src="../assets/fragments-names-3.png" alt="" class="center-image" width="80%" /></p>
-
-<p>At the end, the prover assigns to each node a name that is just the 
-concatenation of the successive subtree numbers it has received.</p>
-
-<p><img src="../assets/fragments-names-4.png" alt="" class="center-image" width="80%" /></p>
-
-<h2 id="why-are-these-node-names-useful-checkable-and-small">Why are these node names useful, checkable and small?</h2>
-
-<p>One can use the names to reconstruct the sequence of splits. In particular, two
-adjacent nodes can check at which point they were separated: it is the first 
-position in their names were the number differs. For example on the the picture 
-above two nodes on the right have names “111” and “12.” respectively, thus they 
-were in the same subtree after the first split, but they were in different 
-subtrees after the second split.</p>
-
-<p>Now, this is interesting: if we consider the sequence bottom-up instead of 
-top-down we have fragments merging instead of splitting, and the node names allow
-the nodes to know whether or not they are in the same fragment at that point. 
-This is what the IDs were useful for in the previous scheme.</p>
-
-<p>An important point here is that we need to check that these names are correct
-and that the prover does not fool the nodes. But this is easy: as in a split (or
-a merge when looking in the reverse direction) there is a special node, the 
-center, that can see the name of the subtrees and check that they are different. 
-(Given some small additional pieces of information it can also check that the 
-numbering is in the reverse order of sizes, but let’s not go into this.)</p>
-
-<p>Let’s take a look at the size of these names. First, we need to write the 
-subtree numbers in binary. Thus at first sight, we again get 
-some $\log^2n$ term, because each subtree number can be as large as $\log n$, 
-and there can be as many as $\log n$ successive splits. But actually, it is 
-known that numbering the subtrees in the reverse order of size allows to get 
-names in $O(\log n)$ bits.</p>
-
-<p>This is great: we have a technique to get compact fragment names by basically 
-having node names that encode all the fragment names. Of course now the problem 
-is that to choose this names we need to go top-down, with the computation of the
- centers etc.</p>
-
-<h2 id="why-couldnt-we-get-small-names-during-computation">Why couldn’t we get small names during computation?</h2>
-
-<p>Suppose we want to avoid using IDs for naming the fragments, and we want to find
-a smart way to assign names to the fragments. The essential part is that these 
-names should be different.</p>
-
-<p>Let us recall the two properties that we noted about the classic MST algorithms:</p>
+<p>Here are two introductory recorded talks that I enjoyed watching:</p>
 
 <ul>
   <li>
-    <p>It could be that a fragment merges with just one other fragments, but it can 
-also be two or actually $\Theta(n)$.</p>
+    <p><a href="https://www.youtube.com/watch?v=8XJes6XFjxM">The Unreasonable Effectiveness of Spectral Graph Theory: A Confluence of Algorithms, Geometry &amp; Physics</a> by James R. Lee.</p>
   </li>
   <li>
-    <p>The place where the fragments merge is uncontrolled: a fragment 
-can be merging with one fragment in some places and with another 
-fragment very far away.</p>
+    <p><a href="https://www.youtube.com/watch?v=CDMQR422LGM">Miracles of Algebraic Graph Theory</a>
+by Daniel Spielman.</p>
   </li>
 </ul>
 
-<p>If we take the vanilla version of the algorithm, with these two properties, 
-it seems difficult to get small names that can be checked. Indeed, in this case,
-the following scenario can occur. There is central fragment that is a long path,
-and at each endpoint, $k$ fragments are merging. The prover provides some names 
-for these fragments, that are supposed to be different.</p>
+<p>The first one introduces the topics via heat flow, makes links with random 
+walks, and is maybe a bit easier to get into for complete outsiders. The second 
+one uses springs, and quadratic forms. Both show the relations between eigenvalues,
+conductance, partitioning and clustering etc. They are very hand-waving, 
+illustrated, fun to watch, and they are actually quite complementary.</p>
 
-<p><img src="../assets/MST-communication.png" alt="" class="center-image" width="80%" /></p>
+<p>Two little things from Spielman’s talk appear below.</p>
 
-<p>But now, how do the nodes check that these names are different? Maybe the same 
-name is used, once on the left and once on the right. If the prover can chose 
-arbitrary names in $[1,2k]$, then having a compact way to certify that the sets 
-of names are disjoint is impossible. Indeed it would contradict a classic 
-result for (non-deterministic) disjointness problem in communication complexity.</p>
+<h2 id="tuttes-spring-theorem">Tutte’s spring theorem</h2>
 
-<p>How to avoid this? One way is to force that only two fragments can merge at a 
-time. But then the process can be slow. To see that consider a path in 
-which the weights are increasing. At the first phase the first and the second 
-nodes merge, but the third node cannot merge with the second and has to wait. 
-And actually all the nodes except the first two have to wait. At the second phase,
-only the third node can merge etc. At the end there can be as many as $n$ phases,
-and then it seems hard to get small labels.</p>
+<p><a href="https://en.wikipedia.org/wiki/Tutte_embedding">Tutte’s spring theorem</a> is the 
+following beautiful result.</p>
 
-<p>A second way to avoid the communication problem is to control better the names 
-of the fragments. Indeed, for the communication complexity reduction to work, 
-the names on the two sides need to be arbitrary. If we make sure that the names 
-on the right begin with 0 and the names on the left begin with 1, then it does 
-not work. And indeed it is easy to check that one can certify the difference 
-between these names with a few bits. But now, remember that to get small names
-the optimal scheme had to use a naming related to the fragments sizes. And this 
-would not work with the 0/1 idea: there is no reason why all the large fragments
-should be on one side.</p>
+<p>Suppose you have a 3-vertex connected planar graph, and that someones tells you:
+“here are k vertices that form a face in one embedding of the planar graph”, 
+then there is simple way to find the full embedding: nail the specified nodes 
+into a simple polygon, replace all the edges by springs. The (unique) 
+equilibrium of this system in a planar embedding.</p>
 
-<p>So here are so elements that make me think that simultaneous certification is 
-not possible if we want optimal size. But maybe something smarter can be done!</p>
+<p>Here on an example. Four vertices are marked as belonging to a face.</p>
 
-<h3 id="notes">Notes</h3>
+<p><img src="../assets/tutte-spring-1.png" alt="" class="center-image" width="50%" /></p>
+
+<p>Now I move the right bottom nodes to the left, to make it a simple face, and I 
+nail the nodes.</p>
+
+<p><img src="../assets/tutte-spring-2.png" alt="" class="center-image" width="50%" /></p>
+
+<p>I replace the edges by springs.</p>
+
+<p><img src="../assets/tutte-spring-3.png" alt="" class="center-image" width="50%" /></p>
+
+<p>And at the equilibrium, I get a planar embedding.</p>
+
+<p><img src="../assets/tutte-spring-4.png" alt="" class="center-image" width="50%" /></p>
+
+<h2 id="drawing-graphs-with-second-and-third-eigenvectors">Drawing graphs with second and third eigenvectors</h2>
+
+<p>Given a graph, one the matrices that represents it is the 
+<a href="https://en.wikipedia.org/wiki/Laplacian_matrix">Laplacian matrix</a>. 
+The eigenvalues and eigenvectors of this matrix can be very useful for algorithms,
+for example for clustering. In his talk Spielman also say that a good heuristic
+to understand seemingly obscure graphs is to draw them in the plane in the 
+following way. Compute the second and the third eigenvectors, $v_2$ and $v_3$, 
+that is, the eigenvectors that correspond to the second an third smallest 
+eigenvalues. Then plot the graph in such a way that every node $x$ is at 
+coordinate $(v_2(x), v_3(x))$. If the network has some type of underlying
+structure, then this can give you a nice drawing that helps you understand
+what’s going on.</p>
+
+<p>Here is the example from Spielman’s talk, with a random embedding on the left, 
+and the $(v_2,v_3)$ embedding on the right.</p>
+
+<p><img src="../assets/algebraic-graph.png" alt="" class="center-image" width="90%" /></p>
+
+<h2 id="attending-a-virtual-conference-disc-2020">Attending a virtual conference: DISC 2020</h2>
+
+<p>I’ve just attended DISC 2020, which was virtual for obvious reasons. It was 
+great! Thanks to the organizing team for the huge work. Jukka Suomela is going 
+to write something about how it worked but here are a few things.</p>
 
 <ul>
   <li>
-    <p>The paper defining the optimal scheme is: <em>Amos Korman, Shay Kutten:
-Distributed verification of minimum spanning trees. Distributed Comput. 20(4): 253-266 (2007)</em></p>
+    <p>Every paper had both a recorded talk, put on youtube before the conference, 
+and a live (shorter) presentation during the conference, mimicking the 
+usual set-up (thematic sessions, session chairs, questions etc.). An easy way to
+get the best of both worlds, and presenting the paper twice is not that much.
+The pros of the recorded talk is that there is no technical problem, that the 
+talks are in general better, and that it can be archived without further editing.
+The pros of the live presentation is that it creates a real event, where people 
+attend the talk together and can ask questions. Also the fact of having a short
+and a long version is pretty good.</p>
   </li>
   <li>
-    <p>I wrote a note to describe this scheme in a more pedagogical way. See 
-<a href="https://arxiv.org/abs/1909.07251">here</a>.</p>
+    <p>There was a chat platform (powered and offered by Zulip) with several 
+channels (for the talks, for general discussions, for private discussions etc.).
+It worked really well. It allows asynchronous public discussions, that in-person
+meetings do not allow. For general discussion, that typically happen only in the
+business meeting, I thinks it’s much much better.</p>
   </li>
   <li>
-    <p>Reduction to communication complexity in similar contexts exists, the first 
-being: <em>Mika Göös, Jukka Suomela: Locally Checkable Proofs in Distributed 
-Computing. Theory Comput. 12(1): 1-33 (2016)</em></p>
+    <p>Some events appeared for the first time at DISC: “Meet other postdocs”, 
+“Junior-senior meetings” and “Ask me anything sessions”. I couldn’t attend the 
+two first ones, but the AMA sessions were very interesting. And I think it fits 
+the virtual format: it puts everybody on the same level, and makes the event 
+informal and cool (whereas having one person on stage in front of everybody 
+would be a bit strange).</p>
   </li>
 </ul>
 
+<p>You can find the videos of the talks, of the keynotes, and of the AMA sessions 
+on youtube on the PODC-DISC channel. An important aspect of DISC this year was
+the discussion of the new possible models for DISC and PODC. I’ll write about 
+this latter.</p>
+
+<h2 id="about-applications">About applications</h2>
+
+<p>It is common to find TCS paper claiming that there are important applications to 
+the results, although this is not true. Jeremy Kun who comes from theory and works in industry
+wrote <a href="https://buttondown.email/j2kun/archive/whats-in-production/">a piece on this subject</a>. 
+Basically he is very tired of this, and says that
+it destroys the trust of practitioners and of students who later discover the 
+truth.</p>
+
+<p>He takes a few examples of things that are well-studied topics in theory, are 
+sold as very useful in practice, but seemingly are not: 
+<a href="https://en.wikipedia.org/wiki/Semidefinite_programming">semidefinite programming</a>,
+<a href="https://en.wikipedia.org/wiki/Topological_data_analysis">topological data analysis</a>,
+and SAT solving (although for this last one it’s a bit more subtle).</p>
+
+<p>There are obvious reasons why we write that our results have applications although 
+we’re not sure: in general it’s seen as something positive and is not really 
+checked, and it’s nice to think that you do something useful. (I’ve already 
+written in this blog about algorithms applications, without checking whether
+these were real applications, and it indeed felt good that some of what my 
+community does is used in practice.)</p>
+
+<p>Two ways I see to tackle this problem are:</p>
+
+<ul>
+  <li>
+    <p>being more cautious when saying “this has many applications”. Actually 
+“has many applications” is not precise enough to make sense. It can be 
+that the method is coded just as it is, and used in real softwares, it can also 
+be that the method somehow gives some insight for practitioners, and it can 
+be that some other theoretical papers from another area uses it, with no 
+practical impact. Each of this cases is great, but they are very different and
+one should specify which type one is talking about.</p>
+  </li>
+  <li>
+    <p>valuing more the works  that try to bridge the gap between the theory and 
+practice by evaluating how good are the theoretical methods in practice. 
+For example, I noticed 
+<a href="https://arxiv.org/pdf/2005.01182.pdf">this paper</a> on arxiv, co-authored by 
+some known theoreticians, and that investigate how well the theoretical methods 
+compare on real data for the problem of optimal transport. Another example is 
+<a href="https://arxiv.org/abs/1910.11144">this paper</a> that does the same for neural 
+network compression.</p>
+  </li>
+</ul>
+
+<h2 id="toy-applications-considered-sometimes-harmful">Toy applications considered (sometimes) harmful</h2>
+
+<p>Let me start with a story. In France there is a very old and respected 
+institution called the “Collège de France”. It is basically a mini university 
+with few professors, who teach to “the public”: anyone can come, there is no
+registration, no exam, and the courses are of very high quality on a vast variety 
+of topics. <a href="http://www.di.ens.fr/ClaireMathieu.html">Claire Mathieu</a> was invited
+to give a series of lectures on algorithms in 2017. I attended some of the 
+talks, and one day the topic was algorithmic game theory. 
+I was sitting next to an elegant old man taking a
+lot of notes, and when Claire mentioned some auction example I felt that he was 
+suddenly upset. I took a 
+look at his notes, and I saw something like “that’s not the way auctions work, 
+useless, insanity!”. Then he underlined three times “insanity”, took his coat 
+and left.</p>
+
+<p>Of course this person was overreacting (Claire’s lectures were great), and it 
+was actually quite funny, but there’s probably something to learn from this. 
+Basically Claire was using what one can call a “toy application”: a situation
+related to real life but oversimplified. This is useful to us, because it makes
+things concrete, and helps to describe situations, and even helps to think. But 
+when using such examples to explain what we do to outsiders, it often worsen 
+our explanation instead of improving it. I’ve experienced that myself: you try 
+to give an concrete example to explain what an algorithm can do, and people
+tell you that actually there is this other aspect that makes your example stupid.</p>
+
+<p>Again I don’t have a good solution for that, but I try to avoid creating such 
+confusion.</p>
+
+<p><img src="../assets/alice-bob-apples.png" alt="" class="center-image" width="70%" /></p>
 
   </div>
   

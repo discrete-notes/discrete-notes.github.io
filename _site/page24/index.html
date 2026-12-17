@@ -87,38 +87,63 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/latexrelease">
-        Compiling old latex with latexrelease
+      <a href="/planar-matching-certification">
+        Certifying a perfect matching in a planar graph
       </a>
     </h1>
 
-    <span class="post-date">05 Mar 2024</span>
+    <span class="post-date">06 Mar 2024</span>
 
-    <p>One more latex trick, which could be helpful to you too.</p>
+    <p>(In this post I will assume familiarity with the concept of local 
+certification. If you are curious about this, my introduction to the area
+is <a href="https://arxiv.org/abs/1910.12747">here</a>.)</p>
 
-<p>It has happended to me a few times that I’m recompiling some oldish beamer, 
-and a file that would compile perfectly a few years back, now has weird 
-error messages. For example:</p>
+<p>Next week, Sébastien Zeitoun will present the paper 
+<a href="https://arxiv.org/abs/2312.13702">Local certification of local properties: tight bounds, trade-offs and new parameters</a>
+at STACS, a joint work with Nicolas Bousquet and myself. 
+The motivation for this paper, and our first main result is a proof that 
+in order to locally certify that a graph is k-colorable, one basically 
+needs to give the coloring in the certificates. But here I’d like to sketch 
+a cute side result we have about matchings on planar graphs.</p>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>! Extra \endgroup.
-\document -&gt;\beamer@firstminutepatches \endgroup
-\par \AtBeginDocument {\@if...
-l.58 \begin{document}
-Things are pretty mixed up, but I think the worst is over.
-</code></pre></div></div>
+<h2 id="perfect-matching-certification">Perfect matching certification</h2>
 
-<p>Last time, I found a workaround, which is to compile with the latex compiler 
-from a few years back. This can be done easily with the 
-<a href="https://www.latex-project.org/help/documentation/latexrelease.pdf">latexrelease</a>
-package.</p>
+<p>We want to certify that the graph at hand has a perfect matching. A natural 
+way to do that is to give to every node the identifier of the neighbor 
+it is matched to. Every node can easily check that this is consistent. 
+But this takes $\Theta(\log n)$ bits. Can we do better? We have some related
+lower bounds in the paper, indicating that probably not. But when the graph
+is planar, we can do it with only two bits!</p>
 
-<p>For example, in my case, having the document start by</p>
+<h2 id="contraction-and-four-color-theorem">Contraction and four color theorem</h2>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>\RequirePackage[2020-02-02]{latexrelease}
-\documentclass{beamer}
-</code></pre></div></div>
+<p>Consider the following planar graph (with a perfect matching highlighted 
+for the sake of the explanation).</p>
 
-<p>solved the issue.</p>
+<p><img src="../assets/planar-matching-3.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Now we contract the edges of the matching, keeping the adjcency if there was 
+at least one egde linking the two pairs of nodes at hand. 
+Because planarity is stable by contraction, the resulting graph is also 
+planar.</p>
+
+<p><img src="../assets/planar-matching-2.png" alt="" class="center-image" width="70%" /></p>
+
+<p>By the <a href="https://en.wikipedia.org/wiki/Four_color_theorem">four color theorem</a>, 
+there exists a proper coloring of this new graph with at most four colors.</p>
+
+<p><img src="../assets/planar-matching-1.png" alt="" class="center-image" width="70%" /></p>
+
+<p>We use this coloring for our certification in the original graph: every node
+is given the color of its contracted node.</p>
+
+<p><img src="../assets/planar-matching-5.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Because this 
+was a proper coloring in the new graph, there is exactly one node with the same 
+color in the neighborhood: the one it is matched to in the perfect matching. 
+It is easy to check that this is a correct certification, and it uses
+only four different certificates, hence two bits.</p>
 
 
   </div>

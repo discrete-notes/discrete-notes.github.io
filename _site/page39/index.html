@@ -87,168 +87,128 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/mandatory-attendance">
-        About mandatory attendance
+      <a href="/counting-paths">
+        Quick read&#58; Counting paths
       </a>
     </h1>
 
-    <span class="post-date">19 Oct 2022</span>
+    <span class="post-date">06 Dec 2022</span>
 
-    <p>There has been a lot of discussion in the CS research community about the 
-“conference culture”: the fact that the 
-main publications in our field are conference publications, and its 
-consequences.</p>
+    <p>A classic exercise when studying shortest paths algorithms is to prove that
+there can be an exponential number of shortest paths between two vertices. 
+Such proofs are usually based on graphs that look like this:</p>
 
-<p>In this post I would like to discuss just one bad aspect: traveling to 
-conferences is bad for the climate. 
-I propose to consider one modification to the system, which is to remove 
-the rule that one has to attend the conference to have the paper in the 
-proceedings. 
-I will summarize quickly the motivation and proposal, and then try to discuss the 
-issues of this proposition.</p>
+<p><img src="../assets/chemin-exponentiel.png" alt="" class="center-image" width="80%" /></p>
 
-<h2 id="the-carbon-recognition-correlation">The carbon-recognition correlation</h2>
+<p>The core idea is that when there is cycle, you can go around it on one side or
+the other, and if you stack many such cycles, then you have a large number 
+of choices to make, which creates lots of paths.
+To streamline the question we can remove the notion of shortest paths, and
+just look at the number of <a href="https://en.wikipedia.org/wiki/Induced_path">induced paths</a>
+in a graph. Stacking cycles is still a good option for those.
+An interesting question now is: can you create many induced paths without 
+using a series of cycles?</p>
 
-<p>Prestigious publications are crucial to us: it is the way to get a 
-permanent job, to get funding, and to be recognized by the peers. 
-In CS, the prestigious venues are the international conferences, and 
-attending international conferences very often involves flying.
-In other words, our system creates a correlation between recognition of our
-work and carbon emissions.</p>
+<p>There has been very recent progress on this question, with the preprint 
+<a href="https://arxiv.org/abs/2212.01089">Induced paths in sparse cycle-touching graphs</a>,
+by <a href="https://web.math.princeton.edu/~tunghn/">Tung H. Nguyen</a>, 
+<a href="https://people.maths.ox.ac.uk/scott/">Alex Scott</a>, and 
+<a href="https://web.math.princeton.edu/~pds/">Paul Seymour</a>. (I got interested in 
+the question after having worked on this a bit, see the end of the post.)</p>
 
-<p>It is safe to say that this is a wrong incentive, given the current climate 
-crisis.</p>
+<h2 id="sparse-cycle-touching-graphs">Sparse cycle-touching graphs</h2>
 
-<p><img src="../assets/wagon.png" alt="" class="center-image" width="65%" /></p>
+<p>A way to formalize the notion of “stacking cycles is cheating” is to 
+consider graphs that are <em>s-cycle-touching</em>, that is, 
+there does <em>not</em> exist $s$ cycles that are vertex-disjoint and have no edge 
+joining them. For example, in the following picture we can find three such 
+cycles (that are highlighted), but not four, thus the graph is 4-cycle-touching.</p>
 
-<p>Before going further, let me comment on the answer that would be “yes, 
-it is bad for the planet, but our job is important, others should make the 
-effort, not us”. 
-One could argue about how solid this opinion is, but instead I’d like to 
-make two points. First, not everybody in the community 
-thinks the same way, and we should try to create space for these other people. 
-Second, it is very improbable that in 20 years the conference system will 
-still work as it does, so it is good to start changing some things now.</p>
+<p><img src="../assets/cycle-touching.png" alt="" class="center-image" width="70%" /></p>
 
-<h2 id="what-to-change">What to change?</h2>
+<p>Very little is known about these graphs: we don’t even know how to recognize 
+2-cycle-touching graphs efficiently. 
+One way to tame this class is to enforce some kind of sparsity, by forbidding large 
+<a href="https://en.wikipedia.org/wiki/Complete_bipartite_graph">biclique</a> subgraphs 
+(that is, considering $K_{tt}$-free graphs). 
+With this assumption, it was proved recently that sparse
+$s$-cycle-touching graphs (also called $O_k$-free graphs) have logarithmic-in-$n$ 
+<a href="https://en.wikipedia.org/wiki/Treewidth">treewidth</a> (See 
+<a href="https://arxiv.org/abs/2206.00594">Sparse graphs with bounded induced cycle packing number have logarithmic treewidth</a> by 
+<a href="https://www.labri.fr/perso/mbonamy/">Bonamy</a>,
+<a href="https://perso.ens-lyon.fr/edouard.bonnet/">Bonnet</a>,
+<a href="https://perso.ens-lyon.fr/hugues.depres/">Déprés</a>,
+<a href="https://oc.g-scop.grenoble-inp.fr/esperet/">Esperet</a>,
+<a href="https://perso.ens-lyon.fr/colin.geniet/">Geniet</a>,
+<a href="https://www.labri.fr/perso/chilaire/">Hillaire</a>,
+<a href="https://perso.ens-lyon.fr/stephan.thomasse/">Thomassé</a>,
+and <a href="https://www.sfu.ca/~agwesole/index.html">Wesolek</a>, SODA 2023).</p>
 
-<p>There has been intense discussion about what to change in the system: moving to 
-a journal system (like in maths), stopping some conferences, etc. 
-These are important discussions, but the proposed changes are big steps, 
-and as a community it is difficult to take such steps. A friendly 
-atmosphere is somehow needed to keep doing reasonably good and fair 
-science, and bold moves create animosity.</p>
+<h2 id="the-theorem-and-a-tiny-bit-of-the-proof">The theorem and a tiny bit of the proof</h2>
 
-<p>A small step I propose to consider is removing this one sentence that 
-every CFP has: “Any submission accepted into the technical program but not 
-presented on-site will be withdrawn from the final proceedings” 
-(this one is from DISC 2022 CFP). In other words, I propose to abolish 
-mandatory attendance, and to allow people who do not want to attend 
-physically to have recorded talks or online talks.</p>
+<p>The main theorem of the Nguyen-Scott-Seymour paper is the following.</p>
 
-<p>In this post, I don’t want to discuss what would be the exact replacement, 
-which kind of hybrid conference would be the best, etc. Also, since this is 
-a small step, that could be reverted or be followed by other
-changes, I don’t want to discuss what would be the dynamic in the long run. 
-Let’s say that we discuss what would happen if we do this for five years.</p>
+<p><strong>Theorem:</strong> For all integers $s,t &gt; 0$ there exists $c&gt;0$ such that,
+if $G$ is $s$-cycle-touching and does not contain $K_{tt}$ as a subgraph, 
+then $G$ has only at most $|G|^c$ induced paths.</p>
 
-<h2 id="critics-and-answers">Critics and answers</h2>
+<p>In other words, in sparse graphs, the only way to have exponentially many 
+induced paths is to have many independent cycles.</p>
 
-<p>Below I have listed some critics of this proposition, and tried to answer 
-them.</p>
+<p>The proof seems quite technical (although fairly short in its current form). 
+I have looked at the sketch of the idea of the proof, and here is a glimpse
+of a summary of it.</p>
 
-<h3 id="the-travel-publication-correlation-is-good-for-some-people">The travel-publication correlation is good for some people</h3>
+<p>First, the paper crucially uses the SODA 2023 paper cited above, which 
+establishes that not only do the graphs we are interested in have 
+logarithmic treewidth, but they have logarithmic 
+<a href="https://en.wikipedia.org/wiki/Feedback_vertex_set">feedback vertex set</a>. 
+A feedback vertex set (or cycle-hitting set) is a set of vertices whose 
+removal cuts all cycles, that is, after removing this set we are left with 
+a forest. In the following drawing, $Z$ is a feedback vertex set, and $F$ 
+is the remaining forest.</p>
 
-<p>I have used the expression “carbon-recognition correlation” to highlight 
-the bad aspects of the current system, but for some people the correlation 
-between having good publications and traveling to conferences is actually a 
-good one. 
-The typical reasoning would be: “For my work I need to meet my colleagues
-regularly. My institution/grant would pay for traveling only if it 
-yields to more prestige. I can trade high-level publications for travel 
-funding thanks to mandatory attendance.”</p>
+<p><img src="../assets/decompo-paths.png" alt="" class="center-image" width="70%" /></p>
 
-<p>This is a real phenomenon, but I would like to discuss two aspects. First, 
-it does not affect every researcher. Some have enough money anyway, and can
-for example go to workshops that do not yield to publications. 
-Some would not get any funding anyway, because they don’t have grants, and 
-their institutions would not fund the trip to a conference. 
-Only the people in between would be hurt by the change. 
-Second, it is very bad if these people are indeed hurt. But, note that with 
-the current system there are already people who want to attend and cannot. 
-My opinion is that we have to tackle this problem in a more satisfactory 
-way than by a kind of extortion. Maybe some travel grants, maybe more local 
-events, etc.</p>
+<p>(The drawing is arguable stupid, since there is only one cycle, but let’s
+keep it simple.)</p>
 
-<h3 id="mandatory-attendance-is-good-for-organizers">Mandatory attendance is good for organizers</h3>
+<p>Let $N$ be the set of vertices of $F$ that are adjacent to a vertex in $Z$. 
+The core of the proof consists in studying a special case in which $Z$ is an 
+independent set, each vertex of $N$ has exactly one neighbor in $Z$, 
+and all the paths we are interested in go through all the vertices of $Z$, 
+and have both endpoints in $Z$. 
+In this case, the key lemma is that $N$ has basically the same size as $Z$.
+One of the ingredients for this lemma is <a href="https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93P%C3%B3sa_theorem">Erdős–Pósa theorem</a>.</p>
 
-<p>As a local organizer I see that mandatory attendance is very reassuring: 
-you know that approximately X papers will be accepted, thus there will be at 
-least X people, and this is useful when balancing the budget.</p>
+<p>This is good, because it means that the number of edges between $Z$ and $N$
+is of order $O(|Z|)=O(\log n)$. 
+Then we can enumerate all the sets of edges of $(Z,N)$, and for each such
+set there is at most one path using it (under the conditions listed above).
+This means that we have $2^{O(\log n)}=O(n^c)$ paths: a polynomial number.</p>
 
-<p>I would answer that: (1) anyway, there is always some fraction of 
-the participants who do not present a paper (so X is just a lower bound), 
-(2) after the first year without mandatory attendance, one would already 
-have some statistics, (3) workshops (even large ones in maths) have done 
-this for years, and (4) asking early for registration or some kind of 
-soft commitment could help.</p>
+<h2 id="some-context">Some context</h2>
 
-<p>Of course, it is very difficult to be a local organizer, and it is pity to
-make the job even more difficult, but I think it is worth it.</p>
+<p>The motivation given at the beginning of this post is not the 
+motivation for the paper. The original motivation is this fact that we don’t 
+know how to recognize 2-cycle-touching graphs efficiently. 
+If one can prove (without the sparsity assumption) that the number of paths 
+is polynomial in such graphs
+(which is Ngoc-Khang Le’s unpublished conjecture), then it solves the 
+recognition problem, since one can enumerate the cycles and check whether 
+they are touching.</p>
 
-<h3 id="hybrid-conferences-have-issues">Hybrid conferences have issues</h3>
+<p><a href="https://sites.google.com/view/yuditsky/home">Lena Yuditsky</a>,
+<a href="https://perso.liris.cnrs.fr/nbousquet/">Nicolas Bousquet</a>, 
+<a href="https://perso.liris.cnrs.fr/tpierron/">Théo Pierron</a> and I worked on this
+problem for a few days some months ago, thanks to 
+<a href="https://perso.ens-lyon.fr/nicolas.trotignon/">Nicolas Trotignon</a> who told 
+us about Le’s conjecture. We had some partial results but nothing good 
+enough to be written down. We are happy to see that there is some progress!</p>
 
-<p>I think everybody now knows that hybrid conferences are sometimes not great. 
-In the following I’ll take the perspective of someone who 
-would attend onsite, since people who attend online would have made this 
-choice, knowing the difficulties.</p>
+<hr />
 
-<p>Problem 1: Recorded/online talks are not as good as real talks. This is quite
-true, partly because of technical problems, partly because seeing people 
-for real is a better experience. But I would argue that anyway, conference 
-talks in general are not very good, and that I prefer a good recorded talk 
-to a bad live talk. That is, there is a much larger difference between the 
-talks themselves than between “technologies”, so it is more important to 
-optimize the first, not the second. Also note that recorded talks could go 
-through a round of reviews+revision, which could improve the quality of lot.</p>
-
-<p>Problem 2: It is not convenient to communicate with people that are not 
-on-site. Again, I partly agree. For the questions at the end 
-of talks, I think that anyway, they are not always useful (either too specific, 
-or too general, or just odd). For the little chat at the coffee break, 
-at the restaurants, breakfast, yes indeed, we are loosing quite a lot with 
-hybrid. Beyond just the fun of it, these discussions build trust, which is 
-essential when one needs someone for advice, for reviews, for collaboration, 
-and more generally to build a community. 
-I hope this trust can be created a bit differently, via 
-internet, or with more local people, or during fewer events that could 
-maybe be longer, etc. Again, other communities do not use so many 
-international conferences, and they seem to work pretty well.</p>
-
-<h2 id="more-comments">More comments</h2>
-
-<p>I got some feedback on the first version of this post, and here are two 
-things I forgot to mention:</p>
-
-<ul>
-  <li>
-    <p>One way to relax mandatory attendance without completely removing it 
-is to require that people present their papers on-site at some point.
-For example it could be in the 3 years after publication, and if there are 
-several conferences of similar strength in the field (eg DISC/PODC), one 
-could maybe choose which one to present at. Then one could choose the 
-conference place that is closer to her/his place. 
-We could call this delayed mandatory attendance.</p>
-  </li>
-  <li>
-    <p>There is one aspect that is not related to climate change, but has to be
-mentioned to balance the drawbacks of hybrid I mentioned: for some people
-it is very difficult to get visas to go to conferences, thus having 
-something online is much better for them.</p>
-  </li>
-</ul>
-
-<p>(Thanks to Joel and Darya, for pointing this out.)</p>
+<p>As usual, please email me if you see any writing or scientific mistake.</p>
 
 
   </div>

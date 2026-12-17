@@ -87,282 +87,149 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/DISC-2022-list">
-        List of DISC 2022 accepted papers with links
+      <a href="/testability-ES22">
+        Quick read&#58; Testability and local certification
       </a>
     </h1>
 
-    <span class="post-date">31 Jul 2022</span>
+    <span class="post-date">05 Oct 2022</span>
 
-    <p>Same as the previous post, but for DISC.</p>
+    <p>Hi! To start this new academic year, I’m experimenting a different format. 
+I skimmed through a paper I was curious about, and this post is a very 
+short summary of the context and results. 
+The paper is: <em>Testability and local certification of monotone properties 
+in minor-closed classes</em> (<a href="https://arxiv.org/abs/2202.00543">arxiv page</a>, 
+<a href="https://drops.dagstuhl.de/opus/volltexte/2022/16399/">ICALP version</a>), 
+by <a href="https://oc.g-scop.grenoble-inp.fr/esperet/">Louis Esperet</a> and 
+<a href="https://www.math.mcgill.ca/snorin/">Sergey Norin</a>.</p>
 
-<h2 id="regular-papers">Regular papers</h2>
+<h2 id="property-testing">Property testing</h2>
 
-<ul>
-  <li>
-    <p><em>Fast Distributed Vertex Splitting With Applications.</em>
-Magnús M. Halldórsson, Yannic Maus and Alexandre Nolin.
-<a href="https://arxiv.org/pdf/2208.08119.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.08119">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Exponential Speedup Over Locality in MPC with Optimal Memory.</em>
-Rustam Latypov, Jara Uitto, Dennis Olivetti, Alkida Balliu, Yannic Maus, Manuela Fischer and Sebastian Brandt.
-<a href="https://arxiv.org/pdf/2208.09453.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.09453">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>On implementing SWMR registers from SWSR registers in systems with Byzantine failures.</em>
-Xing Hu and Sam Toueg.
-<a href="https://arxiv.org/pdf/2207.01470.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2207.01470">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Packet Forwarding with a Locally Bursty Adversary.</em>
-Will Rosenbaum.
-<a href="https://arxiv.org/pdf/2208.09522.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.09522">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>The Weakest Failure Detector for Genuine Atomic Multicast.</em>
-Pierre Sutra.
-<a href="https://arxiv.org/pdf/2208.07650.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.07650">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>The Space Complexity of Scannable Objects with Bounded Components.</em>
-Sean Ovens.</p>
-  </li>
-  <li>
-    <p><em>Liveness and Latency of Byzantine State-Machine Replication.</em>
-Manuel Bravo, Gregory Chockler and Alexey Gotsman.
-<a href="https://arxiv.org/pdf/2202.06679.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2202.06679">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Contention Resolution without Collision Detection: Constant Throughput and Logarithmic Energy.</em>
-Gianluca De Marco, Dariusz Kowalski and Grzegorz Stachowiak.</p>
-  </li>
-  <li>
-    <p><em>Holistic Verification of Blockchain Consensus.</em>
-Nathalie Bertrand, Vincent Gramoli, Igor Konnov, Marijana Lazic, Pierre Tholoniat and Josef Widder.
-<a href="https://arxiv.org/pdf/2206.04489.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2206.04489">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Byzantine Consensus is Theta(n^2): The Dolev-Reischuk Bound is Tight even in Partial Synchrony!</em>
-Pierre Civit, Muhammad Ayaz Dzulfikar, Seth Gilbert, Vincent Gramoli, Rachid Guerraoui, Jovan Komatovic and Manuel Vidigueira.
-<a href="https://arxiv.org/pdf/2208.09262.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.09262">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Fragmented ARES: Dynamic Storage for Large Objects.</em>
-Andria Trigeorgi, Chryssis Georgiou and Nicolas Nicolaou.
-<a href="https://arxiv.org/pdf/2206.04489.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2206.04489">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>An Almost Singularly Optimal Asynchronous Distributed MST Algorithm.</em>
-Fabien Dufoulon, Shay Kutten, William K. Moses Jr., Gopal Pandurangan and David Peleg.</p>
-  </li>
-  <li>
-    <p><em>Distributed Randomness from Approximate Agreement.</em>
-Petr Kuznetsov, Luciano Freitas de Souza and Andrei Tonkikh.
-<a href="https://arxiv.org/pdf/2205.11878.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2205.11878">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Broadcast CONGEST Algorithms Against Eavesdroppers.</em>
-Yael Hitron, Merav Parter and Eylon Yogev.</p>
-  </li>
-  <li>
-    <p><em>Dynamic Probabilistic Input Output Automata.</em>
-Pierre Civit and Maria Potop-Butucaru.
-<a href="https://hal.archives-ouvertes.fr/hal-03214388/document">a pdf</a>.</p>
-  </li>
-  <li>
-    <p><em>Routing Schemes and Distance Oracles in the Hybrid Model.</em>
-Philipp Schneider and Fabian Kuhn.
-<a href="https://arxiv.org/pdf/2202.06624.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2202.06624">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Efficient Classification of Locally Checkable Problems in Regular Trees.</em>
-Alkida Balliu, Sebastian Brandt, Yi-Jun Chang, Dennis Olivetti, Jan Studený and Jukka Suomela.
-<a href="https://arxiv.org/pdf/2202.08544.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2202.08544">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>How to Meet at a Node of any Connected Graph.</em>
-Subhash Bhagat and Andrzej Pelc.</p>
-  </li>
-  <li>
-    <p><em>Byzantine Connectivity Testing in the Congested Clique.</em>
-John Augustine, Anisur Rahaman Molla, Gopal Pandurangan and Yadu Vasudev.</p>
-  </li>
-  <li>
-    <p><em>Safe Permissionless Consensus.</em>
-Youer Pu, Lorenzo Alvisi and Ittay Eyal.
-<a href="https://eprint.iacr.org/2022/796.pdf">pdf</a></p>
-  </li>
-  <li>
-    <p><em>Near-Optimal Distributed Computation of Small Vertex Cuts.</em>
-Merav Parter and Asaf Petruschka.</p>
-  </li>
-  <li>
-    <p><em>Locally Restricted Proof Labeling Schemes.</em>
-Yuval Emek, Yuval Gil and Shay Kutten.
-<a href="https://arxiv.org/pdf/2208.08718.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.08718">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Õptimal Dual Vertex Failure Connectivity Labels.</em>
-Merav Parter and Asaf Petruschka.
-<a href="https://arxiv.org/pdf/2208.10168.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.10168">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Fault Tolerant Coloring of the Asynchronous Cycle.</em>
-Pierre Fraigniaud, Mikaël Rabie and Patrick Lambein-Monette.
-<a href="https://arxiv.org/pdf/2207.11198.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2207.11198">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Good-case Early-Stopping Latency of Synchronous Byzantine Reliable Broadcast: The Deterministic Case.</em>
-Timothé Albouy, Davide Frey, Michel Raynal and Francois Taiani.</p>
-  </li>
-  <li>
-    <p><em>Distributed Construction of Lightweight Spanners for Unit Ball Graphs.</em>
-Hadi Khodabandeh and David Eppstein.</p>
-  </li>
-  <li>
-    <p><em>How to Wake Up Your Neighbors: Safe and Nearly Optimal Generic Energy Conservation in Radio Networks.</em>
-Varsha Dani and Thomas Hayes.
-<a href="https://arxiv.org/pdf/2205.12830.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2205.12830">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Smoothed Analysis of Information Spreading in Dynamic Networks.</em>
-Michael Dinitz, Jeremy Fineman, Seth Gilbert and Calvin Newport.
-<a href="https://arxiv.org/pdf/2208.05998.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.05998">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Space-stretch tradeoff in routing revisited.</em>
-Anatoliy Zinovyev.
-<a href="https://cs-people.bu.edu/tolik/space_stretch_tradeoff.pdf">pdf</a></p>
-  </li>
-  <li>
-    <p><em>Almost Universally Optimal Distributed Laplacian Solvers via Low-Congestion Shortcuts.</em>
-Ioannis Anagnostides, Christoph Lenzen, Bernhard Haeupler, Goran Zuzic and Themis Gouleakis.</p>
-  </li>
-  <li>
-    <p><em>Improved Deterministic Connectivity in Massively Parallel Computation.</em>
-Manuela Fischer, Jeff Giliberti and Christoph Grunau.
-<a href="https://arxiv.org/pdf/2206.01568.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2206.01568">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Polynomial-Time Verification and Testing of Implementations of the Snapshot Data Structure.</em>
-Gal Amram, Avi Hayoun, Lior Mizrahi and Gera Weiss.</p>
-  </li>
-  <li>
-    <p><em>Oracular Byzantine Reliable Broadcast.</em>
-Martina Camaioni, Rachid Guerraoui, Matteo Monti and Manuel Vidigueira.</p>
-  </li>
-  <li>
-    <p><em>On Payment Channels in Asynchronous Money Transfer Systems.</em>
-Oded Naor and Idit Keidar.
-<a href="https://arxiv.org/pdf/2202.06693.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2202.06693">arxiv page</a>.</p>
-  </li>
-</ul>
+<p>The paper is about 
+<a href="https://en.wikipedia.org/wiki/Property_testing">property testing</a> 
+and local certification of graph properties. 
+I’ll start with a few definitions for the testing part.</p>
 
-<h2 id="brief-announcements">Brief Announcements</h2>
+<p>In the following, for concreteness, one can think of planarity as the 
+property we look at. 
+A graph $G$ is $\epsilon$-far from a property $P$ if one needs to modify 
+at least $\epsilon |E(G)|$ adjacencies (= replacing edges by non-edges 
+or vice-versa) to get a graph having property $P$. 
+In property testing we are interested in the question of how much we need
+to know about the graph to be able to decide whether it satisfies 
+property $P$ or is $\epsilon$-far from it. 
+Since we are not going to know 
+the entire graph, it is usually impossible to have exact answers, which is 
+why we don’t try to answer correctly for graphs that are very close to 
+having the property (which are likely to be false positive).</p>
 
-<ul>
-  <li>
-    <p><em>New Clocks, Fast Line Formation and Self-Replication Population Protocols.</em>
-Leszek Gasieniec, Paul Spirakis and Grzegorz Stachowiak.</p>
-  </li>
-  <li>
-    <p><em>Fast Reconfiguration for Programmable Matter.</em>
-Irina Kostitsyna, Tom Peters and Bettina Speckmann.
-<a href="https://arxiv.org/pdf/2202.11663.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2202.11663">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Null Messages, Information and Coordination.</em>
-Raissa Nataf, Guy Goren and Yoram Moses.
-<a href="https://arxiv.org/pdf/2208.10866.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.10866">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Survey of Persistent Memory Correctness Conditions.</em>
-Naama Ben-David, Michal Friedman and Yuanhao Wei.
-<a href="https://arxiv.org/pdf/2208.11114.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.11114">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Computing Power of Hybrid Models in Synchronous Networks.</em>
-Pierre Fraigniaud, Pedro Montealegre, Pablo Paredes, Ivan Rapaport, Martín Ríos Wilson and Ioan Todinca.
-<a href="https://arxiv.org/pdf/2208.02640.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.02640">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Authenticated Consensus in Synchronous Systems with Mixed Faults.</em>
-Ittai Abraham, Danny Dolev, Alon Kagan and Gilad Stern.
-<a href="https://eprint.iacr.org/2022/805.pdf">pdf</a>.</p>
-  </li>
-  <li>
-    <p><em>Minimizing Congestion in Hybrid Demand-Aware Network Topologies.</em>
-Wenkai Dai, Michael Dinitz, Klaus-Tycho Foerster and Stefan Schmid.</p>
-  </li>
-  <li>
-    <p><em>Asymmetric Mutual Exclusion for RDMA.</em>
-Jacob Nelson-Slivon, Lewis Tseng and Roberto Palmieri.
-<a href="https://arxiv.org/pdf/2208.09540.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.09540">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Benchmarking the Benchmarks: Discovering the Source of Performance Differences in Concurrent Microbenchmarks.</em>
-Rosina Kharal and Trevor Brown.</p>
-  </li>
-  <li>
-    <p><em>Foraging in Particle Systems via Self-Induced Phase Changes.</em>
-Shunhao Oh, Dana Randall and Andrea Richa.
-<a href="https://arxiv.org/pdf/2208.10720.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.10720">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Gathering Despite Defected View.</em>
-Yonghwan Kim, Masahiro Shibata, Yuichi Sudo, Junya Nakamura, Yoshiaki Katayama and Toshimitsu Masuzawa.
-<a href="https://arxiv.org/pdf/2208.08159.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2208.08159">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Distributed algorithms for minimum dominating set problem and beyond, a new approach.</em>
-Sharareh Alipour and Mohammadhadi Salari.
-<a href="https://arxiv.org/pdf/2103.08061.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2103.08061">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Temporal Locality in Online Algorithms.</em>
-Maciej Pacut, Mahmoud Parham, Joel Rybicki, Stefan Schmid, Jukka Suomela and Aleksandr Tereshchenko.
-<a href="https://arxiv.org/pdf/2102.09413.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2102.09413">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>It’s not easy to relax: liveness in chained BFT protocols.</em>
-Ittai Abraham, Natacha Crooks, Neil Giridharan, Heidi Howard and Florian Suri-Payer.
-<a href="https://arxiv.org/pdf/2205.11652.pdf">pdf</a>, 
-<a href="https://arxiv.org/abs/2205.11652">arxiv page</a>.</p>
-  </li>
-  <li>
-    <p><em>Distributed Quantum Interactive Proofs.</em>
-Francois Le Gall, Masayuki Miyamoto and Harumichi Nishimura.</p>
-  </li>
-</ul>
+<p>There are various ways to query the graph to gain information about it, but 
+in this paper the model is the <em>random neighbor oracle</em>. 
+In this model, a 
+query can either ask to reveal a random vertex, or a random 
+neighbor of a vertex that has already been revealed. This is similar to 
+what is called the <em>sparse model</em>.</p>
+
+<p>We are interested in the question: what can be tested with a constant 
+number of such queries? 
+In the other words, for which property $P$ can we design 
+an algorithm (the tester) that makes a constant number of random neighbor 
+oracle queries and decides whether the graph has property $P$ 
+or is $\epsilon$-far from it.
+Note that by “constant” we mean that the number of queries does not grow with 
+the size of the graph, but it does depend on $\epsilon$.</p>
+
+<p>Such an algorithm will necessarily make mistakes and only randomized 
+algorithms make sense. 
+Here the answer will always be correct when the graph satisfies $P$, thus the 
+tester is said to have <em>one-sided error</em>.</p>
+
+<h2 id="mathcalh-free-monotone-minor-closed">$\mathcal{H}$-free, monotone, minor-closed</h2>
+
+<p>Before stating the results of the paper, we need a bit of graph theory 
+vocabulary. 
+A class of graphs is 
+<em><a href="https://en.wikipedia.org/wiki/Graph_minor#Minor-closed_graph_families">minor-closed</a></em> 
+if it is stable by edge and vertex 
+removals, and by 
+<a href="https://en.wikipedia.org/wiki/Edge_contraction">edge contractions</a>.
+<a href="https://en.wikipedia.org/wiki/Robertson%E2%80%93Seymour_theorem">Robertson-Seymour theorem</a>
+states that this is equivalent to say that the class is defined 
+by a finite set of forbidden minors, that is, a finite set of graphs that 
+cannot be obtained by edge and vertex removals, and by edge contractions.
+(You can check that planar graphs are minor-closed, and the corresponding 
+list of forbidden minors is {$K_5,K_{3,3}$}.)</p>
+
+<p>A class of graphs is <em>monotone</em> if it is closed by taking subgraphs, that 
+is, closed by edge and vertex removals. 
+The equivalent of Robertson-Seymour theorem here would be “this is 
+equivalent to having a finite set of forbidden subgraphs”, but this is wrong. 
+Consider the bipartite graphs. They are closed by subgraphs, but to define 
+bipartite graphs via forbidden subgraphs one needs an <em>infinite</em> family of
+subgraphs: all the cycles of odd length. 
+Therefore there is another notion: for a finite family $\mathcal{H}$ of 
+graphs, the $\mathcal{H}$-free graphs are the ones that do not have a graph
+of $\mathcal{H}$ as a subgraph.</p>
+
+<p>Note that being $\mathcal{H}$-free for some $\mathcal{H}$ implies that the 
+class is monotone, but not the reverse.</p>
+
+<h2 id="theorem">Theorem</h2>
+
+<p>The main theorem of the paper is the following.</p>
+
+<p><strong>Theorem:</strong> For every minor-closed class $\mathcal{G}$, and any monotone 
+property $P$, one can test with one-sided error whether a graph in $\mathcal{G}$ 
+has property $P$.</p>
+
+<p>Remember that we are in the setting with a constant number of random 
+neighbor queries, and note that we restrict the input: instead of any graph, 
+we promise that the input comes from a given minor-closed class.
+(A minor technicality here: the class of all graph is minor-closed, but 
+the theorem actually holds only for proper minor-closed classes, i.e. the ones 
+that are not the set of all graphs.)</p>
+
+<p>This results improves on a 
+<a href="https://ieeexplore.ieee.org/document/8948636">previous result by Czumaj and Sohler</a> 
+that holds only for properties that are $\mathcal{H}$-free. 
+I think this theorem is pretty amazing, because of its generality. Even 
+having results about say bipartiteness is interesting, and here the only 
+hypothesis are just sort of stability conditions (monotonicity and 
+minor-closure).</p>
+
+<h2 id="approximate-local-certification">Approximate local certification</h2>
+
+<p>The techniques used to prove the theorem above can also be used to prove results 
+about local certification. Defining local certification is a bit too long 
+for this post so I will assume that the reader knows the concept. 
+Otherwise, a reference is 
+<a href="https://arxiv.org/abs/1910.12747">this introduction to the topic</a> 
+I wrote recently.</p>
+
+<p>Actually, the result is about <em>approximate local certification</em>: if the graph 
+has the property, then there is a certificate assignment that convinces all 
+the nodes, and if the graph is $\epsilon$-far from the property, no 
+certificate assignment can convince all the nodes. Note that nothing is 
+randomized here.</p>
+
+<p>To state the result we need one more graph definition: a graph class is 
+<em>summable</em> if for any pair of graphs $G_1$, $G_2$ in the class, the 
+disjoint union of $G_1$ and $G_2$ is also in the class.</p>
+
+<p><strong>Theorem:</strong> For any minor-closed class $\mathcal{G}$, and any monotone 
+summable property $P$, it is possible to approximately certify the property
+$P$ for the graphs of $\mathcal{G}$, with constant-size certificates (and 
+constant-size view).</p>
+
+<p>This improves on a 
+<a href="https://www.sciencedirect.com/science/article/abs/pii/S0097316522000516?via%3Dihub">result by Elek</a> 
+that requires bounded degree, and it is actually generalized in the 
+paper to graphs of bounded asymptotic dimension instead of minor-closed graphs. 
+(I hope to blog about asymptotic dimension soon.) Also, if one removes the 
+summability assumption, then the same results holds but with logarithmic 
+size certificates.
+This is interesting to me because it gives some approximate answer to the 
+question of whether minor-closed classes have compact certification.</p>
 
 
   </div>

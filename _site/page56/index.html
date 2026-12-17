@@ -87,14 +87,158 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/comics-speed-journal">
-        Comics&#58; Speed of journals
+      <a href="/notes-graph-stuff">
+        Notes&#58; Graph-related stuff
       </a>
     </h1>
 
-    <span class="post-date">19 Apr 2021</span>
+    <span class="post-date">30 Apr 2021</span>
 
-    <p><img src="../assets/speed-of-journals.png" alt="" class="center-image" width="70%" /></p>
+    <p>Some notes on graph theory topics.</p>
+
+<p><img src="../assets/avril-21.JPG" alt="" class="center-image" width="70%" /></p>
+<p align="center"><small><i>
+A picture from April 2021.
+</i></small></p>
+
+<h2 id="linkless-embedding-a-generalization-of-planar-graphs-to-three-dimensions">Linkless embedding, a generalization of planar graphs to three dimensions</h2>
+
+<p>Planar embedding are embedding of a graph in the plane without crossing of 
+edges.
+Only planar graphs have such embeddings.
+If one goes to three dimensions it is easy to avoid edge crossing, for any 
+graph. 
+But there is a meaningful generalization of planarity to 3D, which is 
+<a href="https://en.wikipedia.org/wiki/Linkless_embedding">linkless embeddings</a>.</p>
+
+<p>A linkless embedding, is an embedding of a graph in 3D such that no two 
+cycles are “linked”. I found no easy way to describe this notion with words
+so I’ll just make a drawing (the important part is highlighted in yellow).</p>
+
+<p><img src="../assets/linked-cycles.png" alt="" class="center-image" width="70%" /></p>
+
+<p>I discovered this notion (along with other things) in the blog post
+<a href="https://cp4space.wordpress.com/2013/09/06/ten-things-you-possibly-didnt-know-about-the-petersen-graph/">Ten things you (possibly) didn’t know about the petersen graph</a>. 
+Petersen graph, and in general the 
+<a href="https://en.wikipedia.org/wiki/Petersen_family">Petersen family</a> are 
+archetypes of graphs that do <em>not</em> have a linkless embedding. 
+One of these graphs is $K_6$, the clique on 6 vertices. 
+Below is an attempt at building a linkless embedding for $K_6$, that 
+unsurprizingly fails.</p>
+
+<p><img src="../assets/K6-construction.png" alt="" class="center-image" width="80%" /></p>
+<p align="center"><small><i>
+Constructing a $K_6$ little by little. First the gray edges (the clique 
+minus two matchings), then the orange edges (one matching) and then the 
+blue edges (the other matching).
+</i></small></p>
+
+<p><img src="../assets/K6-linked.png" alt="" class="center-image" width="50%" /></p>
+<p align="center"><small><i>
+The same embedding, but now with two linked cycles highlighted.
+</i></small></p>
+
+<h2 id="pointer-to-jcraalma">Pointer to JCRAALMA</h2>
+
+<p>A few weeks ago was the second edition of 
+<a href="https://www.lirmm.fr/~goncalves/pmwiki/index.php?n=Main.HomePage">JCRAALMA</a>
+a French 3-days workshop (in English) on a graph theory topic. This 
+year the topic was width parameters (treewidth, cliquewidth, and all their 
+friends). 
+Because I had to prepare for a job interview I didn’t attend, but I plan 
+to catch up in the months to come. The videos are available on
+<a href="https://webconf.u-bordeaux.fr/b/mar-pmc-ht6">that webpage</a>.</p>
+
+<p>Actually I didn’t attend last year either, but I learned a lot from the few 
+recorded talks I watched. (The next two notes come from the first 15 minutes
+of the <a href="https://visio.u-bordeaux.fr/playback/presentation/2.0/playback.html?meetingId=2f0650b79e14fde9ea24e2530b31c59a0ced0d87-1590392967834">first talk</a> by 
+<a href="https://gjoret.be/">Gwenaël Joret</a>.)</p>
+
+<p>I think the format is very nice: around 10 one-hour online talks, spread 
+on three days, with a meaningful schedule (a precise topic per day, and 
+increasing difficulty, starting from scratch in the first talk and finishing 
+with cutting-edge research).</p>
+
+<h2 id="small-separators--small-treewidth">Small separators = small treewidth</h2>
+
+<p>If you know the notion of 
+<a href="https://en.wikipedia.org/wiki/Treewidth">treewidth</a>, you 
+probably know that having a small treewidth implies having a small (balanced) 
+separator.</p>
+
+<p>You might not know that in some sense the converse is also true. 
+Dvořák and Norin proved (<a href="https://arxiv.org/pdf/1408.3869.pdf">paper</a>) that
+if every subgraph of a graph $G$ has a balanced separator of size $a$, then 
+$G$ has treewidth at most $15a$.</p>
+
+<h2 id="bakers-technique-for-peeling-planar-graphs">Baker’s technique for peeling planar graphs</h2>
+
+<p><a href="https://en.wikipedia.org/wiki/Baker%27s_technique">Baker’s techniques</a> 
+(named after <a href="https://en.wikipedia.org/wiki/Brenda_Baker">Brenda Baker</a>) is
+a way to decompose planar graphs. Basically it’s about peeling the graph 
+like an onion, by iteratively removing layers.</p>
+
+<p>Let’s make an example. Consider the following graph.</p>
+
+<p><img src="../assets/baker-technique-1.png" alt="" class="center-image" width="70%" /></p>
+
+<p>The first layer is the nodes that are on the outerface, plus the edges 
+between these nodes. For the next steps, we can forget about the edges that 
+have exactly one endpoint in the layer (depicted in light gray in the picture).</p>
+
+<p><img src="../assets/baker-technique-2.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Now we repeat the process until every node is in a layer.</p>
+
+<p><img src="../assets/baker-technique-3.png" alt="" class="center-image" width="50%" />
+<img src="../assets/baker-technique-4.png" alt="" class="center-image" width="50%" />
+<img src="../assets/baker-technique-5.png" alt="" class="center-image" width="50%" />
+<img src="../assets/baker-technique-6.png" alt="" class="center-image" width="50%" /></p>
+
+<p>Now how to use this decomposition? The idea is that removing any layer 
+divides the graph into two components: the part strictly outside the layer, 
+and the part strictly inside. Then you can for example design approximation
+algorithms of the following form:</p>
+
+<ul>
+  <li>remove a layer every $k$ layers, which creates a collection of groups of 
+$(k-1)$ consecutive layers (here we put back the edge between these layers).
+For example if we remove the green layer we get:</li>
+</ul>
+
+<p><img src="../assets/baker-technique-7.png" alt="" class="center-image" width="70%" /></p>
+
+<ul>
+  <li>solve optimally the problem on each groups of layers</li>
+  <li>add back the removed layers, and fix some things if needed.</li>
+</ul>
+
+<p>The idea is that if we are careful, we do not loose too much by forgetting
+about some layers, and solving the problem optimally on the groups of 
+layers is not too hard because these have a constrained 
+structure (small treewidth, k-outerplanar, etc.).</p>
+
+<h2 id="graph-burning">Graph burning</h2>
+
+<p>I saw <a href="https://arxiv.org/pdf/2003.07746.pdf">a preprint</a> on the arxiv about 
+“graph burning”, and it made me curious. Graph burning is the following 
+process. You have time steps, and at each time-step:</p>
+
+<ul>
+  <li>you can choose an arbitrary vertex to burn</li>
+  <li>a vertex that has burned before burns its neighbors.</li>
+</ul>
+
+<p><img src="../assets/graph-burning-1.png" alt="" class="center-image" width="60%" />
+<img src="../assets/graph-burning-2.png" alt="" class="center-image" width="60%" />
+<img src="../assets/graph-burning-3.png" alt="" class="center-image" width="60%" />
+<img src="../assets/graph-burning-4.png" alt="" class="center-image" width="60%" /></p>
+
+<p>The burning number of a graph is the minimum number of steps before the 
+whole graph is burned (this the optimal sequence of “external burns”).</p>
+
+<p>A nice exercise is to prove that the burning number of an $n$-node path is 
+(around) $\sqrt{n}$.</p>
 
 
   </div>

@@ -87,99 +87,89 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/small-ID-2">
-        The small-ID technique (2)
+      <a href="/small-ID-3">
+        The small-ID technique (3)
       </a>
     </h1>
 
-    <span class="post-date">10 Jun 2021</span>
+    <span class="post-date">11 Jun 2021</span>
 
-    <p>This is the second post of a series about the small-ID techniques (also 
-known as speed-up technique, simulation technique or gap technique, and not 
+    <p>This is the third post of a series about the small-ID techniques (also 
+known as speed-up technique, simulation technique, gap technique, and not 
 to be confused with the round-elimination technique). 
 The first post is <a href="https://discrete-notes.github.io/small-ID-1">here</a>.</p>
 
-<p>In this post, we will study the case of cycles in details. We do not 
-optimize the construction because the goal is to build intuition for the 
-general case, not to get the best results for cycles.</p>
+<p>In this post, we tackle the general case.</p>
 
-<h2 id="coloring-algorithm-and-setting">Coloring algorithm and setting</h2>
+<h2 id="letsstop-lying-and-be-precise">Let’s stop lying and be precise</h2>
 
-<p>We will use the following coloring theorem of Linial, for graphs of
-maximum degree $\Delta$.</p>
+<p>The idea of lying to the nodes that we have used in the previous posts is 
+good to grasp the idea of the technique, but what does it really mean? 
+We can simply say that all the identifiers are encoded on the same number 
+of bits $\ell$, and that the algorithm takes this size into account. 
+Then its complexity is a function of $\ell$ and of the degree, 
+which are two parameters that it can access locally. 
+In general, as $\ell$ is $\log n$ (where $n$ is the size of the network), 
+we write the complexity as a function of $n$, but here it is better to 
+write the complexity of the algorithm as $f(\Delta)+g(\ell)$.</p>
 
-<p><strong>Theorem:</strong> There exists a distributed algorithm $L$ that computes a 
-$(\beta \Delta^2)$-coloring in time at most $\log^{\ast}n$, with $\beta$ a constant.</p>
+<h2 id="computingsmall-ids">Computing small IDs</h2>
 
-<p>We consider a cycle of $n$ nodes. The LCL we look at has verification 
-radius $r$. We assume that we have an algorithm $A$ in time $g(n)$, 
-where $g$ is not constant, and not too large either (we will precise this later).</p>
+<p>Just as in the previous post, we compute a coloring at some 
+distance $d$, by building the $d$-product of the original graph, and
+running $L$ on that graph.</p>
 
-<h2 id="computing-small-ids">Computing small-IDs</h2>
+<p>We get a $\beta (\Delta^d)^2$ coloring. This corresponds to IDs on 
+$\ell’=2d \log \Delta + \log \beta$ bits.</p>
 
-<p>Let’s say that we want to compute small-IDs such that no two vertices 
-$u$ and $v$ at distance at most $d$ have the same small-ID, for some $d$.</p>
+<h2 id="playing-with-the-parameters">Playing with the parameters</h2>
 
-<p>To compute small-IDs that are distinct up to distance $d$, we will use the 
-coloring algorithm of the theorem above. Every node will gather its 
-neighborhood at distance $d$, and will locally build a virtual graph where
-all these nodes are its neighbors. That is, the nodes simulate the 
-$d$-product $G^d$ of the original graph $G$.
-Note that in $G^d$ the degree of every node is $2d$.
-In the picture below, $d=3$.</p>
+<p>Just like in the previous post, we want to ensure that with the small-IDs, 
+the algorithm will not look further than its $d$-neighborhood. 
+Here this translates into:</p>
 
-<p><img src="../assets/produit-1.png" alt="" class="center-image" width="90%" /></p>
+\[2(r+f(\Delta)+g(\ell'))\leq d.\]
 
-<p>In the virtual graph $G^d$, running $L$ takes $\log^{\ast}n$ time and 
-gives us a $\beta (2d)^2$-coloring. 
-Now, in $G$, this coloring is a proper coloring at distance $d$, and each 
-step of the computation in the virtual graph takes $d$ rounds, thus we 
-get this coloring in $d \log^{\ast}n$ time.</p>
+<p>We cannot hope to have this technique work above $\log_{\Delta} n$, because 
+the algorithm might see the whole graph in that time. 
+In terms of ID size, this basically means that $g$ is at most linear in $\ell$.
+Let’s assume that $g$ is bounded from above by the following expresion:</p>
 
-<p><img src="../assets/produit-2.png" alt="" class="center-image" width="90%" /></p>
+\[g(\ell) \geq  \frac{\epsilon \ell}{\log \Delta},\]
 
-<h2 id="relation-between-the-parameters">Relation between the parameters</h2>
+<p>where $\epsilon$ is a constant to be tunes later.</p>
 
-<p>Here is the problem we want to avoid: we tell the algorithm that it works 
-in a graph of size $k$, but when the algorithm looks at distance 
-g(k), it sees two identical small-ID, because we have not taken $d$ large enough.
-The problem is that if we increase $d$, then we increase the identifier range,
-then we increase the size $k$ we announce. Thus we need to be careful about the
-$k$ and $d$ we use.</p>
+<p>Now by plugging the $\ell’$ we got, we have:</p>
 
-<p>We claim that for a $k$-coloring at distance $d$, it is sufficient to 
-ensure that $2(r+g(k))\leq d$. 
-Suppose that the inequality holds, and consider a node $u$. All the 
-nodes in its $r$-neighborhood, that is the nodes it needs to check for the 
-LCL verification, have their $g(k)$-neighborhood inside the same ball 
-of diameter $d$, thus inside a ball where no small-ID is used twice. 
-For every node, its $r$-neighborhood is correct, thus the solution is 
-globally correct.</p>
+\[2\left(r+f(\Delta)+\frac{\epsilon 2d \log \Delta + \log \beta}{\log \Delta}\right)\leq d\]
 
-<p><img src="../assets/grd.png" alt="" class="center-image" width="60%" /></p>
+<p>Because $\log \Delta \geq 1$, it is sufficient to 
+have:</p>
 
-<p>Now, as we use $\beta (2d)^2$ colors, the smallest $k$ we can claim is
-$\beta (2d)^2$.
-Thus we want $2(r+g(\beta 4d^2))\leq d$. 
-Let’s make our life easy and make this happen by assuming:
-$g(n)\leq \frac{\sqrt{n}}{4\sqrt{\beta}}-r$. (This is for large enough $n$.)</p>
+\[2(r+f(\Delta)+\epsilon(2d+ \log \beta))\leq d.\]
+
+<p>That is:</p>
+
+\[2r+2f(\Delta)+2\epsilon\log \beta \leq d(1-4\epsilon).\]
+
+<p>Now to make this work, we need $d$ to contain some $f(\Delta)$, $r$ and 
+$\log \beta$.</p>
+
+<p>By choosing: $d=4r + 4f(\Delta)+\frac{1}{2}\log \beta$, and 
+$\epsilon = \frac{1}{8}$, the inequality holds.</p>
 
 <h2 id="conclusion">Conclusion</h2>
 
-<p>So what do we get with this trick? If you have an algorithm whose complexity 
-is between $d \log^{\ast}n$ and $\frac{\sqrt{n}}{2\sqrt{\beta}}-r$, then you can 
-speed it up to $O(d \log^{\ast}n)$:
-compute the coloring at distance $d$ in time 
-$d \log^{\ast}n$ and then run the orginal algorithm that works for size 
-$\beta (2d)^2$ in time $g(\beta (2d)^2)\leq d$.
-In other words, there is no LCL problem on the 
-cycle whose optimal complexity is between these two functions. (Actually the 
-square root is an artefact here: the right answer is that there is nothing
-between $\Theta(\log^{\ast}n)$ and $\Theta(n)$.)</p>
+<p>If we have an algorithm in time at most $f(\Delta)+\frac{1}{8}\log_{\Delta}n$
+for some LCL, then there is an algorithm that does the same job, in time 
+$O(f(\Delta)\log^{\ast}n)$. 
+From a higher perspective, this means that for LCLs in bounded degree 
+graphs, there is no problem whose complexity is between 
+$\Theta(\log^{\ast}n)$ and $\Theta(\log n)$, i.e. there is a gap.</p>
 
-<p>In the next post, we’ll see the full result for graph of bounded degree.</p>
-
-<p>$\rightarrow$ <a href="https://discrete-notes.github.io/small-ID-3">Next post of the series</a></p>
+<p>For a broad overview of the landscape of locality, included such gaps, 
+check <a href="https://www.youtube.com/watch?v=Z3-GhX4a4cU">this talk</a> by 
+Jukka Suomela.</p>
 
 
   </div>

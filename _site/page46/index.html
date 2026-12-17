@@ -87,162 +87,174 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/indistinguishability-tools">
-        Tools for indistinguishability proofs
+      <a href="/secretary-techniques">
+        Impossibility proof techniques&#58; from distributed to online
       </a>
     </h1>
 
-    <span class="post-date">02 Feb 2022</span>
+    <span class="post-date">12 Mar 2022</span>
 
-    <p>One of my areas of research is the study of algorithms that are 
-distributed (in space but also in time), and that are local, in the sense
-that the decisions are based on a partial view of the system/input. 
-In this area (at least for distributed graph algorithms), a standard
-technique is <em>indistinguishability</em>. 
-The proofs using this technique often end up using some combinatorics 
-results, and working on such a proof recently I had to expand my 
-combinatorics toolbox.
-The purpose of this post is to give an intuition of the
-indistinguishability technique, and to list a few results that are 
-useful to me.</p>
+    <p>Last year, I wrote 
+<a href="https://discrete-notes.github.io/teaser-secretary">a teaser</a> about our 
+SODA paper 
+<a href="https://perso.liris.cnrs.fr/lfeuilloley/publications/secretary.html">The secretary problem with independent sampling</a>
+(joint work with 
+<a href="https://www.dii.uchile.cl/~jcorrea/">José Correa</a>, 
+<a href="https://sites.google.com/view/andres-cristi">Andres Cristi</a>,
+<a href="https://sites.google.com/view/timoosterwijk/">Tim Oosterwijk</a>,
+and <a href="https://www.gs.tum.de/en/adone/participating-researchers/tsigonias-dimitriadis-alexandros/">Alexandros Tsigonias-Dimitriadis</a>).
+Today, I’d like show how we could transfer a bunch of 
+ideas from distributed computing to 
+online computing to prove impossibility results. 
+This is not a complete proof, but an overview of the techniques.</p>
 
-<h2 id="lets-start-with-a-jigsaw-puzzle">Let’s start with a jigsaw puzzle</h2>
+<h2 id="the-problem">The problem</h2>
 
-<p>Suppose we want to design a jigsaw puzzle that only leads to 
-configurations that are “waves”, like this one:</p>
+<p>The problem is an extension of the classic <a href="Secretary problem">secretary problem</a>:</p>
 
-<p><img src="../assets/puzzle-serpentin-1.png" alt="" class="center-image" width="80%" /></p>
+<ul>
+  <li>An adversary chooses a set of $n$ numbers and orders them.</li>
+  <li>Then, for each number independently: with probability $p$, it joins the 
+<em>sample set</em> ; and with probability $(1-p)$, it joins the <em>online set</em>.</li>
+  <li>The player is given $n$ and the sample set.</li>
+  <li>The numbers of the online set are presented one by one to the player, 
+in the order chosen by the adversary.</li>
+  <li>The player wins, if and only if, she stops on the maximum of the online
+set.</li>
+</ul>
 
-<p>Suppose that you have designed the pieces in such a way that not 
-only the configuration above works, but also this one:</p>
+<p>See the <a href="https://discrete-notes.github.io/teaser-secretary">teaser post</a>
+for the origin of this problem, and the other variant, where the order is 
+random and not adversarial.</p>
 
-<p><img src="../assets/puzzle-serpentin-2.png" alt="" class="center-image" width="80%" /></p>
+<h2 id="context">Context</h2>
 
-<p>Now, there is a problem: by using only connections that already appeared 
-in the two waves above (thus that are “correct”), we can create following
-configuration, that is not a wave, but a circle.</p>
+<p>Quite early in our study of the problem, we realized that a simple threshold
+algorithm (the most common type of algorithm for secretary-like problems)
+seemed optimal. Unfortunately, the classic approach in this area to prove 
+optimality, which consists in proving that one can restrict attention to a 
+specific set of algorithms, would not work with the sampling extension.</p>
 
-<p><img src="../assets/puzzle-cycle.png" alt="" class="center-image" width="30%" /></p>
+<p>We proved that the algorithm was indeed optimal, following a 
+completely different paths: we showed an upper bound on the optimal 
+performance, and that bound happened to match the performance of the 
+threshold algorithm.</p>
 
-<p>Here, it is not possible to create pieces that would work
-with both wave instances, but not with the circle.</p>
+<p>I will now list a few ideas of this upper proof.</p>
 
-<p>A way to see this is that, if we want to allow waves with these color 
-patterns, but no circles, then we need more global rules than just “this 
-pieces fits with this one”. 
-For example, we could specify that there cannot be three pieces
-in a row that have the “same curvature” (eg after two hill-shaped pieces, 
-we want a valley-shaped piece).</p>
+<h2 id="playing-with-parameters">Playing with parameters</h2>
 
-<p>This is an example of a 
-global properties that cannot be reduced to a collection of 
-very local properties. 
-In other words, with only a “local view”, one cannot distinguish between correct 
-configurations and incorrect configurations.</p>
+<p>A classic assumption in secretary-type problems is that the player 
+knows the length $n$ of the sequence. This can be questionned, since in 
+real life one might not know this length, but it prevents silly 
+counter-examples, <em>e.g.</em> when there is only one number.</p>
 
-<h2 id="indistinguishability-for-algorithms">Indistinguishability for algorithms</h2>
+<p>To make our life easier, we tried to 
+remove the assumption that the player knows $n$, and checked what would 
+happen. Note that since we have the sampling set
+(and know the sampling probability $p$), we still have some estimate of 
+$n$.</p>
 
-<p>The idea of indistinguishability proofs is basically the one above. 
-If the algorithm is too local (= does not see enough of the system), then 
-it cannot lead to correct decisions on all instances. 
-Or more specifically, we can design a set of instances, such that if the 
-algorithm is correct on these instances, then it will be incorrect on 
-another instance. 
-This is easier to get with decision problems: because of locality, 
-accepting a set of <em>yes</em>-instances will automatically lead to also 
-accepting a <em>no</em>-instance.</p>
+<p>This idea of playing with the assumptions regarding the knowledge of the 
+parameters is common in distributed computing, where one might assume
+(or not) that the nodes know the size of the network, the maximum degree, etc.</p>
 
-<p>The jigsaw example above can be translated into a more serious 
-distributed graph algorithm lower bound. Suppose that you consider 
-a directed network where the nodes have identifiers, and the nodes want to check 
-that the network is a directed path. We want this verification to be 
-very local, thus we restrict ourselves to algorithms where every node 
-looks at its successor (if it has one), and either stays silent, or 
-raises an alarm saying “this is not a path!”. Can such an algorithm 
-exist? No. 
-Indeed, on the instances $(0,1,2,3,4,5,6,7,8,9,10,11)$ and 
-$(0,2,5,8,3,6,9,4,7,10,1,11)$ every node has to stay silent, 
-which implies that on the cycle $(1,2,5,6,9,10,1)$ every node will stay 
-silent, although at least one should raise the alarm.</p>
+<p>Also, we assume for now that $p=1/2$, and that the algorithm must be deterministic.</p>
 
-<p>This is a simplistic example, but the same idea can work for much more 
-subtle properties.</p>
+<h2 id="more-structured-instances-and-reduction">More structured instances and reduction</h2>
 
-<h2 id="defining-a-meta-graph">Defining a meta-graph</h2>
+<p>A second idea that is common in the distributed computing community is 
+to consider the easiest (and maybe quite artificial) problem we cannot solve, 
+solve it, and then generalize little by little.
+Here the idea was to make the simplifying assumption, that the adversary 
+does not chose the ordering of the numbers: they are presented in increasing 
+order. 
+If the player knew the length of the sequence, then this would be trivial, 
+since the maximum is the last value. 
+But without this knowledge, it’s not so easy.</p>
 
-<p>A classic way to derive proofs by indistinguishability is to consider 
-a meta-graph where the nodes are all the local views (and possibly the 
-decisions of the algorithm on this view), and to put an edge between 
-two nodes that correspond to views that are adjacent in some correct 
-configuration.</p>
+<p>The problem becomes equivalent to what I call the “Last yellow card game”:</p>
 
-<p>For example, in the jigsaw puzzle, one could have one node for every 
-piece, and add an oriented edge between two pieces that can follow one 
-another in a correct wave. 
-Now, we could derive the contradiction from this graph: if we put the 
-edges that correspond to our two example waves in this graph, then it
-is not acyclic anymore, and by creating the instance that corresponds to 
-a cycle, we create an incorrect configuration where everything is fine 
-locally.</p>
+<ul>
+  <li>There are $n$ cards, where $n$ is unknown to the player.</li>
+  <li>There is a deck of $n$ cards, and each of them is yellow with 
+probability 0.5 or orange with probability 0.5.</li>
+  <li>The player is given the total number of orange cards.</li>
+  <li>The cards are revealed one by one, and the player should stop 
+on the last yellow card.</li>
+</ul>
 
-<h2 id="handy-extremal-combinatorics-tools">Handy extremal combinatorics tools</h2>
+<p><img src="../assets/yellow-card.png" alt="" class="center-image" width="70%" /></p>
 
-<p>In real life, one might have to work quite
-hard to prove that the meta-graph contains a sub-structure that corresponds
-to an incorrect configuration.</p>
+<h2 id="identifiying-indistinguishability-situations">Identifiying indistinguishability situations</h2>
 
-<p>A useful result is the following:</p>
+<p>As mentioned in the 
+<a href="https://discrete-notes.github.io/indistinguishability-tools">previous post</a>,
+indistinguishabilty is a classic technique in distributed computing. 
+It consists in finding two situations in which the algorithm should make 
+different decisions to be correct, but cannot, because it has the same 
+view of the system. Here is how we can adapt this technique to our setting.</p>
 
-<p><strong>Theorem (<a href="https://www.sciencedirect.com/science/article/pii/0095895674900525?via%3Dihub">Bondy, Simonovits</a>)</strong>
-Any graph on $n$ vertices with at least $100kn^{1+1/k}$ edges contains
-a cycle of length $2\ell$, for every integer $\ell \in [k,kn^{1/k}]$.</p>
+<p>Consider two instances of the game:</p>
+<ul>
+  <li>Instance 1: the sequence of cards is yellow, yellow, orange.</li>
+  <li>Instance 2: the sequence of cards is yellow, orange.</li>
+</ul>
 
-<p>For example, in 
-<a href="https://www.theoryofcomputing.org/articles/v012a019/">this paper</a> by 
-Göös and Suomela, one first proves that considering enough <em>yes</em>-instances
-leads to a large number of edges in the meta-graphs, and then use the 
-result above to conclude.</p>
+<p>At the beginning of game the player cannot distinguish between these 
+instances: she does not know the length, and for both instances, she knows 
+that there is one orange card in the sequence, and that the first 
+card is yellow. 
+Then, either in this situation she decides to stop, in which case she
+ wins in Instance 2, but looses in Instance 1, or she decides to 
+continue and then looses in Instance 2, and maybe wins in Instance 1 
+(if she stop on the second yellow card).</p>
 
-<p>In other contexts, one may be interested in substructures that are not
-cycles. Fortunately, there is a huge literature on this type of problems, 
-sometimes called Turán-type theorems (see
-<a href="https://en.wikipedia.org/wiki/Tur%C3%A1n_number">Turán numbers</a>).</p>
+<p>In other words, these instances are in conflict: no algorithm can win in 
+both.</p>
 
-<p>For example, if you look for a complete bipartite graph in a graph that is itself
-bipartite, then the right pointer is 
-<a href="https://en.wikipedia.org/wiki/Zarankiewicz_problem">Zarankiewicz problem</a>, 
-and one upper bound is given by the Kővári–Sós–Turán theorem.</p>
+<h2 id="building-a-conflict-graph">Building a conflict graph</h2>
 
-<h2 id="one-more-tool-about-set-intersections">One more tool about set intersections</h2>
+<p>One of the classic results in distributed graph algorithms is the 
+$\Omega(\log^*n)$ lower bound of Linial for coloring. The proof of Linial
+consists in building a meta-graph, where every vertex represents a neighborhood 
+at some distance $d$ in the original graph, and then to study this graph. 
+We use the same type of idea.</p>
 
-<p>In the proof I wanted to do, every edge had a set of colors, and in order 
-to use the Kővári–Sós–Turán bound, I needed to prove that there was a pair of 
-colors such that the edges having both colors formed a large enough 
-set.</p>
+<p>We build an infinite graph, where the vertices are all the possible 
+instances (that is, all the sequences of orange and yellow). The edges
+represent the conflicts between the instances. 
+For example, on the 
+picture below, we can see an edge between yellow-orange and yellow-yellow-orange. 
+(The picture does not show all the edges of the graph, only the 
+ones between instances of consecutive size.)</p>
 
-<p>In the end, what I needed was a result saying that for a ground set of a
-given size, if there are many sets, and that every set is large enough, 
-then there must be two sets with a large enough intersection.</p>
+<p><img src="../assets/conflict-graph.png" alt="" class="center-image" width="70%" /></p>
 
-<p>I struggled more than expected, but finally found the following lemma.</p>
+<p>Now, the key property is that for any algorithm $A$, the instances where 
+$A$ succeeds form an independent of the graph, because of the 
+indistinguishability argument.</p>
 
-<p><strong>Theorem (Corrádi):</strong> Let $A_1, …, A_N$ be $r$-element sets and $X$
-be their union, if $|A_i \cap A_j| \leq k$, for every $i \neq j$, then:</p>
+<p>We study the structure of the graph (which takes a few pages), and prove 
+upper bounds on the size of such independent sets, which translates directly
+into upper bounds on the performance of any algorithm.
+(The performance is measured as the minimum on $n$ of the probability of
+winning on instances of size $n$, which is why it is meaningful to consider the 
+instances ordered by size.)</p>
 
-<p>\(\mid X \mid \geq \frac{r^2N}{r+(N-1)k}\).</p>
+<h2 id="generalizing">Generalizing</h2>
 
-<p>For the anecdote, I first found the lemma mentionned in these 
-<a href="https://homes.cs.washington.edu/~anuprao/pubs/CSE599sExtremal/lecture3.pdf">lecture notes</a>,
-where it is connected to 
-<a href="https://en.wikipedia.org/wiki/Pseudorandom_generator">pseudorandom generators</a>, 
-with a proof but no citation. Then I discovered that there was a wikipedia
-article about this, <a href="https://de.wikipedia.org/wiki/Lemma_von_Corr%C3%A1di">but only German</a>. 
-I could use the references and find the book 
-<a href="https://www.mathematik.uni-muenchen.de/~kpanagio/draft.pdf">Extremal Combinatorics</a>
-by Stasys Jukna, from which I took the formulation above.</p>
+<p>Now that we have the result for the modified problem, with unknown length
+and increasing order, we have to go back to the original setting. 
+We do this by considering that the adversary chooses some secret time 
+$k$, and put numbers in increasing order until $k$, and then chooses only 
+low numbers like the picture below. It is easy to see that this simulates 
+the previous case.</p>
 
-<p><em>Thanks to Fabien Dufoulon for catching many typos in a first version of 
-this post..</em></p>
+<p><img src="../assets/reduction-increasing.png" alt="" class="center-image" width="90%" /></p>
+
+<p>Removing the assumption that the algorithm is deterministic and that 
+$p=1/2$, only requires a more intricate analysis of the conflict graph.</p>
 
 
   </div>

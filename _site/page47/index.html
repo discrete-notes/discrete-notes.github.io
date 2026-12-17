@@ -87,174 +87,162 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/contraction-sequences">
-        Contraction sequences
+      <a href="/indistinguishability-tools">
+        Tools for indistinguishability proofs
       </a>
     </h1>
 
-    <span class="post-date">19 Nov 2021</span>
+    <span class="post-date">02 Feb 2022</span>
 
-    <p>Contraction sequences is a new point of view on some graph algorithms 
-concepts such as 
-<a href="https://en.wikipedia.org/wiki/Courcelle%27s_theorem">Courcelle’s theorem</a>. 
-It arises from the study of a new 
-parameter called <em>twinwidth</em>. 
-The paper developing the concept will appear at SODA next year, and is on 
-the arxiv <a href="https://arxiv.org/abs/2111.00282">here</a>.
-<a href="https://perso.ens-lyon.fr/edouard.bonnet/">Edouard Bonnet</a> 
-gave a talk on the topic at our 
-<a href="https://perso.liris.cnrs.fr/lfeuilloley/graph-meeting.html">local graph meeting</a> two weeks 
-ago, and this week a longer one at the 
-<a href="https://jga2021.sciencesconf.org/">French Graph and Algorithms days</a>.
-Here are some notes on the topic, following the structure of the introduction 
-of Edouard’s talk. We can find the slides of the long talk 
-<a href="https://perso.ens-lyon.fr/edouard.bonnet/talk/jga21.pdf">here</a>.</p>
+    <p>One of my areas of research is the study of algorithms that are 
+distributed (in space but also in time), and that are local, in the sense
+that the decisions are based on a partial view of the system/input. 
+In this area (at least for distributed graph algorithms), a standard
+technique is <em>indistinguishability</em>. 
+The proofs using this technique often end up using some combinatorics 
+results, and working on such a proof recently I had to expand my 
+combinatorics toolbox.
+The purpose of this post is to give an intuition of the
+indistinguishability technique, and to list a few results that are 
+useful to me.</p>
 
-<h2 id="warm-up-with-cographs">Warm-up with cographs</h2>
+<h2 id="lets-start-with-a-jigsaw-puzzle">Let’s start with a jigsaw puzzle</h2>
 
-<p>Let us start with a warm-up. We will consider a specific graph class, and a 
-simple independent set algorithm for this class.
-The <a href="https://en.wikipedia.org/wiki/Cograph">cographs</a> 
-are the graphs that can be built iteratively in the following 
-way:</p>
+<p>Suppose we want to design a jigsaw puzzle that only leads to 
+configurations that are “waves”, like this one:</p>
 
-<ul>
-  <li>A single vertex is a cograph.</li>
-  <li>The union of two cographs is a cograph.</li>
-  <li>The join of two cographs is a cograph (where a join is taking the union of 
-two graphs, plus all the edges between a vertex in the first graph and a 
-vertex in the second graph.)</li>
-</ul>
+<p><img src="../assets/puzzle-serpentin-1.png" alt="" class="center-image" width="80%" /></p>
 
-<p><img src="../assets/cograph-construction.png" alt="" class="center-image" width="90%" /></p>
+<p>Suppose that you have designed the pieces in such a way that not 
+only the configuration above works, but also this one:</p>
 
-<p>Cographs have the following property (which is actually a characterization). 
-In a cograph, every induced subgraph has at least two 
-vertices with the same neighborhood. 
-These are called <em>twins</em>. 
-More precisely, <em>true twins</em> are twins that are adjacent one to the other, 
-and <em>false twins</em> are twins that are not adjacent.</p>
+<p><img src="../assets/puzzle-serpentin-2.png" alt="" class="center-image" width="80%" /></p>
 
-<p><img src="../assets/twins-true-false.png" alt="" class="center-image" width="90%" /></p>
+<p>Now, there is a problem: by using only connections that already appeared 
+in the two waves above (thus that are “correct”), we can create following
+configuration, that is not a wave, but a circle.</p>
 
-<p>Let’s design an efficient algorithm for 
-<a href="https://en.wikipedia.org/wiki/Independent_set_(graph_theory)">maximum independent set</a> 
-using this property. 
-We will maintain a partition of the vertices, 
-and at first every vertex is in its own part of the partition. 
-In other words, there is a bag for each vertex. 
-We will maintain a maximum independent set in each bag. At the beginning, 
-every vertex is the maximum independent set of it own bag.</p>
+<p><img src="../assets/puzzle-cycle.png" alt="" class="center-image" width="30%" /></p>
 
-<p>Now, let’s take two twins of the graph. 
-We will merge their bags. 
-If the twins are false twins, then the solution is the union of the two 
-vertices. 
-If the twins are true twins, then they are linked by an edge, thus we cannot 
-take both in the solution. We chose arbitrarily one of the two vertice to
-stay in the solution. 
-For the rest of the algorithm, we will consider that we have merged these 
-vertices into one. We will call this operation a <em>contraction</em>.
-As the twins have the same neighborhood, it is easy to define the adjacency 
-of the new vertex: it is again the same neighborhood.</p>
+<p>Here, it is not possible to create pieces that would work
+with both wave instances, but not with the circle.</p>
 
-<p>Note that after the merge, we have an induced subgraph of the original 
-graph, hence the twin property still holds. We iterate the contraction operation, 
-but now in a more general context, where the twins are bags with more than 
-one vertex. 
-Let us note that each time we make a contraction we preserve the 
-following properties:</p>
+<p>A way to see this is that, if we want to allow waves with these color 
+patterns, but no circles, then we need more global rules than just “this 
+pieces fits with this one”. 
+For example, we could specify that there cannot be three pieces
+in a row that have the “same curvature” (eg after two hill-shaped pieces, 
+we want a valley-shaped piece).</p>
 
-<ul>
-  <li>If two bags $A$ and $B$ are linked by an edge in the 
-contracted graph, then every couple $(a,b) \in A\times B$ corresponds to an 
-edge in the original (uncontracted) graph.</li>
-  <li>If two bags $A$ and $B$ are not linked by an edge in the contracted graph, 
-then no couple $(a,b) \in A\times B$ corresponds to an edge in the original 
-graph.</li>
-</ul>
+<p>This is an example of a 
+global properties that cannot be reduced to a collection of 
+very local properties. 
+In other words, with only a “local view”, one cannot distinguish between correct 
+configurations and incorrect configurations.</p>
 
-<p>If we have false twins, we simply take the union of the solutions
-from the two bags to create the solution for the merged bag. 
-If we have true twins, we cannot take vertices in both bags, because of the 
-complete bipartite graph between the two bags. 
-We take the solution of the bag that has the largest solution, and erase 
-the solution from the other bag.</p>
+<h2 id="indistinguishability-for-algorithms">Indistinguishability for algorithms</h2>
 
-<p>Let’s take an example. At first, every vertex is in its part of the 
-partition.</p>
+<p>The idea of indistinguishability proofs is basically the one above. 
+If the algorithm is too local (= does not see enough of the system), then 
+it cannot lead to correct decisions on all instances. 
+Or more specifically, we can design a set of instances, such that if the 
+algorithm is correct on these instances, then it will be incorrect on 
+another instance. 
+This is easier to get with decision problems: because of locality, 
+accepting a set of <em>yes</em>-instances will automatically lead to also 
+accepting a <em>no</em>-instance.</p>
 
-<p><img src="../assets/cographe-algo-1.png" alt="" class="center-image" width="50%" /></p>
+<p>The jigsaw example above can be translated into a more serious 
+distributed graph algorithm lower bound. Suppose that you consider 
+a directed network where the nodes have identifiers, and the nodes want to check 
+that the network is a directed path. We want this verification to be 
+very local, thus we restrict ourselves to algorithms where every node 
+looks at its successor (if it has one), and either stays silent, or 
+raises an alarm saying “this is not a path!”. Can such an algorithm 
+exist? No. 
+Indeed, on the instances $(0,1,2,3,4,5,6,7,8,9,10,11)$ and 
+$(0,2,5,8,3,6,9,4,7,10,1,11)$ every node has to stay silent, 
+which implies that on the cycle $(1,2,5,6,9,10,1)$ every node will stay 
+silent, although at least one should raise the alarm.</p>
 
-<p>Then we contract 1 and 2, which are false twins. And then 4 and 5, which are
-true twins. In the first case, we keep both vertices in the solution. 
-In the second case, we have to chose, and we keep 4 (arbitrarily).</p>
+<p>This is a simplistic example, but the same idea can work for much more 
+subtle properties.</p>
 
-<p><img src="../assets/cographe-algo-2.png" alt="" class="center-image" width="50%" /></p>
+<h2 id="defining-a-meta-graph">Defining a meta-graph</h2>
 
-<p>Next, we merge 4+5 with 6, which are false twin bags, and keep both solutions.</p>
+<p>A classic way to derive proofs by indistinguishability is to consider 
+a meta-graph where the nodes are all the local views (and possibly the 
+decisions of the algorithm on this view), and to put an edge between 
+two nodes that correspond to views that are adjacent in some correct 
+configuration.</p>
 
-<p><img src="../assets/cographe-algo-3.png" alt="" class="center-image" width="50%" /></p>
+<p>For example, in the jigsaw puzzle, one could have one node for every 
+piece, and add an oriented edge between two pieces that can follow one 
+another in a correct wave. 
+Now, we could derive the contradiction from this graph: if we put the 
+edges that correspond to our two example waves in this graph, then it
+is not acyclic anymore, and by creating the instance that corresponds to 
+a cycle, we create an incorrect configuration where everything is fine 
+locally.</p>
 
-<p>Then 3 and 4+5+6, which are true twins, and here we chose to keep the 
-solution of 4+5+6, because it is larger.</p>
+<h2 id="handy-extremal-combinatorics-tools">Handy extremal combinatorics tools</h2>
 
-<p><img src="../assets/cographe-algo-4.png" alt="" class="center-image" width="50%" /></p>
+<p>In real life, one might have to work quite
+hard to prove that the meta-graph contains a sub-structure that corresponds
+to an incorrect configuration.</p>
 
-<p>Finally, we merge  4+5+6 with 1+2, and keep the solution of the left side.
-The outcome is a maximum independent set.</p>
+<p>A useful result is the following:</p>
 
-<p><img src="../assets/cographe-algo-5.png" alt="" class="center-image" width="50%" /></p>
+<p><strong>Theorem (<a href="https://www.sciencedirect.com/science/article/pii/0095895674900525?via%3Dihub">Bondy, Simonovits</a>)</strong>
+Any graph on $n$ vertices with at least $100kn^{1+1/k}$ edges contains
+a cycle of length $2\ell$, for every integer $\ell \in [k,kn^{1/k}]$.</p>
 
-<h2 id="contractions-for-general-graphs">Contractions for general graphs</h2>
+<p>For example, in 
+<a href="https://www.theoryofcomputing.org/articles/v012a019/">this paper</a> by 
+Göös and Suomela, one first proves that considering enough <em>yes</em>-instances
+leads to a large number of edges in the meta-graphs, and then use the 
+result above to conclude.</p>
 
-<p>Cographs have this very nice structure that two bags are either linked by 
-nothing or by a complete bipartite graph. 
-In general graphs, it is not possible to define a contraction sequence 
-with such strong constraints. 
-The general notion of contraction sequence uses three types of edges between 
-bags: edges, that correspond to complete bipartite graphs, non-edges, which
-correspond to “no edge”, and red edges which correspond to cases where there 
-are some edges, but not all of them.
-At a given step of the sequence, the red graph is the graph of the red edges.
-Below is an example of a contracted graphs, with some red edges, and what
-the partition looks like on the original graph.</p>
+<p>In other contexts, one may be interested in substructures that are not
+cycles. Fortunately, there is a huge literature on this type of problems, 
+sometimes called Turán-type theorems (see
+<a href="https://en.wikipedia.org/wiki/Tur%C3%A1n_number">Turán numbers</a>).</p>
 
-<p><img src="../assets/contraction-2.png" alt="" class="center-image" width="70%" /></p>
+<p>For example, if you look for a complete bipartite graph in a graph that is itself
+bipartite, then the right pointer is 
+<a href="https://en.wikipedia.org/wiki/Zarankiewicz_problem">Zarankiewicz problem</a>, 
+and one upper bound is given by the Kővári–Sós–Turán theorem.</p>
 
-<p>A cograph is then a graph that admits a (general) contraction sequence with
-no red edge. More generally by putting constraints on the successive red 
-graphs given by the sequence, we can redefine several interesting notions.</p>
+<h2 id="one-more-tool-about-set-intersections">One more tool about set intersections</h2>
 
-<p>For example, consider the maximum degree of the red graph in the sequence. 
-The minimum such value (over all sequences) is equal to the twinwidth of 
-the graph. 
-Other examples are the size of red components, which is related to
-rankwidth, and the number of red edges, which is related to the 
-linear rankwidth.</p>
+<p>In the proof I wanted to do, every edge had a set of colors, and in order 
+to use the Kővári–Sós–Turán bound, I needed to prove that there was a pair of 
+colors such that the edges having both colors formed a large enough 
+set.</p>
 
-<h2 id="algorithmic-consequences">Algorithmic consequences</h2>
+<p>In the end, what I needed was a result saying that for a ground set of a
+given size, if there are many sets, and that every set is large enough, 
+then there must be two sets with a large enough intersection.</p>
 
-<p>Contraction sequences is a good framework to design algorithms: one “just” 
-has to prove that taking one step of the sequence does not take too much 
-time. 
-Very very roughly if the size/size-of-connnected-component/degree of the 
-red graph is small, then it means that for many contractions, things are 
-easy, like for cographs. 
-When there are red edges, then we might need to do complicated things. 
-It is fairly natural to expect FPT-flavored results parameterized by a
-measure of the red edges.</p>
+<p>I struggled more than expected, but finally found the following lemma.</p>
 
-<p>Contraction sequences can be used to get a new proof of Courcelle’s theorem.
-Remember that Courcelle’s theorem basically says that any problem that
-can be described by a logical formula of some type (a 
-<a href="https://en.wikipedia.org/wiki/Logic_of_graphs">graph MSO formula</a>), 
-of length $l$, can be 
-solved in time $O(f(l,t).n)$, in a graph of treewidth $t$ and size $n$, 
-where $f$ is an arbitrary function. 
-The idea of the proof is that one can maintain at each step which formulas 
-are true in each bag, just like we kept a correct independent set in 
-the case of cographs.</p>
+<p><strong>Theorem (Corrádi):</strong> Let $A_1, …, A_N$ be $r$-element sets and $X$
+be their union, if $|A_i \cap A_j| \leq k$, for every $i \neq j$, then:</p>
+
+<p>\(\mid X \mid \geq \frac{r^2N}{r+(N-1)k}\).</p>
+
+<p>For the anecdote, I first found the lemma mentionned in these 
+<a href="https://homes.cs.washington.edu/~anuprao/pubs/CSE599sExtremal/lecture3.pdf">lecture notes</a>,
+where it is connected to 
+<a href="https://en.wikipedia.org/wiki/Pseudorandom_generator">pseudorandom generators</a>, 
+with a proof but no citation. Then I discovered that there was a wikipedia
+article about this, <a href="https://de.wikipedia.org/wiki/Lemma_von_Corr%C3%A1di">but only German</a>. 
+I could use the references and find the book 
+<a href="https://www.mathematik.uni-muenchen.de/~kpanagio/draft.pdf">Extremal Combinatorics</a>
+by Stasys Jukna, from which I took the formulation above.</p>
+
+<p><em>Thanks to Fabien Dufoulon for catching many typos in a first version of 
+this post..</em></p>
 
 
   </div>

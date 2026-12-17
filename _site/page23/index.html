@@ -87,63 +87,43 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/planar-matching-certification">
-        Certifying a perfect matching in a planar graph
+      <a href="/PC-members-submissions">
+        Submissions by PC members
       </a>
     </h1>
 
-    <span class="post-date">06 Mar 2024</span>
+    <span class="post-date">12 Mar 2024</span>
 
-    <p>(In this post I will assume familiarity with the concept of local 
-certification. If you are curious about this, my introduction to the area
-is <a href="https://arxiv.org/abs/1910.12747">here</a>.)</p>
+    <p>Mohammad Hajiaghayi 
+<a href="https://blog.computationalcomplexity.org/2024/01/guest-post-by-mohammad-hajiaghayi-on.html">reports on the Computational Complexity blog</a> 
+discussions at SODA 2024’s business meeting about submissions by PC members. 
+There has been discussions in recent years at STOC/FOCS/SODA about whether
+PC submissions should be allowed at all, but here the issue was 
+the acceptance rate for PC member submissions. It ended up being much 
+higher than the global acceptance rate: 42% versus 29%. The steering 
+committee required the PC to lower the PC acceptance rate to 35%.</p>
 
-<p>Next week, Sébastien Zeitoun will present the paper 
-<a href="https://arxiv.org/abs/2312.13702">Local certification of local properties: tight bounds, trade-offs and new parameters</a>
-at STACS, a joint work with Nicolas Bousquet and myself. 
-The motivation for this paper, and our first main result is a proof that 
-in order to locally certify that a graph is k-colorable, one basically 
-needs to give the coloring in the certificates. But here I’d like to sketch 
-a cute side result we have about matchings on planar graphs.</p>
+<p>Of course it is not clear in which proportions does this discrepency stems 
+from unfair bias or from the possibility that individuals in the PC write 
+better papers (after all they are arguably more notable reasearchers than 
+the average).
+I would argue that there is something in between: a community creates 
+implicit standards of what a paper should look like, and people in the PC know 
+these secret codes very well, while people more on the periphery do not 
+know them. By the way, the SODA submissions are double-blind, but we know 
+that this is only partially good to avoid bias.</p>
 
-<h2 id="perfect-matching-certification">Perfect matching certification</h2>
+<p>I’m curious about the situation of PODC and DISC with respect to 
+this topic. I don’t have access to PC submission acceptance rates, but I 
+quickly looked at the number of accepted papers co-authored by a PC member,
+and at the number of PC members co-authoring a paper, at PODC and DISC 2023.</p>
 
-<p>We want to certify that the graph at hand has a perfect matching. A natural 
-way to do that is to give to every node the identifier of the neighbor 
-it is matched to. Every node can easily check that this is consistent. 
-But this takes $\Theta(\log n)$ bits. Can we do better? We have some related
-lower bounds in the paper, indicating that probably not. But when the graph
-is planar, we can do it with only two bits!</p>
+<p><img src="../assets/PC-submissions.png" alt="" class="center-image" width="90%" /></p>
 
-<h2 id="contraction-and-four-color-theorem">Contraction and four color theorem</h2>
-
-<p>Consider the following planar graph (with a perfect matching highlighted 
-for the sake of the explanation).</p>
-
-<p><img src="../assets/planar-matching-3.png" alt="" class="center-image" width="70%" /></p>
-
-<p>Now we contract the edges of the matching, keeping the adjcency if there was 
-at least one egde linking the two pairs of nodes at hand. 
-Because planarity is stable by contraction, the resulting graph is also 
-planar.</p>
-
-<p><img src="../assets/planar-matching-2.png" alt="" class="center-image" width="70%" /></p>
-
-<p>By the <a href="https://en.wikipedia.org/wiki/Four_color_theorem">four color theorem</a>, 
-there exists a proper coloring of this new graph with at most four colors.</p>
-
-<p><img src="../assets/planar-matching-1.png" alt="" class="center-image" width="70%" /></p>
-
-<p>We use this coloring for our certification in the original graph: every node
-is given the color of its contracted node.</p>
-
-<p><img src="../assets/planar-matching-5.png" alt="" class="center-image" width="70%" /></p>
-
-<p>Because this 
-was a proper coloring in the new graph, there is exactly one node with the same 
-color in the neighborhood: the one it is matched to in the perfect matching. 
-It is easy to check that this is a correct certification, and it uses
-only four different certificates, hence two bits.</p>
+<p>To be honest, I don’t know what to do with these numbers. But I have been 
+hesitant recentely to submit papers when I was a PC member, and at least 
+now I have some estimate of how standard this is. (I finally submitted the 
+paper because it was the good timing for my student, and it was rejected.)</p>
 
 
   </div>

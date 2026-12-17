@@ -87,28 +87,33 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/pronouns">
-        Pronouns on name tags
+      <a href="/pdfoutput">
+        pdfoutput = 1
       </a>
     </h1>
 
-    <span class="post-date">15 Nov 2023</span>
+    <span class="post-date">19 Feb 2024</span>
 
-    <p>A short post about pronouns on name tags.</p>
+    <p>A short post to share a latex trick.</p>
 
-<p>For <a href="https://www.disc-conference.org/wp/disc2023/">DISC 2023</a>, 
-<a href="https://sites.google.com/view/tijndevos/">Tijn de Vos</a> suggested to have 
-pronouns on name tags. At first I was afraid that people would be very 
-skeptical, but the organizers were enthusiatic, and I heard no complaint 
-about it during the conference.</p>
+<p>I ran into the following issue twice when submitting a paper to arXiv: I get an error
+saying that the pdf could not be produced, although everything works well
+on overleaf and on my computer. The arxiv compilation logs seem to say that 
+everything is fine. The arXiv advice for this type of error is not really 
+helping, just hinting that there could be a problem with figures. 
+And indeed there are some tikz figures in these papers, but nothing fancy. 
+Also the document classes are some standard ACM or LIPICs; nothing problematic 
+there a priori.</p>
 
-<p>There was simply a field in the registration form for pronouns, and people 
-could decide to leave it blank. The name tags looked like the one below 
-(which is draft version in Italian and English).</p>
+<p>The truth is, I still don’t know what is the problem. My student Sébastien 
+and I just dug up some forum with a magic spell. Just add the following 
+just after documentclass:</p>
 
-<p><img src="../assets/DISC-name-tag.jpg" alt="" class="center-image" width="80%" /></p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>\pdfoutput=1
+</code></pre></div></div>
 
-<p>I guess every conference should consider having pronouns on name tags.</p>
+<p>And it worked perfectly. If you run into similar trouble, maybe this 
+will help.</p>
 
 
   </div>

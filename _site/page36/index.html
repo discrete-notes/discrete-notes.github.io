@@ -87,66 +87,207 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/thanking-reviewers">
-        About thanking reviewers
+      <a href="/crossing-number">
+        Quick read&#58; Low crossing numbers
       </a>
     </h1>
 
-    <span class="post-date">12 Dec 2022</span>
+    <span class="post-date">20 Jan 2023</span>
 
-    <p>One often complains about bad quality reviews, and the fact that there is 
-not a lot one can do to avoid these. Today, I’d like to mention the other 
-problem: there is no good way to thank reviewers.</p>
+    <p>In December, I participated in an algorithms/OR 
+<a href="http://gdrro.lip6.fr/?q=node/294">mini-workshop</a>, where I attended the talk 
+of <a href="https://csikosm.github.io/">Mónika Csikós</a> about her work on structures 
+with low 
+crossing number 
+(more precisely: <a href="https://drops.dagstuhl.de/opus/volltexte/2021/13827/pdf/LIPIcs-SoCG-2021-28.pdf">this paper</a>
+and <a href="https://arxiv.org/pdf/2209.01147.pdf">that paper</a> 
+with <a href="https://lipn.univ-paris13.fr/~mustafa/index.html">Nabil Mustafa</a>). 
+Here is a glimpse of it.</p>
 
-<p>Of course it is a bit strange when you want to thank the judge: they just 
-do their job, and it looks suspicious to try to thank them.
-But reviewers are not judges:
-two reviews with the same decision can be very different, one just saying 
-“yes, ok, interesting” and the other highlighting missing pieces of the story,
-giving meaningful pointers to references (without saying “please cite my papers”), 
-listing typos, suggesting simpler proofs, etc. And sometimes a
-negative review is worth much more than a positive one. 
-See <a href="https://twitter.com/JukkaSuomela/status/1095251485737345024">this tweet</a>.</p>
+<h2 id="set-systems-and-crossing-number">Set systems and crossing number</h2>
 
-<p>One could argue that since we work on both sides, as authors and reviewers, 
-it is kind of fair: we don’t receive “thank you”, but we don’t send any, 
-so it’s balanced. I don’t think so. I think any piece of work should be 
-acknowledge, because it feels good, and it is important to feel good to do 
-a good job. I think part of the reason why there are bad quality reviews 
-is that there is no feedback loop. Even a positive-only feedback loop is 
-efficient, I believe. Without it, it is difficult to not drift slowly in 
-the bad direction.</p>
+<p>A <em>set system</em> $(X,S)$ is just a ground set $X$ with a family of subsets $S$. 
+Alternatively, you can think of an hypergraph: a set of vertices 
+with a set of hyperedges. 
+I will use both points of view.</p>
 
-<p>So, how to thank reviewers? You can mention them in the acknowledgment
-paragraph, but this is so standard that it does not mean much and most 
-probably the reviewer is never going to read these lines. 
-Sometimes for journal reviews the editor is sending some kind words, which 
-is nice. Sometimes the PC member for whom you do the subreview says thanks, 
-and this is also nice (I try not to forget doing this when I am in a PC, but
-I have already forgotten a few times).
-In some cases there are rewards for good reviews (best reviewer 
-awards etc.) but it means competition on yet another aspect of research.</p>
+<p>The picture below illustrates a set system with $S=${$S_1, S_2, S_3, S_4$}.</p>
 
-<p>During my few years in research I’ve received many high quality reviews. 
-And I have forgotten most of them. But I’d like to take this occasion to 
-thank the reviewers of two papers:</p>
+<p><img src="../assets/set-system.png" alt="" class="center-image" width="70%" /></p>
+
+<p>Now, consider a pair of vertices $x,y \in X$. Such a pair <em>crosses an hyperedge</em> 
+if it has one endpoint in the hyperedge, and one endpoint out of it. 
+For example in the picture above $(x_1,x_2)$ crosses $S_4$ (but no other 
+hyperedge).</p>
+
+<p>We are interested in computing a graph $G$ on top of the hypergraph, whose 
+vertex set is equal to
+the vertex set $X$ of the hypergraph, and whose edge set $E\subseteq X^2$ is 
+such that:</p>
 
 <ul>
-  <li>
-    <p><em>Graph classes and forbidden patterns on three vertices</em> with Michel Habib, 
-that has a very long (and quite boring but essential to the paper) case 
-analysis, that a reviewer has checked line by line, and even found a few 
-mistakes and ways to patch them.</p>
-  </li>
-  <li>
-    <p><em>Local Certification of Graphs with Bounded Genus</em> with Pierre Fraigniaud, 
-Ivan Rapaport, Éric Rémila, Pedro Montealegre, Ioan Todinca, that needed a 
-lot of notations, technical lemmas etc. and was generalized and simplified
-before we could publish it. A reviewer pushed us to try to simplify the 
-approach, or at least explain why simpler approaches could not work. 
-This was an insightful discussion, that really improved the paper.</p>
-  </li>
+  <li>it satisfies some structural constraints, for example being a spanning 
+path or a spanning tree or a perfect matching ;</li>
+  <li>it has <em>low crossing number</em> which means that for every hyperedge $S_i$, the 
+number of edges of $G$ crossing $S_i$ is small.</li>
 </ul>
+
+<p>For example, below are two spanning paths for the same set system. The first 
+one has crossing number 2 (every hyperedge is crossed at most twice), while 
+the second has crossing number 6, because the hyperedge in the middle is 
+crossed six times.</p>
+
+<p><img src="../assets/crossing-nb-1.png" alt="" class="center-image" width="65%" />
+<img src="../assets/crossing-nb-2.png" alt="" class="center-image" width="65%" /></p>
+
+<h2 id="an-application">An application</h2>
+
+<p>Such structures with low crossing number have a lot of applications in 
+geometry, theory of ML, and discrepancy theory. 
+Here is a simple example.</p>
+
+<p>Suppose you have a huge set system, and you want a very compact data structure 
+to answer queries of the form 
+“list the points in hyperedge X”. If you have a spanning path with 
+low crossing number, this is easy. 
+Indeed, you just have to store the points in the order of the path, and then
+for every hyperedge store a few intervals.
+This is because for any hyperedge the path crosses the border only a 
+small number of times, and it is enough to remember what are the points of 
+entry and exit. See the picture below.</p>
+
+<p><img src="../assets/crossing-nb-3.png" alt="" class="center-image" width="90%" /></p>
+
+<h2 id="a-condition-for-existence">A condition for existence</h2>
+
+<p>To get some intuition about the crossing number, consider a
+hypergraph that contains all the possible hyperedges on a set of $n$ vertices. 
+This hypergraph does not have a spanning path of crossing number lower than 
+$n-1$. 
+Indeed, for any path, the hyperedge that takes every 
+other vertex of the path is crossed $n-1$ times. See the picture below.</p>
+
+<p><img src="../assets/crossing-sans-VC.png" alt="" class="center-image" width="80%" /></p>
+
+<p>It is actually a challenge to get crossing number $o(n)$, and it is already 
+useful to have this, hence when we say “low crossing number”, we mean “crossing number 
+$o(n)$”. Note that the example above shows that we cannot always hope for a 
+spanning path with a low crossing number. 
+Nevertheless, by bounding some structural parameters of the hypergraph 
+one can ensure that a spanning path with low crossing number exists. 
+Specifically:</p>
+
+<p><strong>Theorem:</strong> If the dual VC dimension of $(X,S)$  is at most $d$, then there 
+exists a spanning path with crossing number $O(n^{1-1/d})$.</p>
+
+<p>I don’t want to define the dual VC dimension here, since it is not needed 
+for the rest of the post, and it is a bit of a mouthful. But let’s just 
+say that bounding it rules out the behavior above, while many natural 
+hypergraphs do have a bounded dual VC dimension (including the ones arising 
+from geometry, which is one of the main applications of what we discuss here).</p>
+
+<h2 id="the-previous-algorithm">The previous algorithm</h2>
+
+<p>In 1989, Chazelle and Welzl gave a polynomial algorithm for computing a 
+spanning tree with low crossing number (see <a href="https://link.springer.com/content/pdf/10.1007/BF02187743.pdf">this paper</a>) under the assumption of the theorem above. 
+The main contribution of Csikós-Mustafa paper is to improve the complexity 
+by modifying the algorithm in several clever ways.
+For the explanation we will keep the example of a spanning paths, but again 
+it could be a spanning tree or a perfect matching.</p>
+
+<p>The original algorithm 
+follows the intuition of the 
+<a href="https://en.wikipedia.org/wiki/Multiplicative_weight_update_method">multiplicative weight update method</a>. 
+The algorithm defines and updates a <em>weight for every hyperedge</em> and a
+<em>cost for every edge</em> (here edge simply means an element of $X^2$, or in 
+other words, we have an underlying clique).
+The <em>cost of an edge</em> will simply be the sum of the weights of the hyperedges 
+it crosses. 
+Let’s see the pseudo-code and then comment on it.</p>
+
+<ol>
+  <li>Initially, every hyperedge has weight 1.</li>
+  <li>For $i=1$ to $n-1$:
+    <ul>
+      <li>Select an edge $e$ with minimum cost, and add it to the path.</li>
+      <li>Double the weight of any hyperedge that is crossed by $e$.</li>
+      <li>Remove all vertices that have two incident edges selected (i.e. those that 
+do not need more edges, since we look for a path).</li>
+    </ul>
+  </li>
+</ol>
+
+<p>Intuitively, here is what’s going on. Since, we want to minimize the 
+maximum crossing number of an hyperedge, one wants to keep an eye on the 
+hyperedges that are already crossed by a lot of selected edges, and try to 
+avoid adding even more edges crossing them. 
+In the algorithm, an hyperedge in this situation will have a high weight, 
+hence in general the algorithm will not 
+pick an edge that is crossing it. The magic of the 
+multiplicative weight update method (and of the dual VC dimension) is that 
+doubling the weights allows to get theoretical guarantees on the outcome.</p>
+
+<p>Now the complexity of this algorithm is basically the cost of 
+finding the edge of minimum cost for each iteration of the loop, which 
+leads to $O(mn^3)$ (where $n$ is the size of $X$ and $m$ is the size of $S$).</p>
+
+<h2 id="key-new-idea-sampling-edges">Key new idea: sampling edges</h2>
+
+<p>The new algorithm achieves complexity of $\tilde{O}(mn^{1/d}+n^{2+1/d})$. 
+The dependency in $d$ might seem counter-intuitive: the larger the parameter, 
+the fastest they solve the problem. But remember that the goal is to compute
+a spanning path with crossing number $O(n^{1-1/d})$, hence the target becomes 
+easier to reach when $d$ increases.</p>
+
+<p>For the new algorithm, the key idea is to avoid 
+the costly procedure of finding the edge with the smallest cost. 
+Instead, we will do some sampling. That is, we define <em>weights for edges</em>, 
+and sample according to these weights, which means that the probability 
+of picking an edge will be proportional to the weight.
+Just to clarify the vocabulary: now both edges and hyperedges have weights, 
+and there are no cost anymore.</p>
+
+<p>So how do we update the weights of the edges in order to give more weights 
+to the ones that do not cross already-heavy hyperedges? One way would be, 
+for every edge, to go over the hyperedges it crosses and infer some weight, 
+but we would revived the $O(mn^2)$ we want to avoid. 
+Instead the edge weight update will itself depend on a sampling.</p>
+
+<p>Here is the pseudo-code of the modified algorithm.</p>
+
+<ol>
+  <li>Initially, every hyperedge and every edge has weight 1.</li>
+  <li>For $i=1$ to $n-1$:
+    <ul>
+      <li>Sample an edge $e$ according to edge weights, and add it to the path.</li>
+      <li>Sample a hyperedge $h$ according to hyperedge weights.</li>
+      <li>Double the weight of any hyperedge that is crossed by $e$.</li>
+      <li>Halve the weights of any edge that is crossing $h$.</li>
+      <li>Remove all vertices that have two incident edges already in the path.</li>
+    </ul>
+  </li>
+</ol>
+
+<p>Thanks to sampling, the complexity of each loop is reduced. What is less
+clear is whether this is good enough to lead to a good path. And the answer
+is no a priori.</p>
+
+<h2 id="more-new-ideas">More new ideas</h2>
+
+<p>Something that makes the algorithm above deviate from the desired behavior 
+is the innocent-looking last step of every loop (that is, removing 
+the vertices that are useless) that messes up the structure of the weights. 
+And the error is amplified, iteration after iteration. What the authors do
+is to reinitialize the weights periodically (a logarithmic number of times), 
+to avoid too much deviation.</p>
+
+<p>Finally, to gain even more on the complexity, they also do not fully perform
+the weight doubling and weight halving, and again sample (uniformly this 
+time) for this step.</p>
+
+<p>A very nice algorithm! And also an implementable one: the authors have an 
+<a href="https://github.com/csikosm/LowCrossingMatchings">open-access code</a> that
+can handle large instances.</p>
 
 
   </div>

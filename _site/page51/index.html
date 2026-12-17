@@ -87,89 +87,113 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/small-ID-3">
-        The small-ID technique (3)
+      <a href="/teaser-secretary">
+        Teaser&#58; The secretary problem with independent sampling
       </a>
     </h1>
 
-    <span class="post-date">11 Jun 2021</span>
+    <span class="post-date">30 Jun 2021</span>
 
-    <p>This is the third post of a series about the small-ID techniques (also 
-known as speed-up technique, simulation technique, gap technique, and not 
-to be confused with the round-elimination technique). 
-The first post is <a href="https://discrete-notes.github.io/small-ID-1">here</a>.</p>
+    <p>I recentely presented the paper 
+<a href="https://perso.liris.cnrs.fr/lfeuilloley/publications/secretary.html">The secretary problem with independent sampling</a>
+at the <a href="https://www.highlightsofalgorithms.org/">Highlight of algorithms conference</a> 
+in the three-minute format (+ poster). Here is a blog version of this 
+teaser talk.</p>
 
-<p>In this post, we tackle the general case.</p>
+<p>The paper is joint work with 
+<a href="https://www.dii.uchile.cl/~jcorrea/">José Correa</a>, 
+<a href="https://sites.google.com/view/andres-cristi">Andres Cristi</a>,
+<a href="https://sites.google.com/view/timoosterwijk/">Tim Oosterwijk</a>,
+and <a href="https://www.gs.tum.de/en/adone/participating-researchers/tsigonias-dimitriadis-alexandros/">Alexandros Tsigonias-Dimitriadis</a>.</p>
 
-<h2 id="letsstop-lying-and-be-precise">Let’s stop lying and be precise</h2>
+<h2 id="the-secretary-problem">The secretary problem</h2>
 
-<p>The idea of lying to the nodes that we have used in the previous posts is 
-good to grasp the idea of the technique, but what does it really mean? 
-We can simply say that all the identifiers are encoded on the same number 
-of bits $\ell$, and that the algorithm takes this size into account. 
-Then its complexity is a function of $\ell$ and of the degree, 
-which are two parameters that it can access locally. 
-In general, as $\ell$ is $\log n$ (where $n$ is the size of the network), 
-we write the complexity as a function of $n$, but here it is better to 
-write the complexity of the algorithm as $f(\Delta)+g(\ell)$.</p>
+<p>The <a href="https://en.wikipedia.org/wiki/Secretary_problem">secretary problem</a> 
+is a classic problem of online algorithmics. Basically, some numbers are 
+presented to a player, one after the other, and the player has to stop on 
+the largest number.</p>
 
-<h2 id="computingsmall-ids">Computing small IDs</h2>
+<p>More precisely, an adversary chooses a set of $n$ numbers, 
+these numbers are presented to the player in a random order, and for every 
+number, the player has to decide either to discard it, or to keep it. 
+The decisions are irrevocable: if a number is discarded then it is destroyed, 
+and if a number is chosen then the game is stopped, and this number is the 
+output of the player.</p>
 
-<p>Just as in the previous post, we compute a coloring at some 
-distance $d$, by building the $d$-product of the original graph, and
-running $L$ on that graph.</p>
+<p>The player wins if and only if the number she chooses is the maximum number.</p>
 
-<p>We get a $\beta (\Delta^d)^2$ coloring. This corresponds to IDs on 
-$\ell’=2d \log \Delta + \log \beta$ bits.</p>
+<p>Of course this is very hard, and one cannot win all the time. 
+But surprisingly there is an algorithm that is guaranteed to pick the 
+maximum with probability $1/e$. (See the wikipedia article linked above.)</p>
 
-<h2 id="playing-with-the-parameters">Playing with the parameters</h2>
+<p><img src="../assets/secretary-animals.png" alt="" class="center-image" width="70%" /></p>
+<p align="center"><small><i>
+At this point, we have discarded a 2 (the turtle) and a 1 (the rabbit), and 
+we see a 5 (the cow). We know that there are $n=4$ numbers (animals) in 
+total. So maybe, it's a good idea to stop there. 
+</i></small></p>
 
-<p>Just like in the previous post, we want to ensure that with the small-IDs, 
-the algorithm will not look further than its $d$-neighborhood. 
-Here this translates into:</p>
+<h2 id="issues-and-our-new-model">Issues and our new model</h2>
 
-\[2(r+f(\Delta)+g(\ell'))\leq d.\]
+<p>A problem with the secretary problem, when it comes to modeling real-world
+situations, is that it is very pessimistic: we start with absolutely no 
+knowledge about the numbers. The fact that we can still ensure $1/e$ is 
+because the order is random, and if we had an adversarial order, then we 
+couldn’t guarantee anything.</p>
 
-<p>We cannot hope to have this technique work above $\log_{\Delta} n$, because 
-the algorithm might see the whole graph in that time. 
-In terms of ID size, this basically means that $g$ is at most linear in $\ell$.
-Let’s assume that $g$ is bounded from above by the following expresion:</p>
+<p><img src="../assets/secretary-animals-2.png" alt="" class="center-image" width="90%" /></p>
+<p align="center"><small><i>
+In the adversarial order, anything can happen.
+</i></small></p>
 
-\[g(\ell) \geq  \frac{\epsilon \ell}{\log \Delta},\]
+<p>In general, in a real-life situation (say in auctions), one has some idea 
+about what the numbers (that is, the offers) will be. This can be modeled 
+with replacing the adversarial inputs by inputs generated by a distribution,
+but this approach also has issues (e.g. how do you know the exact
+distribution?).</p>
 
-<p>where $\epsilon$ is a constant to be tunes later.</p>
+<p>We propose a new model summarized in the following picture.</p>
 
-<p>Now by plugging the $\ell’$ we got, we have:</p>
+<p><img src="../assets/secretary-models.png" alt="" class="center-image" width="90%" /></p>
+<p align="center"><small><i>
+The classic and the new secretary model.
+</i></small></p>
 
-\[2\left(r+f(\Delta)+\frac{\epsilon 2d \log \Delta + \log \beta}{\log \Delta}\right)\leq d\]
+<p>The left column represents the classic secretary model. In our model 
+(the right column), the 
+beginning is the same: an adversary chooses $n$ numbers, and these numbers 
+are shuffled at random. But then there is a twist. Each number will join
+a “sample set” with probability $p$, and will stay in the “online set” with 
+probability $(1-p)$. 
+In the picture, the orange cards are the sampled numbers, and the yellow 
+cards are the ones that stay in the online set.
+The numbers in the sample set are removed from the 
+game, they are given directly to the player at the very beginning. 
+The player sees these numbers, and then plays only on the online set. 
+In other words, the sample set is a way for the algorithm to learn about 
+the way the adversary chooses the numbers. 
+(In some sense, the sample set is a training set, and the online set is a 
+test set.)</p>
 
-<p>Because $\log \Delta \geq 1$, it is sufficient to 
-have:</p>
+<p>The rational behind this model is that the samples model the past data 
+that we know about when we start the game. Still having an adversary
+makes the model more robust than having a distribution, and samples are 
+closer to the type of knowledge one would have in real-world scenarios.</p>
 
-\[2(r+f(\Delta)+\epsilon(2d+ \log \beta))\leq d.\]
+<h2 id="results">Results</h2>
 
-<p>That is:</p>
+<p>In our new model, we can consider both the classic random order and the 
+adversarial order for the numbers arrivals. 
+For these two variants we give algorithms
+with optimal success guarantee. Unsurprisingly, in both cases the larger 
+the sampling probability $p$ the better the guarantee. (See the paper for 
+the curves.)</p>
 
-\[2r+2f(\Delta)+2\epsilon\log \beta \leq d(1-4\epsilon).\]
-
-<p>Now to make this work, we need $d$ to contain some $f(\Delta)$, $r$ and 
-$\log \beta$.</p>
-
-<p>By choosing: $d=4r + 4f(\Delta)+\frac{1}{2}\log \beta$, and 
-$\epsilon = \frac{1}{8}$, the inequality holds.</p>
-
-<h2 id="conclusion">Conclusion</h2>
-
-<p>If we have an algorithm in time at most $f(\Delta)+\frac{1}{8}\log_{\Delta}n$
-for some LCL, then there is an algorithm that does the same job, in time 
-$O(f(\Delta)\log^{\ast}n)$. 
-From a higher perspective, this means that for LCLs in bounded degree 
-graphs, there is no problem whose complexity is between 
-$\Theta(\log^{\ast}n)$ and $\Theta(\log n)$, i.e. there is a gap.</p>
-
-<p>For a broad overview of the landscape of locality, included such gaps, 
-check <a href="https://www.youtube.com/watch?v=Z3-GhX4a4cU">this talk</a> by 
-Jukka Suomela.</p>
+<p>The proofs of optimality in the two cases are very different: in the first
+case we make the problem more continuous and use tools from optimization, 
+whereas in the second case we introduce a new technique for proving 
+impossibility results, based on indistinguishability arguments similar to 
+the ones used in distributed computing.</p>
 
 
   </div>

@@ -87,149 +87,168 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/testability-ES22">
-        Quick read&#58; Testability and local certification
+      <a href="/mandatory-attendance">
+        About mandatory attendance
       </a>
     </h1>
 
-    <span class="post-date">05 Oct 2022</span>
+    <span class="post-date">19 Oct 2022</span>
 
-    <p>Hi! To start this new academic year, I’m experimenting a different format. 
-I skimmed through a paper I was curious about, and this post is a very 
-short summary of the context and results. 
-The paper is: <em>Testability and local certification of monotone properties 
-in minor-closed classes</em> (<a href="https://arxiv.org/abs/2202.00543">arxiv page</a>, 
-<a href="https://drops.dagstuhl.de/opus/volltexte/2022/16399/">ICALP version</a>), 
-by <a href="https://oc.g-scop.grenoble-inp.fr/esperet/">Louis Esperet</a> and 
-<a href="https://www.math.mcgill.ca/snorin/">Sergey Norin</a>.</p>
+    <p>There has been a lot of discussion in the CS research community about the 
+“conference culture”: the fact that the 
+main publications in our field are conference publications, and its 
+consequences.</p>
 
-<h2 id="property-testing">Property testing</h2>
+<p>In this post I would like to discuss just one bad aspect: traveling to 
+conferences is bad for the climate. 
+I propose to consider one modification to the system, which is to remove 
+the rule that one has to attend the conference to have the paper in the 
+proceedings. 
+I will summarize quickly the motivation and proposal, and then try to discuss the 
+issues of this proposition.</p>
 
-<p>The paper is about 
-<a href="https://en.wikipedia.org/wiki/Property_testing">property testing</a> 
-and local certification of graph properties. 
-I’ll start with a few definitions for the testing part.</p>
+<h2 id="the-carbon-recognition-correlation">The carbon-recognition correlation</h2>
 
-<p>In the following, for concreteness, one can think of planarity as the 
-property we look at. 
-A graph $G$ is $\epsilon$-far from a property $P$ if one needs to modify 
-at least $\epsilon |E(G)|$ adjacencies (= replacing edges by non-edges 
-or vice-versa) to get a graph having property $P$. 
-In property testing we are interested in the question of how much we need
-to know about the graph to be able to decide whether it satisfies 
-property $P$ or is $\epsilon$-far from it. 
-Since we are not going to know 
-the entire graph, it is usually impossible to have exact answers, which is 
-why we don’t try to answer correctly for graphs that are very close to 
-having the property (which are likely to be false positive).</p>
+<p>Prestigious publications are crucial to us: it is the way to get a 
+permanent job, to get funding, and to be recognized by the peers. 
+In CS, the prestigious venues are the international conferences, and 
+attending international conferences very often involves flying.
+In other words, our system creates a correlation between recognition of our
+work and carbon emissions.</p>
 
-<p>There are various ways to query the graph to gain information about it, but 
-in this paper the model is the <em>random neighbor oracle</em>. 
-In this model, a 
-query can either ask to reveal a random vertex, or a random 
-neighbor of a vertex that has already been revealed. This is similar to 
-what is called the <em>sparse model</em>.</p>
+<p>It is safe to say that this is a wrong incentive, given the current climate 
+crisis.</p>
 
-<p>We are interested in the question: what can be tested with a constant 
-number of such queries? 
-In the other words, for which property $P$ can we design 
-an algorithm (the tester) that makes a constant number of random neighbor 
-oracle queries and decides whether the graph has property $P$ 
-or is $\epsilon$-far from it.
-Note that by “constant” we mean that the number of queries does not grow with 
-the size of the graph, but it does depend on $\epsilon$.</p>
+<p><img src="../assets/wagon.png" alt="" class="center-image" width="65%" /></p>
 
-<p>Such an algorithm will necessarily make mistakes and only randomized 
-algorithms make sense. 
-Here the answer will always be correct when the graph satisfies $P$, thus the 
-tester is said to have <em>one-sided error</em>.</p>
+<p>Before going further, let me comment on the answer that would be “yes, 
+it is bad for the planet, but our job is important, others should make the 
+effort, not us”. 
+One could argue about how solid this opinion is, but instead I’d like to 
+make two points. First, not everybody in the community 
+thinks the same way, and we should try to create space for these other people. 
+Second, it is very improbable that in 20 years the conference system will 
+still work as it does, so it is good to start changing some things now.</p>
 
-<h2 id="mathcalh-free-monotone-minor-closed">$\mathcal{H}$-free, monotone, minor-closed</h2>
+<h2 id="what-to-change">What to change?</h2>
 
-<p>Before stating the results of the paper, we need a bit of graph theory 
-vocabulary. 
-A class of graphs is 
-<em><a href="https://en.wikipedia.org/wiki/Graph_minor#Minor-closed_graph_families">minor-closed</a></em> 
-if it is stable by edge and vertex 
-removals, and by 
-<a href="https://en.wikipedia.org/wiki/Edge_contraction">edge contractions</a>.
-<a href="https://en.wikipedia.org/wiki/Robertson%E2%80%93Seymour_theorem">Robertson-Seymour theorem</a>
-states that this is equivalent to say that the class is defined 
-by a finite set of forbidden minors, that is, a finite set of graphs that 
-cannot be obtained by edge and vertex removals, and by edge contractions.
-(You can check that planar graphs are minor-closed, and the corresponding 
-list of forbidden minors is {$K_5,K_{3,3}$}.)</p>
+<p>There has been intense discussion about what to change in the system: moving to 
+a journal system (like in maths), stopping some conferences, etc. 
+These are important discussions, but the proposed changes are big steps, 
+and as a community it is difficult to take such steps. A friendly 
+atmosphere is somehow needed to keep doing reasonably good and fair 
+science, and bold moves create animosity.</p>
 
-<p>A class of graphs is <em>monotone</em> if it is closed by taking subgraphs, that 
-is, closed by edge and vertex removals. 
-The equivalent of Robertson-Seymour theorem here would be “this is 
-equivalent to having a finite set of forbidden subgraphs”, but this is wrong. 
-Consider the bipartite graphs. They are closed by subgraphs, but to define 
-bipartite graphs via forbidden subgraphs one needs an <em>infinite</em> family of
-subgraphs: all the cycles of odd length. 
-Therefore there is another notion: for a finite family $\mathcal{H}$ of 
-graphs, the $\mathcal{H}$-free graphs are the ones that do not have a graph
-of $\mathcal{H}$ as a subgraph.</p>
+<p>A small step I propose to consider is removing this one sentence that 
+every CFP has: “Any submission accepted into the technical program but not 
+presented on-site will be withdrawn from the final proceedings” 
+(this one is from DISC 2022 CFP). In other words, I propose to abolish 
+mandatory attendance, and to allow people who do not want to attend 
+physically to have recorded talks or online talks.</p>
 
-<p>Note that being $\mathcal{H}$-free for some $\mathcal{H}$ implies that the 
-class is monotone, but not the reverse.</p>
+<p>In this post, I don’t want to discuss what would be the exact replacement, 
+which kind of hybrid conference would be the best, etc. Also, since this is 
+a small step, that could be reverted or be followed by other
+changes, I don’t want to discuss what would be the dynamic in the long run. 
+Let’s say that we discuss what would happen if we do this for five years.</p>
 
-<h2 id="theorem">Theorem</h2>
+<h2 id="critics-and-answers">Critics and answers</h2>
 
-<p>The main theorem of the paper is the following.</p>
+<p>Below I have listed some critics of this proposition, and tried to answer 
+them.</p>
 
-<p><strong>Theorem:</strong> For every minor-closed class $\mathcal{G}$, and any monotone 
-property $P$, one can test with one-sided error whether a graph in $\mathcal{G}$ 
-has property $P$.</p>
+<h3 id="the-travel-publication-correlation-is-good-for-some-people">The travel-publication correlation is good for some people</h3>
 
-<p>Remember that we are in the setting with a constant number of random 
-neighbor queries, and note that we restrict the input: instead of any graph, 
-we promise that the input comes from a given minor-closed class.
-(A minor technicality here: the class of all graph is minor-closed, but 
-the theorem actually holds only for proper minor-closed classes, i.e. the ones 
-that are not the set of all graphs.)</p>
+<p>I have used the expression “carbon-recognition correlation” to highlight 
+the bad aspects of the current system, but for some people the correlation 
+between having good publications and traveling to conferences is actually a 
+good one. 
+The typical reasoning would be: “For my work I need to meet my colleagues
+regularly. My institution/grant would pay for traveling only if it 
+yields to more prestige. I can trade high-level publications for travel 
+funding thanks to mandatory attendance.”</p>
 
-<p>This results improves on a 
-<a href="https://ieeexplore.ieee.org/document/8948636">previous result by Czumaj and Sohler</a> 
-that holds only for properties that are $\mathcal{H}$-free. 
-I think this theorem is pretty amazing, because of its generality. Even 
-having results about say bipartiteness is interesting, and here the only 
-hypothesis are just sort of stability conditions (monotonicity and 
-minor-closure).</p>
+<p>This is a real phenomenon, but I would like to discuss two aspects. First, 
+it does not affect every researcher. Some have enough money anyway, and can
+for example go to workshops that do not yield to publications. 
+Some would not get any funding anyway, because they don’t have grants, and 
+their institutions would not fund the trip to a conference. 
+Only the people in between would be hurt by the change. 
+Second, it is very bad if these people are indeed hurt. But, note that with 
+the current system there are already people who want to attend and cannot. 
+My opinion is that we have to tackle this problem in a more satisfactory 
+way than by a kind of extortion. Maybe some travel grants, maybe more local 
+events, etc.</p>
 
-<h2 id="approximate-local-certification">Approximate local certification</h2>
+<h3 id="mandatory-attendance-is-good-for-organizers">Mandatory attendance is good for organizers</h3>
 
-<p>The techniques used to prove the theorem above can also be used to prove results 
-about local certification. Defining local certification is a bit too long 
-for this post so I will assume that the reader knows the concept. 
-Otherwise, a reference is 
-<a href="https://arxiv.org/abs/1910.12747">this introduction to the topic</a> 
-I wrote recently.</p>
+<p>As a local organizer I see that mandatory attendance is very reassuring: 
+you know that approximately X papers will be accepted, thus there will be at 
+least X people, and this is useful when balancing the budget.</p>
 
-<p>Actually, the result is about <em>approximate local certification</em>: if the graph 
-has the property, then there is a certificate assignment that convinces all 
-the nodes, and if the graph is $\epsilon$-far from the property, no 
-certificate assignment can convince all the nodes. Note that nothing is 
-randomized here.</p>
+<p>I would answer that: (1) anyway, there is always some fraction of 
+the participants who do not present a paper (so X is just a lower bound), 
+(2) after the first year without mandatory attendance, one would already 
+have some statistics, (3) workshops (even large ones in maths) have done 
+this for years, and (4) asking early for registration or some kind of 
+soft commitment could help.</p>
 
-<p>To state the result we need one more graph definition: a graph class is 
-<em>summable</em> if for any pair of graphs $G_1$, $G_2$ in the class, the 
-disjoint union of $G_1$ and $G_2$ is also in the class.</p>
+<p>Of course, it is very difficult to be a local organizer, and it is pity to
+make the job even more difficult, but I think it is worth it.</p>
 
-<p><strong>Theorem:</strong> For any minor-closed class $\mathcal{G}$, and any monotone 
-summable property $P$, it is possible to approximately certify the property
-$P$ for the graphs of $\mathcal{G}$, with constant-size certificates (and 
-constant-size view).</p>
+<h3 id="hybrid-conferences-have-issues">Hybrid conferences have issues</h3>
 
-<p>This improves on a 
-<a href="https://www.sciencedirect.com/science/article/abs/pii/S0097316522000516?via%3Dihub">result by Elek</a> 
-that requires bounded degree, and it is actually generalized in the 
-paper to graphs of bounded asymptotic dimension instead of minor-closed graphs. 
-(I hope to blog about asymptotic dimension soon.) Also, if one removes the 
-summability assumption, then the same results holds but with logarithmic 
-size certificates.
-This is interesting to me because it gives some approximate answer to the 
-question of whether minor-closed classes have compact certification.</p>
+<p>I think everybody now knows that hybrid conferences are sometimes not great. 
+In the following I’ll take the perspective of someone who 
+would attend onsite, since people who attend online would have made this 
+choice, knowing the difficulties.</p>
+
+<p>Problem 1: Recorded/online talks are not as good as real talks. This is quite
+true, partly because of technical problems, partly because seeing people 
+for real is a better experience. But I would argue that anyway, conference 
+talks in general are not very good, and that I prefer a good recorded talk 
+to a bad live talk. That is, there is a much larger difference between the 
+talks themselves than between “technologies”, so it is more important to 
+optimize the first, not the second. Also note that recorded talks could go 
+through a round of reviews+revision, which could improve the quality of lot.</p>
+
+<p>Problem 2: It is not convenient to communicate with people that are not 
+on-site. Again, I partly agree. For the questions at the end 
+of talks, I think that anyway, they are not always useful (either too specific, 
+or too general, or just odd). For the little chat at the coffee break, 
+at the restaurants, breakfast, yes indeed, we are loosing quite a lot with 
+hybrid. Beyond just the fun of it, these discussions build trust, which is 
+essential when one needs someone for advice, for reviews, for collaboration, 
+and more generally to build a community. 
+I hope this trust can be created a bit differently, via 
+internet, or with more local people, or during fewer events that could 
+maybe be longer, etc. Again, other communities do not use so many 
+international conferences, and they seem to work pretty well.</p>
+
+<h2 id="more-comments">More comments</h2>
+
+<p>I got some feedback on the first version of this post, and here are two 
+things I forgot to mention:</p>
+
+<ul>
+  <li>
+    <p>One way to relax mandatory attendance without completely removing it 
+is to require that people present their papers on-site at some point.
+For example it could be in the 3 years after publication, and if there are 
+several conferences of similar strength in the field (eg DISC/PODC), one 
+could maybe choose which one to present at. Then one could choose the 
+conference place that is closer to her/his place. 
+We could call this delayed mandatory attendance.</p>
+  </li>
+  <li>
+    <p>There is one aspect that is not related to climate change, but has to be
+mentioned to balance the drawbacks of hybrid I mentioned: for some people
+it is very difficult to get visas to go to conferences, thus having 
+something online is much better for them.</p>
+  </li>
+</ul>
+
+<p>(Thanks to Joel and Darya, for pointing this out.)</p>
 
 
   </div>

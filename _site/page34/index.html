@@ -87,81 +87,88 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/perfect-matchings-optional-vertices">
-        Perfect matchings with optional vertices
+      <a href="/CNRS-application">
+        CNRS application files and slides
       </a>
     </h1>
 
-    <span class="post-date">02 Mar 2023</span>
+    <span class="post-date">08 Mar 2023</span>
 
-    <p>This post is about a simple problem related to matchings.</p>
+    <p>This post is about application to CNRS, a French research institution (and 
+my employer since October). 
+If you are not French and want to know more about CNRS, let me redirect you
+to <a href="https://games-automata-play.com/blog/applying_cnrs/">this blog post</a> 
+by <a href="https://games-automata-play.com/">Nathanaël Fijalkow</a>, that explains 
+it all very well. Let me just highlight that non-French people are very 
+welcome, that there is no need to speak French, and that the positions 
+come with no teaching duties.</p>
 
-<h2 id="the-problem">The problem</h2>
+<p>In this post I want to share the documents I used for my applications in 2022:</p>
 
-<p>Consider the following problem, that I will call <em>perfect matching with 
-optional vertices</em>.</p>
+<ul>
+  <li><a href="https://perso.liris.cnrs.fr/lfeuilloley/autre/CNRS-rapport-2022.pdf">report on past research</a>,</li>
+  <li><a href="https://perso.liris.cnrs.fr/lfeuilloley/autre/CNRS-projet-2022.pdf">research project</a>,</li>
+</ul>
 
-<p><strong>Input:</strong> A graph $G=(V,E)$, and a subset of vertices $S\subset V$.</p>
+<p>and the slides of my two applications:</p>
 
-<p><strong>Question:</strong> Does there exist a matching of $G$ such that all the vertices 
-in $V\setminus S$ are matched?</p>
+<ul>
+  <li><a href="https://perso.liris.cnrs.fr/lfeuilloley/autre/CNRS-slides-2022.pdf">2022 interview slides</a>,</li>
+  <li><a href="https://perso.liris.cnrs.fr/lfeuilloley/autre/CNRS-slides-2021.pdf">2021 interview slides</a>.</li>
+</ul>
 
-<p>In other words, you look for a relaxed 
-<a href="https://en.wikipedia.org/wiki/Perfect_matching">perfect matching</a>, where 
-it is ok that some vertices are unmatched if they belong to $S$. 
-I call $S$ the <em>set of optional vertices</em>.</p>
+<p>These are all in French, but automatic translation can probably give some 
+decent versions of the report and project, and the slides are heavely based
+on drawings.</p>
 
-<p>For example, here is a graph with optional vertices in yellow, and a solution
-in orange.</p>
+<p>The reason why I am sharing this is that when I prepared my applications and 
+interviews, it was very useful to have some examples, in particular the ones 
+of <a href="https://games-automata-play.com/blog/applying_cnrs/">the post</a> I 
+already mentioned. When I applied for the first time, I had no idea what an 
+application could look like, and having a few different examples was 
+reassuring and mitigated the writer’s block.</p>
 
-<p><img src="../assets/matching-option-A3.png" alt="" class="center-image" width="80%" /></p>
+<p>Now, I want emphasize that this is an example, in the sense of 
+an illustration/instance, and <em>not</em> in the sense of a model.
+First, there are tons of things to be improved there. Second, there 
+are many of ways of writing this kind of document, every researcher 
+has different strengths and tastes. For example, I like making links 
+between different areas and drawing stuff, which is why the slides look 
+like they do.</p>
 
-<p>And here is an instance that has no solution (because both vertices on the 
-right have to be matched, and this is impossible).</p>
+<p>I hesitated for quite a long time before making this public. I hope I will 
+not look too stupid when some research directions I propose ends 
+up being complete non-sense. The reason I do it is because I think these 
+are useful to applicants and that it is unfair that some of them have 
+access to such documents (because they know well people who have applied 
+recentely) and some do not.</p>
 
-<p><img src="../assets/matching-option-B1.png" alt="" class="center-image" width="70%" /></p>
+<p>Also, I’d like to take the opportunity to say a word about the 
+questions of the committee, because this was mysterious and a bit scary to 
+me. The questions I had were of two types.</p>
 
-<p>What is the complexity of this problem? Is it polynomial because it 
-ressembles perfect matching, or is it NP-hard because you somehow have to 
-enumerate all the possible subsets of $S$? 
-If you like algorithms, maybe 
-you want to take a few minutes to think about it.</p>
+<ul>
+  <li>
+    <p><em>Making sure that some aspect is solid enough.</em> For example, if you have a 
+very good publication in a field a bit far from your field of expertise, be prepared 
+to explain what you did, in which way you were useful, etc. Also if a part 
+of your project is connected to a field you do not know (eg A.I., biology), 
+then be prepared to explain how you are going to work in this area, 
+with which experts, on which timeline.</p>
+  </li>
+  <li>
+    <p><em>Relating to a topic the committee members knows.</em> The people who will ask 
+the most of the questions are people who do not know your topic, but 
+work in a close area. Think about someone who could go to the same 
+conference, but not attend the same sessions. It is difficult for them to 
+ask very meaningful technical questions on your core topic. So they will 
+probably ask questions about a topic that is in their area of expertise and 
+related to your work, although not to your specific area. You can try to 
+imagine what these questions can be.</p>
+  </li>
+</ul>
 
-<h2 id="a-solution">A solution</h2>
-
-<p>I came up with this problem while studying some notion of robustness, in 
-the spirit of <a href="https://arxiv.org/abs/1905.04106">this paper</a>. 
-And I immediately thought about asking <a href="https://inf.ethz.ch/people/person-detail.Mjc0MDE3.TGlzdC8zMDQsLTg3NDc3NjI0MQ==.html">Nicolas El Maalouly</a> a PhD student at ETH Zurich
-I had met a few months before, who is a specialist of matchings. 
-And he very quickly answered with the following neat algorithm. 
-Thanks again Nicolas for this!</p>
-
-<p>The answer to the complexity question is that it is not harder than perfect 
-matching. Actually, there is a very efficient reduction to perfect matching.</p>
-
-<p>Assume first that the graph has an even number of vertices. 
-We create a new graph $G’$ by adding all the missing edges between the 
-optional vertices, like on the drawing below.</p>
-
-<p><img src="../assets/matching-option-A4.png" alt="" class="center-image" width="80%" /></p>
-
-<p>Then we run a perfect matching algorithm on $G’$. If a perfect matching 
-exists in $G’$, we can simply remove the edges we just added, and get a 
-perfect matching with optional vertices of the original graph $G$. 
-Now, for the reverse direction, if a perfect matching with optional vertices 
-exists in $G$, then there is a perfect matching in $G’$: just pair the 
-unmatched optional vertices two by two (which is possible since $G$ has an even number 
-of vertices), and add these edges in the matching.</p>
-
-<p>Now if $G$ has an odd number of vertices, we first add a new optional
-vertex, and then we add the missing edges to have a clique of optional 
-vertices, like on the drawing below.</p>
-
-<p><img src="../assets/matching-option-B2.png" alt="" class="center-image" width="80%" /></p>
-
-<p>Now the same kind of reasonning holds.</p>
-
-<p>(I guess this was known before, but I couldn’t find a reference.)</p>
+<p>If you are applying, good luck to you! Bon courage!</p>
 
 
   </div>

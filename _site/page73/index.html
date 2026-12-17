@@ -87,79 +87,124 @@
   
   <div class="post">
     <h1 class="post-title">
-      <a href="/double-torus">
-        How to glue a double torus?
+      <a href="/teaser-planarity">
+        Teaser for distributed certification of planarity
       </a>
     </h1>
 
-    <span class="post-date">03 Jun 2020</span>
+    <span class="post-date">27 Aug 2020</span>
 
-    <p>Some colleagues and I have been playing with graphs on surfaces lately, and to 
-understand a bit what is done in this domain I drew a lot a figures. Here is 
-a series of pictures that explain how the surfaces called the double torus can 
-be built by gluing edges of a polygon.</p>
+    <p>A recent paper of mine, 
+<em>Compact Distributed Certification of Planar Graphs</em> 
+(<a href="https://arxiv.org/abs/2005.05863">here on arxiv</a>) was presented at 
+PODC 2020 (joint work with Pierre Fraigniaud, Ivan Rapaport, 
+Éric Rémila, Pedro Montealegre and Ioan Todinca). 
+<a href="https://www.youtube.com/watch?v=J428OKdCYDE">Here</a> is the link to 
+the video by Pedro.</p>
 
-<hr />
+<p>I was to give a teaser of it at HALG in a few days, but as I 
+cannot be (virtually) present, here is a blog version (and Ioan 
+kindly agreed to give the real talk).</p>
 
-<p>First of all, everything in this post is up to homomorphism, so the 
-construction cannot really be done with paper. We are playing with topological 
-objects, so “a donut is the same as a cup of tea”, because they both have exactly
-one hole, etc. The double torus is the surface with two holes. We show how to 
-build the torus by gluing faces of a polygon.</p>
+<h2 id="the-problem">The problem</h2>
 
-<p>The following picture is what is called a polygonal scheme of the double torus. 
-It is an octagon whose edges have colors and orientations. There are exactly two 
-edges for each color.</p>
+<p>Consider the following problem.
+The nodes of a graph want to know whether the graph they live in is 
+planar. But every node has a very limited knowledge of the graph.
+Basically, every node can only see its neighborhood.</p>
 
-<p><img src="../assets/2-torus-1.png" alt="" class="center-image" width="50%" /></p>
+<p><img src="../assets/planar-teaser-local.png" alt="" class="center-image" width="70%" /></p>
+<p align="center"><small><i>
+The node towards which the arrow is pointing can see only the yellow 
+part of the graph.
+</i></small></p>
 
-<p>The construction consists in the following operation: take two edges of the same 
-color and glue them such that the orientation is consistent (heads together, tails 
-together). Here we start with the red edges.</p>
+<p>More precisely, every node is equipped with a unique identifier, and 
+knows its identifier, its degree, and the identifiers of its neighbors.</p>
 
-<p><img src="../assets/2-torus-2.png" alt="" class="center-image" width="50%" /></p>
+<p>The mechanism to decide if the graph is planar or not is the following:</p>
 
-<p>The same with the yellow edges.</p>
+<ul>
+  <li>if the network is not planar, at least one node should raise an alarm</li>
+  <li>if the network is planar, no node should raise an alarm.</li>
+</ul>
 
-<p><img src="../assets/2-torus-3.png" alt="" class="center-image" width="50%" /></p>
+<h2 id="with-a-little-help-from-a-friend">With a little help from a “friend”</h2>
 
-<p>Now note that as we will identify all the pairs of edges, the eight corners of the 
-polygon will be identified. That is all the corners will be merged. Here it gives 
-a better picture if we identify two of these (former) corners to link the yellow 
-and red paths.</p>
+<p>The problem cannot be solved without help. Indeed, it could be that 
+locally everything seems fine, for every node, but that there are “long 
+paths” forming a $K_{5}$ for example.</p>
 
-<p><img src="../assets/2-torus-4.png" alt="" class="center-image" width="50%" /></p>
+<p>The help comes as a labeling: every node is assigned a label. 
+Theses labels can be seen by the nodes: a node can see its own label 
+and the labels of its neighbors.</p>
 
-<p>Here is the key operation. We have two oriented green loops. To merge them, we 
-create a handle, that is a kind of bridge above the original (not yet finished)
-surface. This creates our first hole. Note that the red path becomes a loop.</p>
+<p><img src="../assets/planar-teaser-labels.png" alt="" class="center-image" width="70%" /></p>
 
-<p><img src="../assets/2-torus-5.png" alt="" class="center-image" width="50%" /></p>
+<p>Now we want the nodes to have procedure such that the following 
+condition is verified:</p>
 
-<p>Now we do the same with the blue loops.</p>
+<ul>
+  <li>if the network is not planar, then for all possible labeling, 
+at least one node should raise an alarm,</li>
+  <li>if the network is planar, then there exists a labeling such that 
+no node raises an alarm.</li>
+</ul>
 
-<p><img src="../assets/2-torus-6.png" alt="" class="center-image" width="50%" /></p>
+<p>Note that this condition is similar to the one of the complexity class 
+NP.</p>
 
-<p>We now have a two handles, and basically we have built a double torus. To 
-make it look nicer, we can stretch it a bit.</p>
+<h2 id="question-and-answer">Question and answer</h2>
 
-<p><img src="../assets/2-torus-7.png" alt="" class="center-image" width="70%" /></p>
+<p>It is known that for any property (not just planarity) such a procedure 
+(labeling + rule to raise an alarm or not) exists, but the labels are 
+large. Now the question is:</p>
 
-<p>A key thing here is that we can do these operations in the reverse direction. To 
-do so we just have to take scissors and cut along the four loops of the drawing. 
-This will automatically give us the original octagon.</p>
+<p><strong>Question:</strong> What is the optimal label size?</p>
 
-<p>A general theorem (the theorem of classification of the surfaces) tells us that
-for any surface one can find loops, such that cutting along these 
-loops we get a polygonal scheme. Moreover there is a canonical polygonal scheme
-for each surface. The more complicated the polygonal scheme, the higher the 
-genus of the surface. This applies not only to orientable surfaces (that is 
-donuts with multiple holes) but also to non-orientable surfaces, such as 
-<a href="https://en.wikipedia.org/wiki/Klein_bottle">Klein bottle</a>.</p>
+<p>And our answer is:</p>
 
-<p>If you want to learn more, a reference for this domain with an algorithmic 
-perspective can be found 
-<a href="http://monge.univ-mlv.fr/~colinde/cours/all-algo-embedded-graphs.pdf">here</a>.</p>
+<p><strong>Theorem:</strong> The optimal label size is $\Theta(\log n)$.</p>
+
+<h2 id="technique">Technique</h2>
+
+<p>Two words on the technique.</p>
+
+<p>Things that do not work:</p>
+
+<ul>
+  <li>Kuratowski theorem: it is not easy to certify locally that something 
+(a minor) does not exist.</li>
+  <li>Coordinates: if the endpoints of two edges are far away in the graph, 
+they cannot check whether the two edges intersect or not.</li>
+  <li>face numbering: this is more tricky, but there are examples where any 
+local verification could be fooled if given only face and edge numbers.</li>
+</ul>
+
+<p>What we do (in a nutshell):</p>
+
+<ul>
+  <li>We first locally encode a transformation of the graph, where we 
+basically blow up a spanning tree, to have an hamiltonian cycle.</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../assets/planar-teaser-tree-1.png" alt="" class="center-image" width="70%" /></td>
+      <td><img src="assets/planar-teaser-tree-2.png" alt="" class="center-image" width="70%" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>Then we use this Hamiltonian cycle to order the nodes along a line 
+(similarly to outerplanar graphs), and then giving to every node its 
+rank on the line is basically enough for the node to check the planarity
+of this transformed graph.</li>
+</ul>
+
+<p><img src="../assets/planar-teaser-outerplanar.png" alt="" class="center-image" width="70%" /></p>
 
 
   </div>
